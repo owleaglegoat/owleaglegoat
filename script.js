@@ -7,76 +7,92 @@
     window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   var PROJECT_ORDER = [
-    'vr-ai-simulation',
-    'hdcr-protein',
-    'rockmelon-grader',
-    'tree-planting',
-    'asset-integrity'
+    'lejot-databricks',
+    'ludp-dice',
+    'fifa-ai-pro',
+    'gtm-na-migration',
+    'vr-llm-npcs',
+    'rockmelon-grading'
   ];
 
   var PROJECTS = {
-    'vr-ai-simulation': {
-      badge: 'Best Science & Tech Article Award · 2024',
-      title: 'VR-AI Simulation',
+    'lejot-databricks': {
+      badge: 'Patent 2 · 2 IEEE Papers · ~$100K/yr Saved',
+      title: 'LeJoT: Databricks Runtime & Cost Prediction',
       summary:
-        'LLM-powered virtual reality training simulation combining conversational voice interfaces and persistent NPC memory using NVIDIA ACE.',
-      flow: ['Voice Input', 'NVIDIA ACE + LLM', 'Persistent NPC Memory', 'Unity VR Scene'],
+        'Initiated and led an R&D breakthrough creating an LLM-feature-engineered neural-network model that predicts Databricks job runtime and compute cost (<10% MAPE), automatically selecting lowest-cost cluster hardware and saving ~$100K USD annually.',
+      flow: ['Job Telemetry & SQL', 'LLM Feature Engineering', 'PyTorch Neural Predictor', 'Auto Cluster Selector'],
       highlights: [
-        'Integrated LLM-driven non-player characters with contextual memory for adaptive VR training interactions.',
-        'Built real-time voice interaction workflows connecting speech-driven prompts with immersive Unity environments.',
-        'Earned the Best Science & Tech Article Award (VR-AI Paper 2024) for the underlying system design.'
+        'Achieved <10% MAPE predicting Databricks execution runtime and cluster compute cost prior to job run.',
+        'Combined LLM-discovered structural features with PyTorch neural modeling, MLflow tracking, drift detection, and shadow testing.',
+        'Automatically selects lowest-cost cluster hardware, saving ~$100K USD annually (Patent 2 & 2 IEEE publications).'
       ],
-      stack: ['NVIDIA ACE', 'Unity', 'LLMs', 'Voice Interaction Systems', 'AR/VR Systems']
+      stack: ['PyTorch', 'Neural Networks', 'Databricks', 'MLflow', 'Drift Detection', 'Shadow Testing', 'LLM Features']
     },
-    'hdcr-protein': {
-      badge: 'Bioinformatics & ML',
-      title: 'HDCR Protein Prediction',
+    'ludp-dice': {
+      badge: 'Patent 1 · 70% Time & Cost Savings',
+      title: 'LUDP DICE: On-Prem Data Ingestion Agent',
       summary:
-        'Computational machine learning pipeline integrating AlphaFold 2/3 structural representations for protein prediction workflows.',
-      flow: ['Protein Sequences', 'AlphaFold 2/3 Structures', 'Feature Pipeline', 'ML Predictor'],
+        'Led a team of 5 to reduce new Lakehouse data ingestion requirements from 7 days to 0.5 days, delivering 70% time and cost savings via agentic AI skills and a secure Model Context Protocol (MCP) server.',
+      flow: ['Ingestion Spec', 'Agentic AI Skills', 'Secure MCP Server', 'On-Prem Lakehouse'],
       highlights: [
-        'Combined AlphaFold 2/3 structural insights with supervised machine learning models for protein analysis.',
-        'Structured reproducible data preprocessing and evaluation pipelines using Python ML tooling.'
+        'Compressed end-to-end Lakehouse ingestion requirements from 7 days down to 0.5 days on Lenovo\u2019s on-prem data platform.',
+        'Built specialized agentic AI skills wired into a secure MCP server with governance guardrails.',
+        'Delivered 70% time and cost savings while leading a 5-person engineering squad (Patent 1).'
       ],
-      stack: ['Python', 'AlphaFold 2/3', 'Scikit-learn', 'PyTorch / TensorFlow', 'Machine Learning']
+      stack: ['Model Context Protocol (MCP)', 'AI Agents', 'Spark', 'Hadoop / Hive', 'Docker', 'Guardrails']
     },
-    'rockmelon-grader': {
-      badge: 'Gold · AIoTIE 2024',
-      title: 'Smart Rockmelon Grader',
+    'fifa-ai-pro': {
+      badge: '4.5/5★ Rating · 1,000+ Live Users',
+      title: 'FIFA AI Pro: FIFA World Cup 2026',
       summary:
-        'AIoT agricultural grading solution uniting machine learning and computer vision imaging to automate quality inspection.',
-      flow: ['Imaging Capture', 'OpenCV Preprocessing', 'CNN / ML Classifier', 'AIoT Grading Output'],
+        'Led UI/UX redesign, prompt optimization, and high-concurrency stress testing for Lenovo\u2019s FIFA World Cup 2026 AI Pro Agent with zero critical downtime.',
+      flow: ['Analyst Query', 'Prompt & Context Optimization', 'Model Routing', '1,000+ Live Tournament Users'],
       highlights: [
-        'Applied computer vision imaging and CNN/ML classification to assess rockmelon quality attributes.',
-        'Paired hardware/IoT integration with automated inference workflows for agricultural sorting.',
-        'Won the Gold Award at AIoTIE 2024 for Smart Rockmelon Grading with ML & Imaging.'
+        'Earned a 4.5/5-star user satisfaction rating across 1,000+ live tournament analysts and operational users.',
+        'Redesigned interactive UI/UX flows and prompt architecture for rapid high-accuracy tournament insights.',
+        'Validated production stability through high-concurrency stress testing with zero critical downtime.'
       ],
-      stack: ['OpenCV', 'CNNs', 'Machine Learning', 'AIoT', 'Arduino', 'Python']
+      stack: ['Prompt & Context Engineering', 'LLM Evaluation', 'Model Routing', 'UI/UX Redesign', 'Scalable AI Systems']
     },
-    'tree-planting': {
-      badge: 'Top 15 Finalist · Dell Hack2Hire 2023',
-      title: 'Tree-Planting Platform',
+    'gtm-na-migration': {
+      badge: '60%+ Faster SoW · 98%+ SLA · 4,000+ Users',
+      title: 'GTM AI Agent & NA Platform Migration',
       summary:
-        'QR-based full-stack sustainability automation platform engineered for Dell Hack2Hire among 300+ participants.',
-      flow: ['QR Field Scan', 'RESTful API', 'Relational Database', 'Sustainability Dashboard'],
+        'Architected Lenovo\u2019s Go-to-Market AI Agent cutting SoW and RFI turnaround time by 60%+ for 200+ specialists, and directed a 7-person ops team as Solution Owner during the North America data platform go-live.',
+      flow: ['Pre-Sales Brief / Migration', 'GTM Agent & Validation Suite', '2,361 SQL Checks', '4,000+ Global Users'],
       highlights: [
-        'Designed a QR-driven tracking and automation workflow connecting field actions to a full-stack web platform.',
-        'Built frontend-to-backend integration, RESTful endpoints, and database persistence.',
-        'Selected as a Top 15 finalist out of 300+ participants at Dell Hack2Hire 2023.'
+        'Architected Lenovo\u2019s Go-to-Market (GTM) AI Agent from scratch, cutting Statement of Work (SoW) and RFI turnaround by 60%+ for 200+ pre-sales specialists.',
+        'Directed a 7-person operations team through the North America data platform migration go-live safeguarding 100% business continuity.',
+        'Automated 2,361 SQL validation checks and resolved 260+ critical incidents at a 98%+ SLA for 4,000+ global users.'
       ],
-      stack: ['Full-Stack Web', 'RESTful APIs', 'Database Design', 'QR Automation', 'JavaScript']
+      stack: ['AI Agents', 'Azure AI Foundry', 'Pre-Sales Solutioning', 'SQL Validation', 'Databricks', 'Trino / StarRocks']
     },
-    'asset-integrity': {
-      badge: 'Industrial ML · Indonesia Collab',
-      title: 'Asset Integrity Forecasting',
+    'vr-llm-npcs': {
+      badge: 'Peer-Reviewed Paper · Best Article 2024',
+      title: 'Human-Like VR NPCs Through LLMs',
       summary:
-        'Industrial machine learning forecasting model supporting asset integrity monitoring and emission reduction in an Indonesia collaboration.',
-      flow: ['Asset Telemetry', 'Time Series Features', 'Anomaly & Forecast ML', 'Integrity Signals'],
+        'Published first-author research empowering human-like non-player character (NPC) interactions inside Virtual Reality environments through Large Language Models.',
+      flow: ['Voice & Context Input', 'LLM Dialogue & Memory', 'NVIDIA ACE Character', 'Interactive VR Scene'],
       highlights: [
-        'Developed time series forecasting and predictive modeling pipelines for industrial asset health.',
-        'Focused on early anomaly signals to support proactive maintenance and lower emissions.'
+        'Engineered conversational NPC workflows pairing persistent memory with speech-driven Virtual Reality interaction.',
+        'Complements 7 commercial B2B VR/AR client deliveries built via Beyond IT Technologies ($10K USD startup revenue).',
+        'Published peer-reviewed paper honored with Best Science & Tech Article Award (2024).'
       ],
-      stack: ['Time Series Forecasting', 'Predictive Modelling', 'Anomaly Detection', 'Python', 'Pandas']
+      stack: ['Large Language Models', 'NVIDIA ACE', 'Unity VR', 'Context Engineering', 'Voice Systems']
+    },
+    'rockmelon-grading': {
+      badge: 'Peer-Reviewed Paper · Gold AIoTIE 2024',
+      title: 'Automated Rockmelon Grading Tech',
+      summary:
+        'Published AIoT and computer vision solution uniting optical imaging and machine learning classifiers to automate agricultural rockmelon grading.',
+      flow: ['Optical Capture', 'Feature Encoding', 'ML Vision Classifier', 'Automated Quality Grade'],
+      highlights: [
+        'Built an automated computer vision and supervised ML classification pipeline replacing subjective crop sorting.',
+        'Part of 6+ applied AI/DL initiatives across Universiti Teknologi PETRONAS (UTP) research centers achieving 90%+ model accuracy.',
+        'Peer-reviewed publication awarded Gold Medal at AIoTIE 2024.'
+      ],
+      stack: ['Computer Vision', 'PyTorch', 'Supervised Learning', 'Feature Engineering', 'AIoT']
     }
   };
 
@@ -145,7 +161,6 @@
   function initLiveClock() {
     var targets = [
       document.getElementById('live-myt-time'),
-      document.getElementById('snapshot-myt-time'),
       document.getElementById('contact-myt-time')
     ].filter(Boolean);
 
@@ -188,6 +203,8 @@
     var eagleEl = document.getElementById('totem-eagle');
     var goatEl = document.getElementById('totem-goat');
     var ridgeEl = document.getElementById('alpine-ridge');
+    var beakCta = document.getElementById('eagle-beak-cta');
+    var replayEagleBtn = document.getElementById('replay-eagle-btn');
     var motionBtn = document.getElementById('motion-toggle');
     var pillarBtns = Array.prototype.slice.call(document.querySelectorAll('.pillar-btn[data-summon-totem]'));
     var stageChips = Array.prototype.slice.call(document.querySelectorAll('.totem-chip[data-summon-totem]'));
@@ -196,7 +213,9 @@
     if (!stage || !canvas || !owlEl || !eagleEl || !goatEl) {
       return {
         summonTotem: function () {},
-        toggleMotion: function () {}
+        toggleMotion: function () {},
+        replaySwoop: function () {},
+        emitBeakBurst: function () {}
       };
     }
 
@@ -208,14 +227,26 @@
     var shockwaves = [];
     var pointer = { x: width * 0.5, y: height * 0.4, sx: 0, sy: 0, lastX: 0, lastY: 0, active: false };
     var positions = {
-      owl: { x: 0, y: 0, w: 320, h: 320 },
-      eagle: { x: 0, y: 0, w: 360, h: 360 },
-      goat: { x: 0, y: 0, w: 320, h: 320 }
+      owl: { x: 0, y: 0, w: 300, h: 300 },
+      eagle: { x: 0, y: 0, w: 300, h: 300 },
+      goat: { x: 0, y: 0, w: 300, h: 300 }
     };
     var flight = {
-      eagle: { x: -110, dir: 1, wait: 0, lane: 0, trail: [], wingTrail: [] },
+      eagle: {
+        swoopProgress: 0,
+        swoopDuration: 2.3,
+        landed: false,
+        burstDone: false,
+        x: 0,
+        y: 0,
+        scale: 0.14,
+        beakX: 0,
+        beakY: 0,
+        trail: [],
+        wingTrail: []
+      },
       owl: { x: Math.max(0, width - 220), dir: -1, wait: 0, lane: 0, trail: [] },
-      goat: { x: -45, dir: 1, wait: 0, lane: 0 }
+      goat: { x: -24, dir: -1 }
     };
     var flightInitialized = false;
     var trailTimer = 0;
@@ -225,41 +256,29 @@
     var mode = 'auto';
     var manualFocus = 'auto';
 
-    function getTotemBounds(kind) {
-      var w = kind === 'eagle'
-        ? (eagleEl.offsetWidth || 360)
-        : kind === 'owl'
-          ? (owlEl.offsetWidth || 320)
-          : (goatEl.offsetWidth || 320);
-
-      if (kind === 'eagle') {
-        return { w: w, minX: -w * 0.92, maxX: width + w * 0.22 };
-      }
-      if (kind === 'owl') {
-        return { w: w, minX: -w * 0.95, maxX: width + w * 0.08 };
-      }
-      return { w: w, minX: -w * 0.85, maxX: width + w * 0.1 };
+    function getOwlBounds() {
+      var w = owlEl.offsetWidth || 300;
+      return { w: w, minX: -w * 0.95, maxX: width + w * 0.08 };
     }
 
     function initFlightPositions() {
-      var eagleW = eagleEl.offsetWidth || 360;
-      var owlW = owlEl.offsetWidth || 320;
-      var goatW = goatEl.offsetWidth || 320;
+      var owlW = owlEl.offsetWidth || 300;
+      var pausedAtStart = isMotionPaused();
 
-      flight.eagle.x = -eagleW * 0.28;
-      flight.eagle.dir = 1;
-      flight.eagle.wait = 0;
+      flight.eagle.swoopProgress = pausedAtStart ? 1 : 0;
+      flight.eagle.landed = pausedAtStart;
+      flight.eagle.burstDone = pausedAtStart;
+      flight.eagle.scale = pausedAtStart ? 1 : 0.14;
       flight.eagle.trail = [];
       flight.eagle.wingTrail = [];
 
-      flight.owl.x = width - owlW * 0.65;
-      flight.owl.dir = -1;
+      flight.owl.x = width >= 980 ? width * 0.42 : width * 0.32;
+      flight.owl.dir = 1;
       flight.owl.wait = 0;
       flight.owl.trail = [];
 
-      flight.goat.x = -goatW * 0.14;
-      flight.goat.dir = 1;
-      flight.goat.wait = 0;
+      flight.goat.x = width >= 980 ? Math.max(-24, width * 0.015) : -24;
+      flight.goat.dir = -1;
 
       flightInitialized = true;
     }
@@ -305,14 +324,12 @@
       if (!flightInitialized) {
         initFlightPositions();
       } else {
-        ['eagle', 'owl', 'goat'].forEach(function (kind) {
-          var b = getTotemBounds(kind);
-          if (flight[kind].x < b.minX) {
-            flight[kind].x = b.minX;
-          } else if (flight[kind].x > b.maxX) {
-            flight[kind].x = b.maxX;
-          }
-        });
+        var owlBounds = getOwlBounds();
+        if (flight.owl.x < owlBounds.minX) {
+          flight.owl.x = owlBounds.minX;
+        } else if (flight.owl.x > owlBounds.maxX) {
+          flight.owl.x = owlBounds.maxX;
+        }
         flight.eagle.trail = [];
         flight.eagle.wingTrail = [];
         flight.owl.trail = [];
@@ -362,11 +379,19 @@
       }
     }
 
+    function emitBeakBurst() {
+      var eaglePos = positions.eagle;
+      var bx = flight.eagle.beakX || (eaglePos.x + eaglePos.w * 0.245);
+      var by = flight.eagle.beakY || (eaglePos.y + eaglePos.h * 0.585);
+      emitBurst(bx, by, 'amber');
+      ensureRunning();
+    }
+
     function updateAutoFocus(scrollY) {
       if (mode !== 'auto') {
         return;
       }
-      var aboutEl = document.getElementById('about');
+      var experienceEl = document.getElementById('experience');
       var projectsEl = document.getElementById('projects');
       var achievementsEl = document.getElementById('achievements');
       var marker = scrollY + height * 0.45;
@@ -376,7 +401,7 @@
         nextFocus = 'goat';
       } else if (projectsEl && marker >= projectsEl.offsetTop) {
         nextFocus = 'eagle';
-      } else if (aboutEl && marker >= aboutEl.offsetTop) {
+      } else if (experienceEl && marker >= experienceEl.offsetTop) {
         nextFocus = 'owl';
       }
 
@@ -385,9 +410,9 @@
       }
     }
 
-    function stepHorizontalFlight(kind, speed, dt, restSeconds) {
-      var state = flight[kind];
-      var bounds = getTotemBounds(kind);
+    function stepOwlFlight(speed, dt, restSeconds) {
+      var state = flight.owl;
+      var bounds = getOwlBounds();
 
       if (state.wait > 0) {
         state.wait = Math.max(0, state.wait - dt);
@@ -401,23 +426,24 @@
         state.dir = -1;
         state.wait = restSeconds;
         state.lane += 1;
-        if (state.trail) {
-          state.trail = [];
-        }
-        if (state.wingTrail) {
-          state.wingTrail = [];
-        }
+        state.trail = [];
       } else if (state.dir === -1 && state.x < bounds.minX) {
         state.x = bounds.minX;
         state.dir = 1;
         state.wait = restSeconds;
         state.lane += 1;
-        if (state.trail) {
-          state.trail = [];
-        }
-        if (state.wingTrail) {
-          state.wingTrail = [];
-        }
+        state.trail = [];
+      }
+    }
+
+    function stepEagleSwoop(dt) {
+      var eState = flight.eagle;
+      if (eState.landed) {
+        return;
+      }
+      eState.swoopProgress = Math.min(1, eState.swoopProgress + dt / eState.swoopDuration);
+      if (eState.swoopProgress >= 1) {
+        eState.landed = true;
       }
     }
 
@@ -425,32 +451,70 @@
       var scrollY = window.scrollY || 0;
       var docRange = Math.max(600, document.documentElement.scrollHeight - height);
       var scrollProgress = Math.min(1, scrollY / docRange);
+      var isDesktop = width >= 980;
 
-      var owlW = owlEl.offsetWidth || 320;
-      var owlH = owlEl.offsetHeight || 320;
-      var eagleW = eagleEl.offsetWidth || 360;
-      var eagleH = eagleEl.offsetHeight || 360;
-      var goatW = goatEl.offsetWidth || 320;
-      var goatH = goatEl.offsetHeight || 320;
+      var owlW = owlEl.offsetWidth || 300;
+      var owlH = owlEl.offsetHeight || 300;
+      var eagleW = eagleEl.offsetWidth || 300;
+      var eagleH = eagleEl.offsetHeight || 300;
+      var goatW = goatEl.offsetWidth || 300;
+      var goatH = goatEl.offsetHeight || 300;
       var ridgeH = ridgeEl ? ridgeEl.offsetHeight || 220 : 220;
 
-      // Eagle: high-altitude thermal arc crossing left <-> right (naturally faces right)
-      var eagleX = flight.eagle.x + pointer.sx * 16;
-      var eagleLaneOffset = (flight.eagle.lane % 2) * 0.045;
-      var eagleY = height * (0.02 + eagleLaneOffset) + Math.sin(eagleX * 0.0052 + t * 0.65) * Math.min(38, height * 0.05) + pointer.sy * 10;
-      var eagleBank = Math.cos(eagleX * 0.0052 + t * 0.65) * 6 * flight.eagle.dir;
-      var eagleFlip = flight.eagle.dir === 1 ? 1 : -1;
+      // Eagle: soars from deep background center (scale 0.14) and perches upper-right facing left
+      var eState = flight.eagle;
+      var endX = isDesktop ? width - eagleW - Math.max(24, width * 0.032) : width - eagleW - 6;
+      var endY = isDesktop ? 50 : 62;
+      var startX = width * 0.36;
+      var startY = height * 0.22;
+      var p = eState.swoopProgress;
+      var ease = 1 - Math.pow(1 - p, 3);
+      var arcX = Math.sin(p * Math.PI) * (isDesktop ? -36 : -14);
+      var arcY = Math.sin(p * Math.PI) * (isDesktop ? -48 : -22);
+      var eagleScale = 0.14 + 0.86 * ease;
+      var baseX = startX + (endX - startX) * ease + arcX;
+      var baseY = startY + (endY - startY) * ease + arcY;
+      var eagleX;
+      var eagleY;
+      var eagleTilt;
 
-      // Owl: serene canopy wave crossing right <-> left (symmetrical front-facing)
+      if (eState.landed) {
+        var bobX = Math.cos(t * 0.9) * 3;
+        var bobY = Math.sin(t * 1.35) * 5.5;
+        eagleX = baseX + pointer.sx * 10 + bobX;
+        eagleY = baseY + pointer.sy * 7 + bobY - scrollProgress * 36;
+        eagleTilt = Math.sin(t * 1.1) * 1.5;
+        eagleEl.style.opacity = '';
+        if (!eState.burstDone && !isMotionPaused()) {
+          eState.burstDone = true;
+          emitBurst(eagleX + eagleW * 0.245, eagleY + eagleH * 0.585, 'amber');
+        }
+      } else {
+        eagleX = baseX + pointer.sx * 6;
+        eagleY = baseY + pointer.sy * 4;
+        eagleTilt = (1 - ease) * 12;
+        eagleEl.style.opacity = Math.min(1, 0.18 + p * 1.05).toFixed(3);
+      }
+
+      eState.x = eagleX;
+      eState.y = eagleY;
+      eState.scale = eagleScale;
+      eState.beakX = eagleX + eagleW * 0.245;
+      eState.beakY = eagleY + eagleH * 0.585;
+
+      // Owl: glides freely across the canopy side to side
       var owlX = flight.owl.x + pointer.sx * 20;
       var owlLaneOffset = (flight.owl.lane % 2) * 0.07;
-      var owlY = height * (0.24 + owlLaneOffset) + Math.sin(owlX * 0.0046 + t * 0.52) * Math.min(56, height * 0.075) - scrollProgress * 44 + pointer.sy * 12;
+      var owlY =
+        height * (0.24 + owlLaneOffset) +
+        Math.sin(owlX * 0.0046 + t * 0.52) * Math.min(54, height * 0.072) -
+        scrollProgress * 44 +
+        pointer.sy * 12;
       var owlTilt = flight.owl.dir * 4.2 + Math.cos(owlX * 0.0046 + t * 0.52) * 3.2;
 
-      // Mountain Goat: noble alpine horizon traversal along lower ridge (naturally faces left)
-      var goatX = flight.goat.x + pointer.sx * 9;
-      var goatY = height - ridgeH * 0.38 - goatH * 0.72 + Math.sin(goatX * 0.0065) * 16 - scrollProgress * 22 + pointer.sy * 5;
-      var goatFlip = flight.goat.dir === -1 ? 1 : -1;
+      // Mountain Goat: grounded firmly on the lower-left alpine ridge facing inward right
+      var goatX = (isDesktop ? Math.max(-24, width * 0.015) : -24) + pointer.sx * 8;
+      var goatY = height - ridgeH * 0.36 - goatH * 0.72 - scrollProgress * 22 + pointer.sy * 5;
 
       positions.owl = { x: owlX, y: owlY, w: owlW, h: owlH };
       positions.eagle = { x: eagleX, y: eagleY, w: eagleW, h: eagleH };
@@ -459,9 +523,25 @@
       owlEl.style.transform =
         'translate3d(' + owlX.toFixed(1) + 'px, ' + owlY.toFixed(1) + 'px, 0) rotate(' + owlTilt.toFixed(2) + 'deg)';
       eagleEl.style.transform =
-        'translate3d(' + eagleX.toFixed(1) + 'px, ' + eagleY.toFixed(1) + 'px, 0) scaleX(' + eagleFlip + ') rotate(' + (eagleBank * eagleFlip).toFixed(2) + 'deg)';
+        'translate3d(' +
+        eagleX.toFixed(1) +
+        'px, ' +
+        eagleY.toFixed(1) +
+        'px, 0) scale(' +
+        eagleScale.toFixed(3) +
+        ') scaleX(-1) rotate(' +
+        eagleTilt.toFixed(2) +
+        'deg)';
       goatEl.style.transform =
-        'translate3d(' + goatX.toFixed(1) + 'px, ' + goatY.toFixed(1) + 'px, 0) scaleX(' + goatFlip + ')';
+        'translate3d(' + goatX.toFixed(1) + 'px, ' + goatY.toFixed(1) + 'px, 0) scaleX(-1)';
+
+      if (beakCta) {
+        var ctaX = eState.beakX - 24;
+        var ctaY = eState.beakY + 10;
+        var ctaVisible = Boolean(eState.landed && scrollY < 340);
+        beakCta.style.transform = 'translate3d(' + ctaX.toFixed(1) + 'px, ' + ctaY.toFixed(1) + 'px, 0)';
+        beakCta.classList.toggle('is-ready', ctaVisible);
+      }
 
       if (ridgeEl) {
         ridgeEl.style.transform =
@@ -538,15 +618,15 @@
         return;
       }
 
-      var dt = lastTimestamp ? Math.min(0.05, (timestamp - lastTimestamp) / 1000) : 0.016;
+      var rawDt = lastTimestamp ? Math.min(0.15, (timestamp - lastTimestamp) / 1000) : 0.016;
+      var dt = Math.min(0.05, rawDt);
       lastTimestamp = timestamp;
 
       if (!isMotionPaused()) {
         animTime += dt;
         var isNarrow = width < 700;
-        stepHorizontalFlight('eagle', isNarrow ? 72 : 115, dt, 1.0);
-        stepHorizontalFlight('owl', isNarrow ? 52 : 76, dt, 1.2);
-        stepHorizontalFlight('goat', isNarrow ? 22 : 30, dt, 1.4);
+        stepEagleSwoop(rawDt);
+        stepOwlFlight(isNarrow ? 46 : 70, dt, 1.1);
       }
 
       var targetSx = pointer.active ? (pointer.x / width - 0.5) * 2 : 0;
@@ -561,19 +641,27 @@
         if (trailTimer >= 0.045) {
           trailTimer = 0;
 
-          if (flight.eagle.wait <= 0) {
+          if (!flight.eagle.landed) {
+            var eScale = flight.eagle.scale;
             flight.eagle.trail.push({
-              x: positions.eagle.x + positions.eagle.w * (flight.eagle.dir === 1 ? 0.34 : 0.66),
-              y: positions.eagle.y + positions.eagle.h * 0.48
+              x: positions.eagle.x + positions.eagle.w * 0.5 + 0.16 * positions.eagle.w * eScale,
+              y: positions.eagle.y + positions.eagle.h * 0.5
             });
             flight.eagle.wingTrail.push({
-              x: positions.eagle.x + positions.eagle.w * (flight.eagle.dir === 1 ? 0.24 : 0.76),
-              y: positions.eagle.y + positions.eagle.h * 0.3
+              x: positions.eagle.x + positions.eagle.w * 0.5 + 0.24 * positions.eagle.w * eScale,
+              y: positions.eagle.y + positions.eagle.h * 0.5 - 0.18 * positions.eagle.h * eScale
             });
             if (flight.eagle.trail.length > 26) {
               flight.eagle.trail.shift();
             }
             if (flight.eagle.wingTrail.length > 22) {
+              flight.eagle.wingTrail.shift();
+            }
+          } else {
+            if (flight.eagle.trail.length > 0) {
+              flight.eagle.trail.shift();
+            }
+            if (flight.eagle.wingTrail.length > 0) {
               flight.eagle.wingTrail.shift();
             }
           }
@@ -589,15 +677,25 @@
           }
         }
 
-        if (flight.eagle.wait <= 0 && Math.random() < 0.38) {
+        if (!flight.eagle.landed && Math.random() < 0.45) {
           spawnParticle(
-            positions.eagle.x + positions.eagle.w * (flight.eagle.dir === 1 ? 0.28 : 0.72),
-            positions.eagle.y + positions.eagle.h * 0.46,
-            -flight.eagle.dir * (0.9 + Math.random() * 0.7),
-            (Math.random() - 0.5) * 0.3,
+            positions.eagle.x + positions.eagle.w * 0.5,
+            positions.eagle.y + positions.eagle.h * 0.5,
+            -0.8 - Math.random() * 0.6,
+            (Math.random() - 0.5) * 0.4,
             1.4 + Math.random() * 1.4,
             34 + Math.random() * 14,
             'cyan'
+          );
+        } else if (flight.eagle.landed && (window.scrollY || 0) < 340 && Math.random() < 0.08) {
+          spawnParticle(
+            flight.eagle.beakX + (Math.random() - 0.5) * 14,
+            flight.eagle.beakY + 12 + Math.random() * 10,
+            (Math.random() - 0.5) * 0.35,
+            -0.35 - Math.random() * 0.35,
+            1.2 + Math.random() * 1.1,
+            30 + Math.random() * 12,
+            'amber'
           );
         }
         if (flight.owl.wait <= 0 && Math.random() < 0.3) {
@@ -611,7 +709,7 @@
             'amber'
           );
         }
-        if (flight.goat.wait <= 0 && Math.random() < 0.22) {
+        if (Math.random() < 0.2) {
           spawnParticle(
             positions.goat.x + positions.goat.w * (0.32 + Math.random() * 0.36),
             positions.goat.y + positions.goat.h * 0.68,
@@ -726,30 +824,45 @@
       stage.setAttribute('data-focus', choice);
       syncTotemControls(choice);
 
-      if (flight[choice] && positions[choice]) {
-        var b = getTotemBounds(choice);
-        var state = flight[choice];
-        if (state.wait > 0 || state.x < -b.w * 0.45 || state.x > width - b.w * 0.45) {
-          if (state.x < width * 0.5) {
-            state.x = -b.w * 0.12;
-            state.dir = 1;
+      if (choice === 'owl' && positions.owl) {
+        var owlBounds = getOwlBounds();
+        var oState = flight.owl;
+        if (oState.wait > 0 || oState.x < -owlBounds.w * 0.45 || oState.x > width - owlBounds.w * 0.45) {
+          if (oState.x < width * 0.5) {
+            oState.x = -owlBounds.w * 0.12;
+            oState.dir = 1;
           } else {
-            state.x = width - b.w * 0.88;
-            state.dir = -1;
+            oState.x = width - owlBounds.w * 0.88;
+            oState.dir = -1;
           }
-          state.wait = 0;
-          if (state.trail) {
-            state.trail = [];
-          }
-          if (state.wingTrail) {
-            state.wingTrail = [];
-          }
+          oState.wait = 0;
+          oState.trail = [];
           updateTotemTransforms(animTime);
         }
+      }
+
+      if (positions[choice]) {
         var pos = positions[choice];
         emitBurst(pos.x + pos.w * 0.5, pos.y + pos.h * 0.5, choice === 'eagle' ? 'cyan' : 'amber');
         ensureRunning();
       }
+    }
+
+    function replaySwoop() {
+      summonTotem('auto', false);
+      flight.eagle.swoopProgress = 0;
+      flight.eagle.landed = false;
+      flight.eagle.burstDone = false;
+      flight.eagle.trail = [];
+      flight.eagle.wingTrail = [];
+      if (isMotionPaused()) {
+        toggleMotion();
+      }
+      if ((window.scrollY || 0) > 180) {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+      updateTotemTransforms(animTime);
+      ensureRunning();
     }
 
     function toggleMotion() {
@@ -784,6 +897,10 @@
         summonTotem(btn.getAttribute('data-summon-totem'), false);
       });
     });
+
+    if (replayEagleBtn) {
+      replayEagleBtn.addEventListener('click', replaySwoop);
+    }
 
     if (motionBtn) {
       motionBtn.addEventListener('click', toggleMotion);
@@ -833,7 +950,9 @@
 
     return {
       summonTotem: summonTotem,
-      toggleMotion: toggleMotion
+      toggleMotion: toggleMotion,
+      replaySwoop: replaySwoop,
+      emitBeakBurst: emitBeakBurst
     };
   }
 
@@ -992,9 +1111,9 @@
     }
 
     var roles = [
-      'AI & Machine Learning Systems',
-      'Full-Stack & Automation Engineering',
-      'VR/AR & LLM Interactive Experiences'
+      'Agentic AI & MCP Architectures',
+      'Databricks MLOps & Cost Optimization',
+      'Enterprise LLMs & Customer-Facing R&D'
     ];
     var idx = 0;
 
@@ -1518,7 +1637,86 @@
     return copyText;
   }
 
-  function initCommandPalette(toggleTheme, openDrawer, copyEmailFn, totemCtrl) {
+  function initBriefModal(onBeakBurst) {
+    var dialog = document.getElementById('resume-brief-modal');
+    var beakCta = document.getElementById('eagle-beak-cta');
+    var closeBtn = document.getElementById('brief-close');
+    var goExpBtn = document.getElementById('brief-go-exp');
+    var goProjBtn = document.getElementById('brief-go-proj');
+    var triggers = document.querySelectorAll('[data-open-brief="true"]');
+
+    if (!dialog) {
+      return function () {};
+    }
+
+    function openBrief() {
+      if (typeof onBeakBurst === 'function') {
+        onBeakBurst();
+      }
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
+
+    function closeBrief() {
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
+
+    if (beakCta) {
+      beakCta.addEventListener('click', openBrief);
+    }
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', openBrief);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeBrief);
+    }
+
+    function scrollToSection(id) {
+      closeBrief();
+      var el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    if (goExpBtn) {
+      goExpBtn.addEventListener('click', function () {
+        scrollToSection('experience');
+      });
+    }
+
+    if (goProjBtn) {
+      goProjBtn.addEventListener('click', function () {
+        scrollToSection('projects');
+      });
+    }
+
+    dialog.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      closeBrief();
+    });
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) {
+        closeBrief();
+      }
+    });
+
+    return openBrief;
+  }
+
+  function initCommandPalette(toggleTheme, openDrawer, copyEmailFn, totemCtrl, openBriefFn) {
     var dialog = document.getElementById('command-palette');
     var input = document.getElementById('cmdk-input');
     var listEl = document.getElementById('cmdk-list');
@@ -1539,26 +1737,29 @@
     }
 
     var commands = [
-      { group: 'Navigation', label: 'About & Multilingual Profile', hint: '#about', run: function () { jumpTo('#about'); } },
-      { group: 'Navigation', label: 'Technical Stack & Domains', hint: '#expertise', run: function () { jumpTo('#expertise'); } },
-      { group: 'Navigation', label: 'Featured Projects', hint: '#projects', run: function () { jumpTo('#projects'); } },
-      { group: 'Navigation', label: 'Honors & Competitions', hint: '#achievements', run: function () { jumpTo('#achievements'); } },
+      { group: 'Navigation', label: 'Work Experience & Impact', hint: '#experience', run: function () { jumpTo('#experience'); } },
+      { group: 'Navigation', label: 'Skills, Stack & Certifications', hint: '#expertise', run: function () { jumpTo('#expertise'); } },
+      { group: 'Navigation', label: 'Projects & Publications', hint: '#projects', run: function () { jumpTo('#projects'); } },
+      { group: 'Navigation', label: 'Education, Patents & Honors', hint: '#achievements', run: function () { jumpTo('#achievements'); } },
       { group: 'Navigation', label: 'Contact & Links', hint: '#contact', run: function () { jumpTo('#contact'); } },
 
+      { group: 'Totem Stage', label: 'Open Executive Brief (Eagle\u2019s Scroll)', hint: 'Scroll', run: function () { openBriefFn(); } },
+      { group: 'Totem Stage', label: 'Replay Eagle Swoop-In', hint: 'Swoop', run: function () { totemCtrl.replaySwoop(); } },
       { group: 'Totem Stage', label: 'Spotlight Horned Owl (Resourceful)', hint: 'Owl', run: function () { totemCtrl.summonTotem('owl', false); } },
-      { group: 'Totem Stage', label: 'Spotlight Soaring Eagle (Resilient)', hint: 'Eagle', run: function () { totemCtrl.summonTotem('eagle', false); } },
+      { group: 'Totem Stage', label: 'Spotlight Perched Eagle (Resilient)', hint: 'Eagle', run: function () { totemCtrl.summonTotem('eagle', false); } },
       { group: 'Totem Stage', label: 'Spotlight Alpine Goat (Curious)', hint: 'Goat', run: function () { totemCtrl.summonTotem('goat', false); } },
       { group: 'Totem Stage', label: 'Auto Scroll Choreography (All Totems)', hint: 'Auto', run: function () { totemCtrl.summonTotem('auto', false); } },
       { group: 'Totem Stage', label: 'Pause / Play Background Motion', hint: 'Motion', run: function () { totemCtrl.toggleMotion(); } },
 
-      { group: 'Case Studies', label: 'VR-AI Simulation (NVIDIA ACE)', hint: 'Case Study', run: function () { openDrawer('vr-ai-simulation', triggerBtn); } },
-      { group: 'Case Studies', label: 'HDCR Protein Prediction (AlphaFold 2/3)', hint: 'Case Study', run: function () { openDrawer('hdcr-protein', triggerBtn); } },
-      { group: 'Case Studies', label: 'Smart Rockmelon Grader (Gold · AIoTIE)', hint: 'Case Study', run: function () { openDrawer('rockmelon-grader', triggerBtn); } },
-      { group: 'Case Studies', label: 'Tree-Planting Platform (Dell Hack2Hire)', hint: 'Case Study', run: function () { openDrawer('tree-planting', triggerBtn); } },
-      { group: 'Case Studies', label: 'Asset Integrity Forecasting', hint: 'Case Study', run: function () { openDrawer('asset-integrity', triggerBtn); } },
+      { group: 'Case Studies', label: 'LeJoT: Databricks Runtime & Cost Prediction', hint: 'Patent 2 · <10% MAPE', run: function () { openDrawer('lejot-databricks', triggerBtn); } },
+      { group: 'Case Studies', label: 'LUDP DICE: On-Prem Data Ingestion Agent', hint: 'Patent 1 · 70% Savings', run: function () { openDrawer('ludp-dice', triggerBtn); } },
+      { group: 'Case Studies', label: 'FIFA AI Pro: FIFA World Cup 2026', hint: '4.5/5★ · 1,000+ Users', run: function () { openDrawer('fifa-ai-pro', triggerBtn); } },
+      { group: 'Case Studies', label: 'GTM AI Agent & NA Platform Migration', hint: '60%+ Faster · 98%+ SLA', run: function () { openDrawer('gtm-na-migration', triggerBtn); } },
+      { group: 'Case Studies', label: 'Human-Like VR NPCs Through LLMs', hint: 'Paper · Best Article', run: function () { openDrawer('vr-llm-npcs', triggerBtn); } },
+      { group: 'Case Studies', label: 'Automated Rockmelon Grading Tech', hint: 'Paper · Gold AIoTIE', run: function () { openDrawer('rockmelon-grading', triggerBtn); } },
 
       { group: 'Actions', label: 'Toggle Dark / Light Theme', hint: 'Theme', run: function () { toggleTheme(); } },
-      { group: 'Actions', label: 'Copy Email (beyondittechno@gmail.com)', hint: 'Clipboard', run: function () { copyEmailFn('beyondittechno@gmail.com'); } },
+      { group: 'Actions', label: 'Copy Email (shaarinesh@gmail.com)', hint: 'Clipboard', run: function () { copyEmailFn('shaarinesh@gmail.com'); } },
       { group: 'Actions', label: 'Open GitHub Profile (owleaglegoat)', hint: 'External', run: function () { window.open('https://github.com/owleaglegoat', '_blank', 'noopener,noreferrer'); } },
       { group: 'Actions', label: 'Open LinkedIn Profile', hint: 'External', run: function () { window.open('https://linkedin.com/in/haarinesh-selvaraju', '_blank', 'noopener,noreferrer'); } }
     ];
@@ -1727,6 +1928,7 @@
   var toggleThemeFn = initThemeToggle();
   initLiveClock();
   var totemCtrl = initTotemStage();
+  var openBriefFn = initBriefModal(totemCtrl.emitBeakBurst);
   initNavigationAndScroll();
   initRoleRotation();
   var applyExpertiseFilter = initExpertiseControls();
@@ -1736,5 +1938,5 @@
   initProjectFilters();
   var openDrawerFn = initCaseStudyDrawer();
   var copyEmailFn = initCopyEmail();
-  initCommandPalette(toggleThemeFn, openDrawerFn, copyEmailFn, totemCtrl);
+  initCommandPalette(toggleThemeFn, openDrawerFn, copyEmailFn, totemCtrl, openBriefFn);
 })();
