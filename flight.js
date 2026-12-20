@@ -32,7 +32,7 @@
   let frame = 0;
   let lastPaint = 0;
   let skyTime = 0;
-  let paused = root.dataset.motion === 'paused' || reduce.matches;
+  let paused = root.dataset.motion === 'paused';
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
   const mix = (a, b, t) => a + (b - a) * t;

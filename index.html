@@ -22,7 +22,8 @@
   <script>
     (function () {
       document.documentElement.classList.add('js-enabled');
-      var motion = 'running';
+      // Use the device preference until the visitor chooses Play or Pause.
+      var motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'paused' : 'running';
       try {
         var savedTheme = localStorage.getItem('portfolio-theme');
         if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -31,11 +32,10 @@
           document.documentElement.dataset.theme = 'light';
         }
         var savedMotion = localStorage.getItem('portfolio-motion');
-        if (savedMotion === 'paused') motion = 'paused';
+        if (savedMotion === 'paused' || savedMotion === 'running') motion = savedMotion;
       } catch (e) {
         // Fallback silently when storage is unavailable
       }
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) motion = 'paused';
       document.documentElement.dataset.motion = motion;
     })();
   </script>
@@ -1192,7 +1192,7 @@
     Copied shaarinesh@gmail.com to clipboard
   </div>
 
-  <script src="./flight.js?v=wind"></script>
+  <script src="./flight.js?v=motion-choice"></script>
   <script src="./script.js?v=timeline"></script>
 </body>
 </html>
