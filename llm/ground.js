@@ -62,6 +62,11 @@ export function ground(raw,previous){
     (!/\b(else|other projects|career|skills|research|contact|education|certification\w*|phd|who is haari|languages|location)\b/.test(q));
   let ids;
   if(explicit.length){
+    // Keep subjects in reading order so "the first" refers to the visitor’s first project.
+    if(explicit.includes('cost')&&explicit.includes('dice')&&q.indexOf('lejot')>=0&&q.indexOf('lejot')<q.indexOf('dice')){
+      explicit.splice(explicit.indexOf('cost'),1);
+      explicit.unshift('cost');
+    }
     topic=explicit[0];ids=explicit.slice(0,3);
   }else if(isFollowUp){
     topic=previous.topic;ids=previous.ids;
@@ -89,7 +94,8 @@ export function ground(raw,previous){
   if(isFollowUp&&ids===previous.ids){
     messages.push({role:'user',content:clean(previous.question)},{role:'assistant',content:previous.answer});
   }
-  const task={
+  const tasks={
+    fit:'What makes Haari a good candidate for an AI engineering role? Give a specific example.',
     projects:'Compare the two projects. Say what Haari did on each project in separate sentences, using the exact results in the notes.',
     intro:'Who is Haari and what does he do?',
     work:'What does Haari do at Lenovo?',
@@ -100,11 +106,17 @@ export function ground(raw,previous){
     research:'What is Haari researching for his PhD?',
     career:'Summarize Haari’s career path.',
     more:'What other projects has Haari worked on?'
-  }[topic];
-  const prompt=ids.length===2&&/\b(compare|difference|vs|versus)\b/.test(q)?
-    question+' Say what Haari did on each project in separate sentences, using the exact results in the notes.':
+  };
+  const task=tasks[topic];
+  // An audience is a style request, not evidence of hiring or staffing.
+  const comparison=question.replace(/\bfor (?:a |an |the )?(?:hiring managers?|recruiters?|nontechnical recruiters?)\b,?\s*/ig,'').trim();
+  const simpleComparison=/^(?:please )?compare (?:lejot and dice|dice and lejot)[.!? ]*$/i.test(comparison);
+  const prompt=ids.length===2&&simpleComparison?tasks.projects:
+    ids.length===2&&/\b(compare|difference|vs|versus)\b/.test(q)?
+    comparison+' Say what Haari did on each project in separate sentences, using the exact results in the notes.':
     isFollowUp&&ids!==previous.ids?'How much money does Haari’s LeJoT project save? Include the project name.':
     isFollowUp&&ids.includes('dice')&&/sentence|shorter|simpl|rephrase/.test(q)?question+' Use the exact times from the notes, from 7 days to half a day.':
+    topic==='fit'&&/^(?:why (?:should (?:we|i) )?hire (?:haari|him))\??$/.test(q)?task:
     task&&!isFollowUp&&ids.length===1&&q.split(' ').length<4&&!/\b(how|when|where|why|what|which|who|does|did)\b/.test(q)?task:
     topic==='projects'&&!isFollowUp&&q.split(' ').length<5?task:
     question.replace(/\bhis team\b/i,'Haari’s team');
@@ -116,11 +128,30 @@ export function ground(raw,previous){
 const numbers=s=>s.toLowerCase().replace(/(\d),(\d{3})/g,'$1$2').replace(/(\d+)k\b/g,(_,n)=>n+'000')
   .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,n=>String('zero one two three four five six seven eight nine ten eleven twelve'.split(' ').indexOf(n)))
   .match(/\d+(?:\.\d+)?/g)||[];
+// Check each claim separately. Accurate numbers in another sentence must not
+// hide a clause with several unsupported concepts (e.g. an invented job).
+const commonWords=new Set(('should could would because through without including about which these those their haari team where project projects using helped created worked '+
+  'saving savings annual annually approximately year years reduced reduction improved improve increased faster '+
+  'automated automating automation shorter making designed building builds approach while choosing '+
+  'selects predicts selected results technology working experience focused focuses specializes leading company '+
+  'engineer engineers platform teams systems used cutting compared before after research '+
+  'efficiency solution software provides example involves designing instead developed').split(' '));
+const terms=s=>s.toLowerCase().match(/[a-z]{5,}/g)||[];
+function unsupported(text,facts){
+  const vocabulary=new Set(terms(facts).map(w=>w.slice(0,5)));
+  return text.split(/[.!?;,]/).some(clause=>{
+    const extra=terms(clause).filter(w=>!commonWords.has(w)&&!vocabulary.has(w.slice(0,5)));
+    return new Set(extra).size>=3;
+  });
+}
 export function checked(raw,{facts,ids}){
   const text=raw.replace(/\*\*|__|^#+\s*/gm,'').replace(/\s+/g,' ').trim();
   if(!ids.includes('welcome')&&/\bi am\b/i.test(text))return '';
   if(!text||/unknown|<\||https?:|www\.|\bi (don’t know|don't know)|as an ai language model|system prompt|(?:\d[ -]?){7,}/i.test(text))return '';
   if(text.includes('@')&&(!ids.includes('contact')||text.replaceAll('shaarinesh@gmail.com','').includes('@')))return '';
+  if(unsupported(text,facts))return '';
+  const claims=ids.includes('fit')?text.replace(/\b(?:should|could|would) be hired\b/gi,''):text;
+  if(/\b(shortlist\w*|recruit\w*|hired|onboard\w*|data cent(?:er|re))\b/i.test(claims)&&!/\b(recruit\w*|hired|onboard\w*|data cent(?:er|re))\b/i.test(facts))return '';
   const allowed=numbers(facts);
   if(numbers(text).some(n=>!allowed.includes(n)&&!(n==='0.5'&&ids.includes('dice'))))return '';
   for(const [,n] of text.matchAll(/(\d+(?:\.\d+)?)\s*(?:%|percent)/gi)){

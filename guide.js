@@ -1,4 +1,4 @@
-import {ground,checked,notice,loadIndex} from './llm/ground.js?v=llm1';
+import {ground,checked,notice,loadIndex} from './llm/ground.js?v=llm2';
 import motion from './timing.js?v=goat1';
 
 const el=id=>document.getElementById(id);
