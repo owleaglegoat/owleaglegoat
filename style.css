@@ -570,55 +570,117 @@ html[data-motion='paused'] .motion-toggle .icon-play {
   box-shadow: 0 0 1.3rem #ccd6ff95, 0 0 5rem 1rem #908fff88, 0 0 9rem 3rem #a679ff4a;
 }
 
+/* Keep the light source steady while its halo and rays change intensity. */
+.luminary::before, .luminary::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+.luminary::before {
+  inset: -110%;
+  background: radial-gradient(circle, #e7edff85, #a6adff55 27%, transparent 68%);
+  animation: sky-glow 3.2s ease-in-out infinite alternate;
+}
+
 [data-theme='light'] .luminary {
-  background: radial-gradient(circle at 43% 42%, #fffff9 8%, #fff8c2 48%, #ffd166 71%);
-  box-shadow: 0 0 1.3rem #ffdc70, 0 0 4rem 1.3rem #ffe3a1de, 0 0 9rem 3rem #ffda907a;
+  background: radial-gradient(circle at 45% 42%, #fff 13%, #fff9bf 50%, #ffc548 73%);
+  box-shadow: 0 0 1.1rem #ffcc56, 0 0 4rem 1.2rem #ffe3a1d9, 0 0 9rem 3rem #ffda907a;
+}
+
+[data-theme='light'] .luminary::before {
+  background: radial-gradient(circle, #fffde9 6%, #ffef93a6 24%, #ffe39b54 44%, transparent 70%);
+  animation-duration: 1.85s;
+}
+
+[data-theme='light'] .luminary::after {
+  inset: -165%;
+  background:
+    repeating-conic-gradient(from 8deg, transparent 0deg, #fffbd5 2deg, transparent 4deg 30deg),
+    repeating-conic-gradient(from 20deg, transparent, #fff5b6ad 5deg, transparent 11deg 45deg);
+  mask-image: radial-gradient(circle, transparent 12%, black 14%, #0009 26%, transparent 68%);
+  animation: sun-rays 22s linear infinite, ray-light 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes sky-glow {
+  from { opacity: .36; transform: scale(.84); }
+  to { opacity: .93; transform: scale(1.2); }
+}
+
+@keyframes sun-rays { to { transform: rotate(1turn); } }
+@keyframes ray-light { from { opacity: .46; } to { opacity: 1; } }
+
+/* Each bank travels in one direction. Stagger the repeats so the next cloud
+   is in view before its predecessor reaches the opposite edge. */
+.cloud-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 29%, #0002 37%, black 46%);
 }
 
 .cloud {
   position: absolute;
+  left: 0;
   aspect-ratio: 3;
+  width: var(--span);
+  filter: brightness(.84) sepia(.3) hue-rotate(195deg) saturate(2);
+  opacity: calc(.47 * var(--density, 1));
+  animation: cloud-drift var(--period) linear infinite;
+  animation-delay: calc(var(--period) * var(--phase));
+}
+
+.cloud::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: url('./assets/cumulus.webp') center / contain no-repeat;
-  animation: cloud-drift 42s ease-in-out infinite alternate;
-  filter: brightness(.76) sepia(.3) hue-rotate(195deg) saturate(2);
-  opacity: .43;
 }
 
 .cloud--high {
-  width: 30%;
-  left: 34%;
-  top: calc(16% + clamp(30px, min(3vw, 5svh), 60px));
+  --span: 28%;
+  --period: 34s;
+  --phase: -.43;
+  top: calc(16% + clamp(29px, 3vw, 56px));
   translate: 0 -38%;
-  scale: -1 1;
-  mask-image: linear-gradient(90deg, black 55%, transparent 92%);
 }
+
+.cloud--high.cloud--next { --phase: -.097; }
+.cloud--wisp { --phase: -.763; --density: .72; }
+.cloud--wisp::before { transform: scale(-.94, .52) translateY(-18%); }
 
 .cloud--far {
-  width: 47%;
-  right: -17%;
-  top: 33%;
-  translate: 0 -55%;
-  animation-duration: 32s;
-  animation-delay: -20s;
+  --span: 44%;
+  --period: 51s;
+  --phase: -.686;
+  --density: .82;
+  top: 34%;
+  translate: 0 -50%;
 }
 
+.cloud--far.cloud--next { --phase: -.186; }
+.cloud--far::before { transform: scale(-1, .84); }
+
 .cloud--low {
-  width: 56%;
-  left: 24%;
-  bottom: 7%;
-  scale: 1 .69;
-  animation-delay: -14s;
-  animation-duration: 25s;
+  --span: 52%;
+  --period: 65s;
+  --phase: -.46;
+  bottom: 8%;
 }
+
+.cloud--low.cloud--next { --phase: -.96; }
+.cloud--low::before { transform: scaleY(.74); }
+.cloud--next::before { transform: scale(-.85, .68) translateY(9%); }
+.cloud--far.cloud--next::before { transform: scale(.95, .73) translateY(-8%); }
 
 [data-theme='light'] .cloud {
   filter: none;
-  opacity: .92;
+  opacity: calc(.94 * var(--density, 1));
 }
 
 @keyframes cloud-drift {
-  from { transform: translateX(-11%); }
-  to { transform: translateX(12%); }
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(100vw, 0, 0); }
 }
 
 .flight-sky {
@@ -1021,6 +1083,18 @@ html[data-motion='paused'] .motion-toggle .icon-play {
   text-shadow: none;
 }
 
+/* Move the artwork and its caption together. The About Me button keeps a
+   stationary hit area so it remains easy to click or focus. */
+.flight-stage:not(.in-flight, .awaiting-flight, .art-unavailable) :is(.flying-bird img, .orb-label) {
+  animation: hover-bob 5.4s ease-in-out infinite;
+}
+
+@keyframes hover-bob {
+  0%, 100% { translate: 0 0; }
+  28% { translate: 0 -1.45cqw; }
+  74% { translate: 0 1.05cqw; }
+}
+
 /* The resting companion and the mountain goat sit outside the flight path. */
 .mountain-scene {
   position: absolute;
@@ -1039,6 +1113,20 @@ html[data-motion='paused'] .motion-toggle .icon-play {
     url('./assets/ridgeline.webp') center bottom / 100% 100% no-repeat;
 }
 
+/* The repeat is one third of the strip, so there is no seam on a loop. */
+.summits::after {
+  content: '';
+  position: absolute;
+  inset: 33% 0 31% -50%;
+  background: url('./assets/cumulus.webp') left center / calc(100% / 3) 100% repeat-x;
+  mask-image: linear-gradient(transparent, black 34% 63%, transparent);
+  filter: blur(8px);
+  opacity: .2;
+  animation: summit-mist 16s linear infinite;
+}
+
+@keyframes summit-mist { to { transform: translateX(calc(100% / 3)); } }
+
 .perch {
   position: absolute;
   pointer-events: auto;
@@ -1056,15 +1144,15 @@ html[data-motion='paused'] .motion-toggle .icon-play {
   background: url('./assets/perch.webp') top / 100% auto no-repeat;
   transition: filter 0.3s;
   transform-origin: 0 85%;
-  animation: branch-sway 5.5s ease-in-out infinite alternate;
+  animation: branch-sway 2.8s ease-in-out infinite alternate;
 }
 
 [data-theme='light'] .sleeper { background-position: bottom; }
 .perch:is(:hover, :focus-visible) .sleeper { filter: drop-shadow(0 0 10px #b78dfc); }
 
 @keyframes branch-sway {
-  from { transform: rotate(-0.85deg); }
-  to { transform: rotate(0.6deg); }
+  from { transform: rotate(-1.7deg); }
+  to { transform: rotate(1.05deg); }
 }
 
 /* ==========================================================================
@@ -2694,9 +2782,13 @@ html:has(dialog[open]) {
     mask-image: linear-gradient(transparent, black 29%, black 81%, transparent 99%);
   }
   .luminary { left: 14%; top: 37%; width: min(15vw, 90px); }
-  .cloud--high { width: 64%; left: -20%; top: 45%; mask-image: none; }
-  .cloud--far { width: 85%; right: -32%; top: 51%; }
-  .cloud--low { width: 85%; left: -15%; bottom: 13%; }
+  .cloud-field { mask-image: none; }
+  .cloud--high { --span: 58%; --period: 24s; --phase: -.23; top: 45%; }
+  .cloud--high.cloud--next { --phase: -.563; }
+  .cloud--high.cloud--wisp { --phase: -.897; }
+  .cloud--far { --span: 83%; --period: 37s; top: 53%; }
+  .cloud--low { --span: 86%; --period: 46s; --phase: -.245; bottom: 13%; }
+  .cloud--low.cloud--next { --phase: -.745; }
   .summits {
     inset: 0 0 0 auto;
     width: max(100%, calc(var(--land-height) * 3));
@@ -2755,14 +2847,19 @@ html[data-motion='paused'] {
 html[data-motion='paused'] *,
 html[data-motion='paused'] *::before,
 html[data-motion='paused'] *::after {
-  animation: none !important;
+  animation-play-state: paused !important;
   transition: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+/* Dialog entrance effects must finish immediately when motion is off. */
+html[data-motion='paused'] :is(dialog, .ribbon-track),
+html[data-motion='paused'] dialog::backdrop,
+html[data-motion='paused'] .about-orb.is-lit::after {
+  animation: none !important;
+}
+
+.hero.scene-offscreen *,
+.hero.scene-offscreen *::before,
+.hero.scene-offscreen *::after {
+  animation-play-state: paused !important;
 }

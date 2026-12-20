@@ -31,6 +31,7 @@
   let lastFrame = null;
   let frame = 0;
   let lastPaint = 0;
+  let skyTime = 0;
   let paused = root.dataset.motion === 'paused' || reduce.matches;
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
@@ -56,7 +57,7 @@
     canvas.height = Math.round(height * density);
     sky?.setTransform(density, 0, 0, density, 0, 0);
     if (elapsed !== null) prepareWings();
-    if (paused) paintSky(0, 1);
+    if (paused) paintSky(skyTime, 1);
   }
 
   function prepareWings() {
@@ -82,43 +83,72 @@
       const y = baseline + band * 0.12 * side;
       const gradient = sky.createLinearGradient(0, y - side * 0.7, 0, y + side * 0.12);
       gradient.addColorStop(0, 'rgba(' + colors[band] + ',0)');
-      gradient.addColorStop(0.74, 'rgba(' + colors[band] + ',0.11)');
+      gradient.addColorStop(0.74, 'rgba(' + colors[band] + (isDay() ? ',0.06)' : ',0.18)'));
       gradient.addColorStop(1, 'rgba(' + colors[band] + ',0)');
       sky.fillStyle = gradient;
       sky.beginPath();
       sky.moveTo(0, 0);
       for (let x = 0; x <= width + 20; x += 20) {
-        sky.lineTo(x, y + Math.sin(x * 0.005 + time * 0.33 + band * 3) * side * 0.11);
+        sky.lineTo(x, y + Math.sin(x * 0.007 - time * 0.65 + band * 3) * side * 0.12);
       }
       sky.lineTo(width, 0);
       sky.fill();
     }
   }
 
+  // Each meteor brightens briefly and leaves a narrowing tail in the night sky.
+  function shootingStar(t, from, to, level) {
+    if (t >= 1) return;
+    const x = width * mix(from, to, t);
+    const y = centerY + side * (level + t * 0.31);
+    const dx = width * (from - to) * 0.38;
+    const dy = -side * 0.31 * 0.38;
+    sky.save();
+    sky.translate(x, y);
+    sky.globalAlpha = Math.sin(Math.PI * t);
+    const light = sky.createLinearGradient(0, 0, dx, dy);
+    light.addColorStop(0, '#fff');
+    light.addColorStop(0.23, '#d9dcffb3');
+    light.addColorStop(1, '#9688ff00');
+    sky.fillStyle = light;
+    sky.beginPath();
+    sky.moveTo(0, -1.2);
+    sky.lineTo(dx, dy);
+    sky.lineTo(0, 1.2);
+    sky.fill();
+    flare(0, 0, 16, 1);
+    sky.restore();
+  }
+
   function paintSky(time, progress, x = 0, y = 0) {
     if (!sky) return;
     sky.clearRect(0, 0, width, height);
-    drawAurora(time / 1000);
+    const light = isDay();
+    const seconds = time / 1000;
+    const small = width <= 800;
+    drawAurora(seconds);
+    if (!light && !paused) {
+      shootingStar(((seconds + 5.6) % 7.4) / 1.35, 1.01, small ? 0.55 : 0.82, -0.33);
+      shootingStar(((seconds + 6.1) % 11.2) / 1.65, small ? 0.48 : 0.67, small ? -0.04 : 0.42, -0.31);
+    }
     sky.save();
     sky.translate(centerX + x, centerY + y);
     const rush = Math.sin(Math.PI * ease((progress - 0.25) / 0.68));
-    const light = isDay();
-    const seconds = time / 1000;
     const pulse = ease((progress - 0.75) / 0.15) * (1 - ease((progress - 0.9) / 0.1));
     flare(0, 0.04 * side, side * 0.64, 0.12 + 0.34 * rush);
     const count = width < 800 ? 190 : dust.length;
     sky.lineCap = 'round';
     for (let i = 0; i < count; i++) {
       const p = dust[i];
-      const r = (p.radius + seconds * 0.005 * p.speed + ease(progress / 0.91) * p.speed) % 1;
+      const r = (p.radius + seconds * 0.027 * p.speed + ease(progress / 0.91) * p.speed) % 1;
       const d = (0.055 + r * 0.93) * side;
-      const x = Math.cos(p.angle) * d * 1.26;
-      const y = Math.sin(p.angle) * d * 0.78 + side * 0.065;
+      const x = Math.cos(p.angle) * d * 1.26 + 13 * Math.sin(seconds * 0.92 + p.angle);
+      const y = Math.sin(p.angle) * d * 0.78 + side * 0.065 + 8 * Math.cos(seconds * p.speed);
       const size = p.size * (width < 800 ? 0.8 : 1);
-      const twinkle = 0.58 + 0.36 * Math.sin(seconds * p.speed + p.angle * 4);
+      const twinkle = 0.55 + 0.44 * Math.sin(seconds * 2.3 * p.speed + p.angle * 4);
       sky.globalAlpha = twinkle * ease(r * 5) * (1 - ease((r - 0.7) / 0.3));
-      sky.strokeStyle = light ? '#6945b3' : p.warm ? '#e3c4ff' : '#b2d9ff';
-      sky.lineWidth = size;
+      sky.strokeStyle = light ? (p.warm ? '#fff' : '#9a70d1') : p.warm ? '#e3c4ff' : '#b2d9ff';
+      sky.lineWidth = size * (light ? 1.4 : 1);
       sky.beginPath();
       const tail = rush * 0.067 * p.speed;
       sky.moveTo(x, y);
@@ -282,13 +312,15 @@
     // Let the idle embers drift at a lower frame rate than the entrance.
     if (elapsed !== null || now - lastPaint > 40) {
       lastPaint = now;
-      if (elapsed !== null && lastFrame !== null) elapsed += now - lastFrame;
+      const delta = lastFrame === null ? 0 : now - lastFrame;
+      skyTime += delta;
+      if (elapsed !== null) elapsed += delta;
       lastFrame = now;
       const progress = elapsed === null ? 1 : clamp(elapsed / duration);
-      if (progress < 1) fly(progress, now);
+      if (progress < 1) fly(progress, skyTime);
       else {
         if (elapsed !== null) land();
-        paintSky(now, 1);
+        paintSky(skyTime, 1);
       }
     }
     frame = requestAnimationFrame(tick);
@@ -306,7 +338,7 @@
     lastFrame = null;
     stage.classList.remove('awaiting-flight');
     stage.classList.add('in-flight');
-    fly(0, performance.now());
+    fly(0, skyTime);
     wake();
   }
 
@@ -321,11 +353,12 @@
 
   function setPaused(value) {
     paused = value;
+    lastFrame = null;
     syncControls();
     if (paused) {
       pendingFlight = false;
       land();
-      paintSky(lastPaint, 1);
+      paintSky(skyTime, 1);
     } else wake();
     try { localStorage.setItem('portfolio-motion', root.dataset.motion); } catch {}
   }
@@ -348,14 +381,14 @@
       pendingFlight = false;
       land();
       syncControls();
-      paintSky(lastPaint, 1);
+      paintSky(skyTime, 1);
     }
   });
   orb.addEventListener('focus', () => {
     if (elapsed !== null || pendingFlight) {
       pendingFlight = false;
       land();
-      paintSky(lastPaint, 1);
+      paintSky(skyTime, 1);
     }
   });
   document.addEventListener('visibilitychange', () => {
@@ -363,10 +396,14 @@
     wake();
   });
   if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      hero.classList.toggle('scene-offscreen', !entry.isIntersecting);
+    }).observe(hero);
     new IntersectionObserver(entries => {
       const entry = entries[entries.length - 1];
       visible = entry.isIntersecting;
       if (!visible) {
+        lastFrame = null;
         if (elapsed !== null) pendingFlight = true;
         land();
         stage.classList.toggle('awaiting-flight', pendingFlight && !paused);
@@ -388,7 +425,7 @@
     stage.classList.toggle('art-unavailable', missing);
     syncControls();
     land();
-    paintSky(lastPaint, 1);
+    paintSky(skyTime, 1);
     // Changing themes while reading a project should save the flight for
     // the next time the visitor can see the bird.
     const bounds = stage.getBoundingClientRect();

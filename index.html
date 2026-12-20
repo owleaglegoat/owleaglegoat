@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-motion="running">
+<html lang="en" data-theme="dark" data-motion="paused">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,6 +22,7 @@
   <script>
     (function () {
       document.documentElement.classList.add('js-enabled');
+      var motion = 'running';
       try {
         var savedTheme = localStorage.getItem('portfolio-theme');
         if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -30,16 +31,16 @@
           document.documentElement.dataset.theme = 'light';
         }
         var savedMotion = localStorage.getItem('portfolio-motion');
-        if (savedMotion === 'paused' || savedMotion === 'running') {
-          document.documentElement.setAttribute('data-motion', savedMotion);
-        }
+        if (savedMotion === 'paused') motion = 'paused';
       } catch (e) {
         // Fallback silently when storage is unavailable
       }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) motion = 'paused';
+      document.documentElement.dataset.motion = motion;
     })();
   </script>
 
-  <link rel="stylesheet" href="./style.css?v=timeline" />
+  <link rel="stylesheet" href="./style.css?v=wind" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -239,9 +240,15 @@
         <div class="bird-scene">
           <div class="alpine-sky" aria-hidden="true">
             <div class="luminary"></div>
-            <div class="cloud cloud--high"></div>
-            <div class="cloud cloud--far"></div>
-            <div class="cloud cloud--low"></div>
+            <div class="cloud-field">
+              <div class="cloud cloud--far"></div>
+              <div class="cloud cloud--far cloud--next"></div>
+              <div class="cloud cloud--high"></div>
+              <div class="cloud cloud--high cloud--next"></div>
+              <div class="cloud cloud--high cloud--wisp"></div>
+              <div class="cloud cloud--low"></div>
+              <div class="cloud cloud--low cloud--next"></div>
+            </div>
           </div>
           <p class="motto" aria-label="My TIME motto. Open to curiosity, maximize efforts.">
             <span>open <b>T</b>o cur<b>I</b>osity, maxi<b>M</b>ize <b>E</b>fforts</span>
@@ -1185,7 +1192,7 @@
     Copied shaarinesh@gmail.com to clipboard
   </div>
 
-  <script src="./flight.js"></script>
+  <script src="./flight.js?v=wind"></script>
   <script src="./script.js?v=timeline"></script>
 </body>
 </html>
