@@ -778,6 +778,23 @@
     return copyText;
   }
 
+  function initCareerTimeline() {
+    const toggle = document.getElementById('career-toggle');
+    const entries = Array.from(document.querySelectorAll('#career-timeline details'));
+    const allOpen = () => entries.every(entry => entry.open);
+    const label = toggle.querySelector('span');
+    const syncLabel = () => {
+      label.textContent = allOpen() ? 'Collapse all' : 'Expand all';
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const expand = !allOpen();
+      entries.forEach(entry => { entry.open = expand; });
+    });
+    entries.forEach(entry => entry.addEventListener('toggle', syncLabel));
+    syncLabel();
+  }
+
   function initAbout() {
     const dialog = document.getElementById('about-modal');
     const orb = document.getElementById('about-orb');
@@ -1016,6 +1033,7 @@
 
   var toggleThemeFn = initThemeToggle();
   initLiveClock();
+  initCareerTimeline();
   var openAbout = initAbout();
   initNavigationAndScroll();
   initExpertiseControls();
