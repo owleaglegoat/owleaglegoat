@@ -1,140 +1,127 @@
-
 <!-- GitHub Profile README for Haarinesh Selvaraju aka owleaglegoat -->
 
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=28&duration=3000&pause=900&color=F59E0B&center=true&vCenter=true&width=760&height=52&lines=Let's+Ignite+Some+Amazing+Projects!;AI+Solutions+That+Transform;VR+%26+AR+for+the+Future;Welcome+to+owleaglegoat!" alt="Typing SVG" />
+</p>
+
 <h1 align="center">Hi, I'm Haarinesh Selvaraju 🦉🦅🐐</h1>
-<h3 align="center">AI Engineer@Lenovo| Full-Stack Developer | Part-time PhD Student</h3>
 
 <p align="center">
-Be resourceful like an owl 🌙 • Be resilient like an eagle ☀️ • Be curious like a goat 🏔️  
+  <strong>AI Engineer @ Lenovo &middot; Full-Stack Developer &middot; Part-time PhD Student</strong>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=owleaglegoat&label=Profile%20views&color=yellow&style=flat" />
-  <img src="https://img.shields.io/badge/Currently developing-VR Aviation System-cyan?style=flat" />
-  <img src="https://img.shields.io/badge/Location-Malaysia-orange?style=flat" />
+  Be resourceful like an owl 🌙 &middot; Be resilient like an eagle ☀️ &middot; Be curious like a goat 🏔️
+</p>
+
+<p align="center">
+  <a href="https://owleaglegoat.github.io/owleaglegoat">
+    <img src="https://img.shields.io/badge/Portfolio-Live%20Site-F59E0B?style=flat-square&logo=googlechrome&logoColor=11151E" alt="Live Portfolio" />
+  </a>
+  <a href="https://linkedin.com/in/haarinesh-selvaraju">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="mailto:beyondittechno@gmail.com">
+    <img src="https://img.shields.io/badge/Email-beyondittechno%40gmail.com-11151E?style=flat-square&logo=gmail&logoColor=F59E0B" alt="Email" />
+  </a>
+  <img src="https://img.shields.io/badge/Location-Malaysia-0F172A?style=flat-square" alt="Location: Malaysia" />
+  <img src="https://img.shields.io/badge/Current%20Focus-VR%20Aviation%20System-22D3EE?style=flat-square" alt="Current Focus: VR Aviation System" />
+  <img src="https://komarev.com/ghpvc/?username=owleaglegoat&label=Profile%20views&color=F59E0B&style=flat-square" alt="Profile Views" />
 </p>
 
 ---
 
-## 🧠 My Expertise
-#### 👨‍💻 Programming
+## 🚀 Featured Projects
+
+| Project | Domain | Summary | Recognition |
+| :--- | :--- | :--- | :--- |
+| **VR-AI Simulation** | VR &amp; LLMs | LLM-powered VR training simulation with voice memory built with NVIDIA ACE | Best Science &amp; Tech Article (2024) |
+| **HDCR Protein Prediction** | Bioinformatics &amp; ML | Machine learning pipeline integrating AlphaFold 2/3 structural insights | &mdash; |
+| **Smart Rockmelon Grader** | AIoT &amp; Vision | Agricultural grading solution powered by ML and computer vision imaging | Gold &ndash; AIoTIE 2024 |
+| **Tree-Planting Platform** | Full-Stack | QR-based sustainability automation platform engineered for Dell Hack2Hire | Top 15 &ndash; Dell Hack2Hire 2023 |
+| **Asset Integrity Forecasting** | Industrial ML | Forecasting model for asset integrity and emission reduction (Indonesia collab) | &mdash; |
+
+---
+
+## 🏆 Achievements
+
+| Year | Award / Placement | Event &amp; Topic |
+| :---: | :--- | :--- |
+| **2024** | 🥇 **Gold** | AIoTIE 2024 &mdash; Smart Rockmelon Grading with ML &amp; Imaging |
+| **2024** | 🥈 **Silver + Product Pitch Champion** | INDES 2024 |
+| **2024** | 📝 **Best Science &amp; Tech Article Award** | VR-AI Paper 2024 |
+| **2024** | 🥉 **2nd Runner-Up** | Hilti IT Competition 2024 |
+| **2023** | 🧠 **Top 15 Finalist** | Dell Hack2Hire 2023 (300+ participants) |
+
+---
+
+## 🧠 Technical Expertise
+
+#### Programming Languages
 <p>
-  <img src="https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=fff"/>
-  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2b%2b&logoColor=white"/>
-  <img src="https://img.shields.io/badge/C-000000?style=for-the-badge&logo=c&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white"/>
-  <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white"/>
-  <img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white"/>
-  <img src="https://img.shields.io/badge/SQL-003B57?style=for-the-badge&logo=postgresql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Visual%20Basic-68217A?style=for-the-badge&logo=dotnet&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Python-11151E?style=flat-square&logo=python&logoColor=3776AB" alt="Python" />
+  <img src="https://img.shields.io/badge/C++-11151E?style=flat-square&logo=c%2b%2b&logoColor=00599C" alt="C++" />
+  <img src="https://img.shields.io/badge/C-11151E?style=flat-square&logo=c&logoColor=A8B9CC" alt="C" />
+  <img src="https://img.shields.io/badge/Java-11151E?style=flat-square&logo=java&logoColor=ED8B00" alt="Java" />
+  <img src="https://img.shields.io/badge/C%23-11151E?style=flat-square&logo=c-sharp&logoColor=239120" alt="C#" />
+  <img src="https://img.shields.io/badge/JavaScript-11151E?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/PHP-11151E?style=flat-square&logo=php&logoColor=777BB4" alt="PHP" />
+  <img src="https://img.shields.io/badge/R-11151E?style=flat-square&logo=r&logoColor=276DC3" alt="R" />
+  <img src="https://img.shields.io/badge/SQL-11151E?style=flat-square&logo=postgresql&logoColor=4169E1" alt="SQL" />
+  <img src="https://img.shields.io/badge/HTML5-11151E?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-11151E?style=flat-square&logo=css3&logoColor=1572B6" alt="CSS3" />
+  <img src="https://img.shields.io/badge/Bash-11151E?style=flat-square&logo=gnubash&logoColor=4EAA25" alt="Bash" />
+  <img src="https://img.shields.io/badge/Visual%20Basic-11151E?style=flat-square&logo=dotnet&logoColor=A78BFA" alt="Visual Basic" />
 </p>
 
 <details>
-  <summary><strong>🧠 AI & Machine Learning (click to expand)</strong></summary>
+  <summary><strong>🧠 AI &amp; Machine Learning</strong></summary>
   <ul>
-    <li>Supervised Learning, Deep Learning, CNNs</li>
-    <li>Time Series Forecasting, Sentiment Analysis</li>
-    <li>Predictive Modelling, Anomaly Detection, RAG</li>
-    <li>LLMs (Large Language Models)</li>
-    <li><b>Frameworks:</b> TensorFlow, PyTorch, Scikit-learn, Keras</li>
-    <li><b>Tools:</b> Pandas, NumPy, Seaborn, OpenCV</li>
+    <li><strong>Core Topics:</strong> Supervised Learning, Deep Learning, CNNs, Time Series Forecasting, Sentiment Analysis, Predictive Modelling, Anomaly Detection, RAG, LLMs</li>
+    <li><strong>Frameworks &amp; Libraries:</strong> TensorFlow, PyTorch, Scikit-learn, Keras, Pandas, NumPy, Matplotlib, Seaborn, OpenCV</li>
+  </ul>
+</details>
+
+<details>
+  <summary><strong>💻 Development &amp; Systems</strong></summary>
+  <ul>
+    <li>Full-Stack Web Development, Frontend &amp; Backend Integration, RESTful APIs, Database Design, UI/UX Implementation</li>
+    <li>Automation Scripting, AR/VR Systems, Voice Interaction Systems, Real-Time Data Processing, AI Model Deployment</li>
   </ul>
 </details>
 
 <details>
   <summary><strong>🌐 Networking</strong></summary>
   <ul>
-    <li>Incident Response, Network Monitoring</li>
-    <li>L2/L3 Support, Protocol Analysis</li>
-    <li>Port Mapping, Cable Tracing</li>
+    <li>Incident Response, Network Monitoring, L2/L3 Support, Protocol Analysis, Port Mapping, Cable Tracing</li>
   </ul>
 </details>
 
 <details>
-  <summary><strong>💻 Development</strong></summary>
+  <summary><strong>🧰 Tools &amp; Platforms</strong></summary>
   <ul>
-    <li>Full-Stack Web Development</li>
-    <li>RESTful APIs, UI/UX, DB Design</li>
-    <li>Automation, AR/VR Systems, Voice Interfaces</li>
-    <li>Real-Time Data, AI Model Deployment</li>
+    <li>Git, Postman, Visual Studio, Unity, NVIDIA ACE, Oracle, Power BI, Power Automate, WampServer</li>
+    <li>Wireshark, Huawei ENSP, Cisco Packet Tracer, Zabbix, ServiceNow, Arduino, AnyLogic, Autopsy</li>
   </ul>
 </details>
 
 <details>
-  <summary><strong>🧰 Tools & Platforms</strong></summary>
+  <summary><strong>🌍 Spoken Languages</strong></summary>
   <ul>
-    <li>Git, Postman, Visual Studio, Unity, NVIDIA ACE</li>
-    <li>Oracle, Power BI, Power Automate, WampServer</li>
-    <li>Wireshark, ENSP, Packet Tracer, Zabbix</li>
-    <li>ServiceNow, Arduino, AnyLogic, Autopsy</li>
+    <li>Tamil (Native), English (Fluent), Malay (Fluent), Mandarin (Fluent), French (Basic)</li>
   </ul>
 </details>
-
-<details>
-  <summary><strong>🌍 Languages</strong></summary>
-  <ul>
-    <li>Tamil (Native), English (Fluent), Malay (Fluent), Mandarin (Fluent),French (Basic)</li>
-  </ul>
-</details>
-
----
-
-## 🏆 Achievements
-
-<ul>
-  <li>🥇 Gold – AIoTIE 2024: Smart Rockmelon Grading</li>
-  <li>🥈 Silver + Product Pitch Champion – INDES 2024</li>
-  <li>🧠 Top 15 – Dell Hack2Hire 2023 (300+ participants)</li>
-  <li>📝 Best Science & Tech Article – VR-AI Paper 2024</li>
-  <li>🥉 2nd Runner-Up – Hilti IT Competition 2024</li>
-</ul>
-
----
-
-## 🚀 Projects
-
-<ul>
-  <li>🧬 HDCR Protein Prediction – AlphaFold 2/3 + ML</li>
-  <li>🎮 VR-AI Simulation – LLM NPCs in VR (NVIDIA ACE)</li>
-  <li>🌱 Tree-Planting Platform – Full-stack automation</li>
-  <li>🍈 Smart Rockmelon Grader – AIoT solution</li>
-  <li>🛠️ Asset Integrity Forecasting – Industrial ML</li>
-</ul>
 
 ---
 
 ## 📫 Let's Connect
 
-- 📧 Email: [beyondittechno@gmail.com](mailto:beyondittechno@gmail.com)
-- 🔗 LinkedIn: [linkedin.com/in/haarinesh-selvaraju](https://linkedin.com/in/haarinesh-selvaraju)
-- Portfolio (Available June 2025): [https://owleaglegoat.github.io/owleaglegoat](https://owleaglegoat.github.io/owleaglegoat)
-
----
+- 🌐 **Portfolio:** [owleaglegoat.github.io/owleaglegoat](https://owleaglegoat.github.io/owleaglegoat)
+- 📧 **Email:** [beyondittechno@gmail.com](mailto:beyondittechno@gmail.com)
+- 🔗 **LinkedIn:** [linkedin.com/in/haarinesh-selvaraju](https://linkedin.com/in/haarinesh-selvaraju)
 
 <p align="center">
-    <img src="https://readme-typing-svg.demolab.com?font=Orbitron&size=40&duration=3000&pause=800&color=FF8C00&center=true&vCenter=true&width=1000&height=70&lines=Let's+Ignite+Some+Amazing+Projects!;VR+%26+AR+for+the+Future;AI+Solutions+That+Transform;Welcome+to+my+GitHub!" alt="Typing SVG" />
-</p>
-
-<p align="center">
-  <a href="https://open.spotify.com/user/iidnnxe6w2gmburlt4os92t68" target="_blank">
-    <img src="https://spotify-github-profile.kittinanx.com/api/view.svg?uid=iidnnxe6w2gmburlt4os92t68&redirect=true][https://spotify-github-profile.kittinanx.com/api/view.svg?uid=iidnnxe6w2gmburlt4os92t68&cover_image=true&theme=default&show_offline=true&background_color=121212&interchange=true&bar_color_cover=true" />
+  <a href="https://open.spotify.com/user/iidnnxe6w2gmburlt4os92t68">
+    <img src="https://spotify-github-profile.kittinanx.com/api/view.svg?uid=iidnnxe6w2gmburlt4os92t68&cover_image=true&theme=default&show_offline=true&background_color=121212&interchange=true&bar_color_cover=true" alt="Spotify Profile Status" />
   </a>
 </p>
-
-## Portfolio Setup
-
-1. Clone the repository and open `index.html` in your browser.
-2. To preview locally with a web server, install [http-server](https://www.npmjs.com/package/http-server) and run:
-   ```bash
-   npx http-server
-   ```
-   Then navigate to the displayed URL.
-
-A live demo is hosted at [https://owleaglegoat.github.io/owleaglegoat](https://owleaglegoat.github.io/owleaglegoat).
-
-The site features a sticky navigation bar with smooth scrolling, a hero section with typed text animation and subtle scroll-reveal effects.

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Haarinesh Selvaraju (owleaglegoat) — AI Engineer @ Lenovo, Full-Stack Developer, and Part-time PhD Student building AI, VR/AR, and full-stack systems."
+  />
+  <meta name="theme-color" content="#090B10" />
+  <meta property="og:title" content="Haarinesh Selvaraju — AI Engineer &amp; Full-Stack Developer" />
+  <meta
+    property="og:description"
+    content="AI Engineer @ Lenovo, Full-Stack Developer, and Part-time PhD Student based in Malaysia. Explore AI, VR/AR, and full-stack engineering projects."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://owleaglegoat.github.io/owleaglegoat" />
+  <title>Haarinesh Selvaraju — AI Engineer &amp; Full-Stack Developer</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090B10'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23F59E0B' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M18 18h8v11h12V18h8v28h-8V36H26v10h-8V18z' fill='%23F59E0B'/%3E%3Ccircle cx='49' cy='15' r='3.5' fill='%2322D3EE'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-enabled');
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        // Fallback silently when localStorage is restricted
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb--amber"></div>
+    <div class="ambient-orb ambient-orb--cyan"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Haarinesh Selvaraju home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5" />
+            <path d="M10 10.5h4.2v5.8h7.6v-5.8H26v15h-4.2v-5.6h-7.6v5.6H10v-15Z" fill="var(--accent)" />
+            <circle cx="27.5" cy="8.5" r="2" fill="var(--accent-secondary)" />
+          </svg>
+        </span>
+        <span class="brand-text">haarinesh<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#expertise">Expertise</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#achievements">Achievements</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a class="mobile-nav-link" href="#about">About</a>
+        <a class="mobile-nav-link" href="#expertise">Expertise</a>
+        <a class="mobile-nav-link" href="#projects">Projects</a>
+        <a class="mobile-nav-link" href="#achievements">Achievements</a>
+        <a class="mobile-nav-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Malaysia &middot; AI Engineer @ Lenovo &middot; Part-time PhD Student</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Haarinesh<br />
+            <span class="hero-title-accent">Selvaraju<span class="accent-dot">.</span></span>
+          </h1>
+
+          <p class="hero-focus">
+            <span class="hero-focus-label">Building</span>
+            <span id="rotating-role" class="rotating-role">AI &amp; Machine Learning Systems</span>
+          </p>
+
+          <p class="hero-summary">
+            AI Engineer @ Lenovo, Full-Stack Developer, and Part-time PhD Student crafting intelligent systems across machine learning, full-stack automation, and LLM-powered AR/VR experiences.
+          </p>
+
+          <div class="hero-cta-group">
+            <a class="btn btn-primary" href="#projects">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+          </div>
+
+          <div class="hero-links">
+            <a
+              class="social-pill"
+              href="https://github.com/owleaglegoat"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (owleaglegoat)"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+              </svg>
+              <span>owleaglegoat</span>
+            </a>
+
+            <a
+              class="social-pill"
+              href="https://linkedin.com/in/haarinesh-selvaraju"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <button
+              type="button"
+              class="social-pill copy-email-btn"
+              data-copy-email="beyondittechno@gmail.com"
+              aria-label="Copy email address beyondittechno@gmail.com"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>beyondittechno@gmail.com</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="dossier-wrapper reveal" aria-label="Engineering ethos dossier">
+          <div class="dossier-card glow-card" id="hero-dossier">
+            <div class="dossier-header">
+              <span class="mono-tag">owleaglegoat // ethos</span>
+              <span class="dossier-badge">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                VR Aviation System
+              </span>
+            </div>
+
+            <div class="pillar-list">
+              <div class="pillar-item">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 7l3 3h8l3-3v8a7 7 0 0 1-14 0V7Z" />
+                    <circle cx="9.5" cy="13" r="1.5" />
+                    <circle cx="14.5" cy="13" r="1.5" />
+                    <path d="M12 15.5l-1 1.5h2l-1-1.5Z" />
+                  </svg>
+                </div>
+                <div class="pillar-content">
+                  <div class="pillar-title-row">
+                    <strong>Owl</strong>
+                    <span class="pillar-trait">Resourceful</span>
+                  </div>
+                  <p>Predictive modeling, RAG, AlphaFold 2/3 &amp; time series pipelines.</p>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon pillar-icon--cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 16l5-8 4 3 4-6 5 11" />
+                    <path d="M5 19h14" />
+                  </svg>
+                </div>
+                <div class="pillar-content">
+                  <div class="pillar-title-row">
+                    <strong>Eagle</strong>
+                    <span class="pillar-trait">Resilient</span>
+                  </div>
+                  <p>Production AI deployment, full-stack APIs &amp; L2/L3 network reliability.</p>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19l6.5-11 3.5 5 2.5-3.5L20 19H4Z" />
+                    <path d="M9.5 6.5C8 4.5 6 4 4.5 4.5M14.5 6.5C16 4.5 18 4 19.5 4.5" />
+                  </svg>
+                </div>
+                <div class="pillar-content">
+                  <div class="pillar-title-row">
+                    <strong>Goat</strong>
+                    <span class="pillar-trait">Curious</span>
+                  </div>
+                  <p>VR voice NPCs with NVIDIA ACE, AIoT vision &amp; PhD exploration.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dossier-stats" aria-label="Verified highlights">
+              <div class="stat-cell">
+                <span class="stat-value">13</span>
+                <span class="stat-label">Code Languages</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-value">5</span>
+                <span class="stat-label">Awards</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-value">5</span>
+                <span class="stat-label">Spoken Languages</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">01 / ABOUT</span>
+          <h2 id="about-heading" class="section-title">Engineering Across AI, Full-Stack &amp; Immersive Reality</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="bento-card glow-card about-card--wide reveal">
+            <span class="card-kicker">Profile &amp; Craft</span>
+            <h3>Turning Complex Data &amp; Models into Usable Products</h3>
+            <p>
+              I work at the intersection of applied machine learning, full-stack web engineering, and interactive AR/VR systems. From designing predictive models, anomaly detectors, and RAG workflows to shipping RESTful APIs, databases, and automation pipelines, I focus on end-to-end execution grounded in solid networking and infrastructure fundamentals.
+            </p>
+          </article>
+
+          <article class="bento-card glow-card reveal">
+            <span class="card-kicker">Current Focus</span>
+            <h3>Lenovo, PhD &amp; VR Aviation</h3>
+            <ul class="focus-list">
+              <li>
+                <span class="focus-label">Role</span>
+                <span class="focus-val">AI Engineer @ Lenovo</span>
+              </li>
+              <li>
+                <span class="focus-label">Academic</span>
+                <span class="focus-val">Part-time PhD Student</span>
+              </li>
+              <li>
+                <span class="focus-label">Active Build</span>
+                <span class="focus-val">VR Aviation System</span>
+              </li>
+              <li>
+                <span class="focus-label">Location</span>
+                <span class="focus-val">Malaysia</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="bento-card glow-card about-card--full reveal">
+            <div class="lang-header">
+              <div>
+                <span class="card-kicker">Communication</span>
+                <h3>Multilingual Collaboration</h3>
+              </div>
+              <span class="mono-tag">5 Spoken Languages</span>
+            </div>
+            <div class="lang-chips">
+              <div class="lang-chip">
+                <span class="lang-name">Tamil</span>
+                <span class="lang-level">Native</span>
+              </div>
+              <div class="lang-chip">
+                <span class="lang-name">English</span>
+                <span class="lang-level">Fluent</span>
+              </div>
+              <div class="lang-chip">
+                <span class="lang-name">Malay</span>
+                <span class="lang-level">Fluent</span>
+              </div>
+              <div class="lang-chip">
+                <span class="lang-name">Mandarin</span>
+                <span class="lang-level">Fluent</span>
+              </div>
+              <div class="lang-chip lang-chip--muted">
+                <span class="lang-name">French</span>
+                <span class="lang-level">Basic</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="expertise" aria-labelledby="expertise-heading">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="section-eyebrow">02 / EXPERTISE</span>
+            <h2 id="expertise-heading" class="section-title">Technical Stack &amp; Domains</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter expertise domains">
+            <button type="button" class="filter-pill is-active" data-expertise-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-expertise-filter="ai" aria-pressed="false">AI &amp; ML</button>
+            <button type="button" class="filter-pill" data-expertise-filter="programming" aria-pressed="false">Programming</button>
+            <button type="button" class="filter-pill" data-expertise-filter="development" aria-pressed="false">Development</button>
+            <button type="button" class="filter-pill" data-expertise-filter="networking" aria-pressed="false">Networking</button>
+            <button type="button" class="filter-pill" data-expertise-filter="tools" aria-pressed="false">Tools &amp; Platforms</button>
+          </div>
+        </div>
+
+        <div class="expertise-grid" id="expertise-grid">
+          <article class="bento-card glow-card expertise-card reveal" data-domain="ai">
+            <div class="domain-head">
+              <span class="domain-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z" />
+                  <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8" />
+                </svg>
+              </span>
+              <h3>AI &amp; Machine Learning</h3>
+            </div>
+            <p class="domain-sub">Core Disciplines &amp; Frameworks</p>
+            <div class="chip-wrap">
+              <span class="chip">Supervised Learning</span>
+              <span class="chip">Deep Learning</span>
+              <span class="chip">CNNs</span>
+              <span class="chip">Time Series Forecasting</span>
+              <span class="chip">Sentiment Analysis</span>
+              <span class="chip">Predictive Modelling</span>
+              <span class="chip">Anomaly Detection</span>
+              <span class="chip">RAG</span>
+              <span class="chip">LLMs</span>
+              <span class="chip chip--accent">TensorFlow</span>
+              <span class="chip chip--accent">PyTorch</span>
+              <span class="chip chip--accent">Scikit-learn</span>
+              <span class="chip chip--accent">Keras</span>
+              <span class="chip chip--accent">Pandas</span>
+              <span class="chip chip--accent">NumPy</span>
+              <span class="chip chip--accent">Matplotlib</span>
+              <span class="chip chip--accent">Seaborn</span>
+              <span class="chip chip--accent">OpenCV</span>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card expertise-card reveal" data-domain="programming">
+            <div class="domain-head">
+              <span class="domain-icon domain-icon--cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12" />
+                </svg>
+              </span>
+              <h3>Programming Languages</h3>
+            </div>
+            <p class="domain-sub">13 Languages Across Systems, Web &amp; Data</p>
+            <div class="chip-wrap">
+              <span class="chip chip--accent">Python</span>
+              <span class="chip">C++</span>
+              <span class="chip">C</span>
+              <span class="chip">Java</span>
+              <span class="chip">C#</span>
+              <span class="chip chip--accent">JavaScript</span>
+              <span class="chip">PHP</span>
+              <span class="chip">R</span>
+              <span class="chip chip--accent">SQL</span>
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">Bash</span>
+              <span class="chip">Visual Basic</span>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card expertise-card reveal" data-domain="development">
+            <div class="domain-head">
+              <span class="domain-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 21h8M12 18v3" />
+                </svg>
+              </span>
+              <h3>Development &amp; Systems</h3>
+            </div>
+            <p class="domain-sub">Full-Stack, Automation &amp; Immersive Interfaces</p>
+            <div class="chip-wrap">
+              <span class="chip">Full-Stack Web Development</span>
+              <span class="chip">Frontend &amp; Backend Integration</span>
+              <span class="chip">RESTful APIs</span>
+              <span class="chip">Database Design</span>
+              <span class="chip">UI/UX Implementation</span>
+              <span class="chip">Automation Scripting</span>
+              <span class="chip chip--accent">AR/VR Systems</span>
+              <span class="chip chip--accent">Voice Interaction Systems</span>
+              <span class="chip">Real-Time Data Processing</span>
+              <span class="chip">AI Model Deployment</span>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card expertise-card reveal" data-domain="networking">
+            <div class="domain-head">
+              <span class="domain-icon domain-icon--cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="2.5" />
+                  <circle cx="5" cy="18" r="2.5" />
+                  <circle cx="19" cy="18" r="2.5" />
+                  <path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9" />
+                </svg>
+              </span>
+              <h3>Networking</h3>
+            </div>
+            <p class="domain-sub">Operations, Diagnostics &amp; Monitoring</p>
+            <div class="chip-wrap">
+              <span class="chip">Incident Response</span>
+              <span class="chip">Network Monitoring</span>
+              <span class="chip">L2/L3 Support</span>
+              <span class="chip">Protocol Analysis</span>
+              <span class="chip">Port Mapping</span>
+              <span class="chip">Cable Tracing</span>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card expertise-card expertise-card--wide reveal" data-domain="tools">
+            <div class="domain-head">
+              <span class="domain-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" />
+                </svg>
+              </span>
+              <h3>Tools &amp; Platforms</h3>
+            </div>
+            <p class="domain-sub">Engineering, Simulation, BI, Hardware &amp; Network Tooling</p>
+            <div class="chip-wrap">
+              <span class="chip chip--accent">Git</span>
+              <span class="chip">Postman</span>
+              <span class="chip">Visual Studio</span>
+              <span class="chip chip--accent">Unity</span>
+              <span class="chip chip--accent">NVIDIA ACE</span>
+              <span class="chip">Oracle</span>
+              <span class="chip">Power BI</span>
+              <span class="chip">Power Automate</span>
+              <span class="chip">WampServer</span>
+              <span class="chip">Wireshark</span>
+              <span class="chip">Huawei ENSP</span>
+              <span class="chip">Cisco Packet Tracer</span>
+              <span class="chip">Zabbix</span>
+              <span class="chip">ServiceNow</span>
+              <span class="chip">Arduino</span>
+              <span class="chip">AnyLogic</span>
+              <span class="chip">Autopsy</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="section-eyebrow">03 / SELECTED WORK</span>
+            <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-pill is-active" data-project-filter="all" aria-pressed="true">All (5)</button>
+            <button type="button" class="filter-pill" data-project-filter="ai" aria-pressed="false">AI &amp; ML</button>
+            <button type="button" class="filter-pill" data-project-filter="vr" aria-pressed="false">VR &amp; Simulation</button>
+            <button type="button" class="filter-pill" data-project-filter="fullstack" aria-pressed="false">Full-Stack &amp; AIoT</button>
+          </div>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card glow-card reveal" data-category="vr ai" data-project-id="vr-ai-simulation">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 120" fill="none">
+                <defs>
+                  <linearGradient id="grad-vr" x1="0" y1="0" x2="360" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.12" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="120" fill="url(#grad-vr)" />
+                <path d="M24 92 L90 42 L162 76 L246 28 L336 68" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.5" />
+                <path d="M24 68 C70 28, 120 100, 175 60 C230 20, 280 95, 336 48" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="2" />
+                <circle cx="90" cy="42" r="4" fill="#F59E0B" />
+                <circle cx="246" cy="28" r="4" fill="#22D3EE" />
+                <rect x="138" y="34" width="84" height="52" rx="14" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+                <circle cx="164" cy="60" r="8" stroke="#F59E0B" stroke-width="1.6" />
+                <circle cx="196" cy="60" r="8" stroke="#22D3EE" stroke-width="1.6" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-badge project-badge--award">Best Science &amp; Tech Article &middot; 2024</span>
+                <span class="mono-tag">VR / LLM</span>
+              </div>
+              <h3>VR-AI Simulation</h3>
+              <p>
+                LLM-powered VR training simulation featuring conversational voice interaction and persistent NPC memory powered by NVIDIA ACE.
+              </p>
+              <div class="chip-wrap chip-wrap--compact">
+                <span class="chip">NVIDIA ACE</span>
+                <span class="chip">Unity</span>
+                <span class="chip">LLMs</span>
+                <span class="chip">Voice Interaction</span>
+              </div>
+              <button type="button" class="project-trigger" data-open-project="vr-ai-simulation">
+                <span>View Case Details</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 10h10M11 6l4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glow-card reveal" data-category="ai" data-project-id="hdcr-protein">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 120" fill="none">
+                <rect width="360" height="120" fill="#22D3EE" fill-opacity="0.06" />
+                <path d="M50 32 C110 92, 150 28, 210 88 C255 45, 290 78, 325 36" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="2" />
+                <path d="M50 88 C110 28, 150 92, 210 32 C255 75, 290 42, 325 84" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="2" />
+                <line x1="95" y1="60" x2="95" y2="60" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                <circle cx="130" cy="58" r="5" fill="#F59E0B" />
+                <circle cx="180" cy="60" r="6" fill="#22D3EE" />
+                <circle cx="242" cy="58" r="5" fill="#F59E0B" />
+                <circle cx="295" cy="60" r="4" fill="currentColor" fill-opacity="0.65" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-badge">Bioinformatics &amp; ML</span>
+                <span class="mono-tag">AlphaFold 2/3</span>
+              </div>
+              <h3>HDCR Protein Prediction</h3>
+              <p>
+                Machine learning pipeline integrating AlphaFold 2/3 structural insights for computational protein analysis and prediction.
+              </p>
+              <div class="chip-wrap chip-wrap--compact">
+                <span class="chip">AlphaFold 2/3</span>
+                <span class="chip">Machine Learning</span>
+                <span class="chip">Python</span>
+              </div>
+              <button type="button" class="project-trigger" data-open-project="hdcr-protein">
+                <span>View Case Details</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 10h10M11 6l4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glow-card reveal" data-category="ai fullstack" data-project-id="rockmelon-grader">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 120" fill="none">
+                <rect width="360" height="120" fill="#F59E0B" fill-opacity="0.06" />
+                <rect x="118" y="20" width="124" height="80" rx="10" stroke="#F59E0B" stroke-opacity="0.45" stroke-dasharray="5 4" stroke-width="1.5" />
+                <circle cx="180" cy="60" r="24" stroke="#F59E0B" stroke-width="2" />
+                <path d="M164 46 C176 60, 176 60, 196 74 M196 46 C180 60, 180 60, 164 74" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.4" />
+                <path d="M108 32V20h12M252 32V20h-12M108 88v12h12M252 88v12h-12" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-badge project-badge--award">Gold &middot; AIoTIE 2024</span>
+                <span class="mono-tag">AIoT / CV</span>
+              </div>
+              <h3>Smart Rockmelon Grader</h3>
+              <p>
+                AIoT agricultural grading system combining machine learning and computer vision imaging to automate quality classification.
+              </p>
+              <div class="chip-wrap chip-wrap--compact">
+                <span class="chip">Machine Learning</span>
+                <span class="chip">Imaging / CV</span>
+                <span class="chip">AIoT</span>
+              </div>
+              <button type="button" class="project-trigger" data-open-project="rockmelon-grader">
+                <span>View Case Details</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 10h10M11 6l4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glow-card reveal" data-category="fullstack" data-project-id="tree-planting">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 120" fill="none">
+                <rect width="360" height="120" fill="#22D3EE" fill-opacity="0.05" />
+                <rect x="64" y="34" width="52" height="52" rx="8" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.6" />
+                <rect x="75" y="45" width="12" height="12" fill="#22D3EE" fill-opacity="0.6" />
+                <rect x="93" y="45" width="12" height="12" stroke="#F59E0B" stroke-width="1.5" />
+                <rect x="75" y="63" width="12" height="12" stroke="#F59E0B" stroke-width="1.5" />
+                <rect x="93" y="63" width="12" height="12" fill="#F59E0B" fill-opacity="0.7" />
+                <path d="M126 60 H220" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 4" stroke-width="1.5" />
+                <circle cx="256" cy="56" r="24" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1.8" />
+                <path d="M256 80 V52 M256 62 L244 50 M256 56 L268 46" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-badge project-badge--award">Top 15 &middot; Dell Hack2Hire 2023</span>
+                <span class="mono-tag">Full-Stack</span>
+              </div>
+              <h3>Tree-Planting Platform</h3>
+              <p>
+                QR-based full-stack sustainability automation platform engineered for Dell Hack2Hire among 300+ participants.
+              </p>
+              <div class="chip-wrap chip-wrap--compact">
+                <span class="chip">Full-Stack Web</span>
+                <span class="chip">QR Automation</span>
+                <span class="chip">REST APIs</span>
+              </div>
+              <button type="button" class="project-trigger" data-open-project="tree-planting">
+                <span>View Case Details</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 10h10M11 6l4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card glow-card reveal" data-category="ai" data-project-id="asset-integrity">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 120" fill="none">
+                <rect width="360" height="120" fill="#F59E0B" fill-opacity="0.05" />
+                <path d="M36 92 H324" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" />
+                <path d="M40 84 L96 70 L146 76 L204 48 L256 54 L318 28" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M204 48 L256 38 L318 22" stroke="#22D3EE" stroke-dasharray="4 4" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="204" cy="48" r="4.5" fill="#F59E0B" />
+                <circle cx="318" cy="28" r="4.5" fill="#22D3EE" />
+              </svg>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-badge">Industrial Forecasting</span>
+                <span class="mono-tag">Indonesia Collab</span>
+              </div>
+              <h3>Asset Integrity Forecasting</h3>
+              <p>
+                Industrial machine learning forecasting model built for asset integrity monitoring and emission reduction in an Indonesia collaboration.
+              </p>
+              <div class="chip-wrap chip-wrap--compact">
+                <span class="chip">Time Series</span>
+                <span class="chip">Predictive ML</span>
+                <span class="chip">Anomaly Detection</span>
+              </div>
+              <button type="button" class="project-trigger" data-open-project="asset-integrity">
+                <span>View Case Details</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 10h10M11 6l4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="achievements" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">04 / RECOGNITION</span>
+          <h2 id="achievements-heading" class="section-title">Honors &amp; Competitions</h2>
+        </div>
+
+        <ol class="achievement-list">
+          <li class="achievement-card glow-card reveal">
+            <span class="achievement-year">2024</span>
+            <div class="achievement-medal achievement-medal--gold" aria-hidden="true">1st</div>
+            <div class="achievement-info">
+              <h3>Gold &mdash; AIoTIE 2024</h3>
+              <p>Smart Rockmelon Grading with Machine Learning &amp; Computer Vision Imaging.</p>
+            </div>
+            <span class="achievement-tag">AIoT &amp; Imaging</span>
+          </li>
+
+          <li class="achievement-card glow-card reveal">
+            <span class="achievement-year">2024</span>
+            <div class="achievement-medal achievement-medal--silver" aria-hidden="true">2nd</div>
+            <div class="achievement-info">
+              <h3>Silver + Product Pitch Champion &mdash; INDES 2024</h3>
+              <p>Recognized for both technical execution and top product pitch delivery.</p>
+            </div>
+            <span class="achievement-tag">Innovation &amp; Pitch</span>
+          </li>
+
+          <li class="achievement-card glow-card reveal">
+            <span class="achievement-year">2024</span>
+            <div class="achievement-medal achievement-medal--accent" aria-hidden="true">Paper</div>
+            <div class="achievement-info">
+              <h3>Best Science &amp; Tech Article Award &mdash; VR-AI Paper 2024</h3>
+              <p>Awarded for research writing on LLM-driven Virtual Reality simulation systems.</p>
+            </div>
+            <span class="achievement-tag">Research</span>
+          </li>
+
+          <li class="achievement-card glow-card reveal">
+            <span class="achievement-year">2024</span>
+            <div class="achievement-medal achievement-medal--bronze" aria-hidden="true">3rd</div>
+            <div class="achievement-info">
+              <h3>2nd Runner-Up &mdash; Hilti IT Competition 2024</h3>
+              <p>Placed on the podium in enterprise IT engineering and problem solving.</p>
+            </div>
+            <span class="achievement-tag">Enterprise IT</span>
+          </li>
+
+          <li class="achievement-card glow-card reveal">
+            <span class="achievement-year">2023</span>
+            <div class="achievement-medal achievement-medal--cyan" aria-hidden="true">Top 15</div>
+            <div class="achievement-info">
+              <h3>Top 15 Finalist &mdash; Dell Hack2Hire 2023</h3>
+              <p>Selected among 300+ participants for building the QR-based Tree-Planting Platform.</p>
+            </div>
+            <span class="achievement-tag">Hackathon</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel glow-card reveal">
+          <div class="contact-copy">
+            <span class="section-eyebrow">05 / CONNECT</span>
+            <h2 id="contact-heading" class="section-title">Let&rsquo;s Ignite Some Amazing Projects</h2>
+            <p>
+              Open to conversations around applied AI engineering, full-stack systems, and VR/AR research collaborations. Reach out directly by email or connect on GitHub and LinkedIn.
+            </p>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:beyondittechno@gmail.com">
+                <span>Send an Email</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="14" height="10" rx="2" />
+                  <path d="m3 6 7 5 7-5" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary copy-email-btn"
+                data-copy-email="beyondittechno@gmail.com"
+              >
+                <span>Copy Email Address</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-cards">
+            <a class="connect-card" href="https://linkedin.com/in/haarinesh-selvaraju" target="_blank" rel="noopener noreferrer">
+              <div class="connect-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+              </div>
+              <div>
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/haarinesh-selvaraju</span>
+              </div>
+              <span class="connect-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a class="connect-card" href="https://github.com/owleaglegoat" target="_blank" rel="noopener noreferrer">
+              <div class="connect-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                </svg>
+              </div>
+              <div>
+                <strong>GitHub</strong>
+                <span>github.com/owleaglegoat</span>
+              </div>
+              <span class="connect-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <div class="connect-card connect-card--static">
+              <div class="connect-icon connect-icon--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </div>
+              <div>
+                <strong>Location</strong>
+                <span>Malaysia &middot; owleaglegoat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-text">haarinesh<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-motto">
+          Be resourceful like an owl &#127769; &middot; Be resilient like an eagle &#9728;&#65039; &middot; Be curious like a goat &#127956;&#65039;
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; 2026 Haarinesh Selvaraju</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 16V4M5 9l5-5 5 5" />
+    </svg>
+  </button>
+
+  <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title" aria-describedby="modal-summary">
+    <div class="modal-surface">
+      <div class="modal-head">
+        <div>
+          <span class="project-badge" id="modal-badge"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-summary" id="modal-summary"></p>
+
+      <div class="modal-section">
+        <h4>Key Highlights</h4>
+        <ul class="modal-highlights" id="modal-highlights"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>Core Technologies &amp; Focus</h4>
+        <div class="chip-wrap" id="modal-stack"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    Copied beyondittechno@gmail.com to clipboard
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
