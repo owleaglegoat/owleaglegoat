@@ -1,0 +1,5 @@
+# Editable portfolio content stays local. Only the encrypted bundle is published.
+/.private/
+/script.js
+/assets/portrait.jpg
+/assets/banner-time.jpg
