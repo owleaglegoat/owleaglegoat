@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-motion="running">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,11 +34,15 @@
     (function () {
       document.documentElement.classList.add('js-enabled');
       try {
-        var saved = localStorage.getItem('portfolio-theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved);
+        var savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
           document.documentElement.setAttribute('data-theme', 'light');
+        }
+        var savedMotion = localStorage.getItem('portfolio-motion');
+        if (savedMotion === 'paused' || savedMotion === 'running') {
+          document.documentElement.setAttribute('data-motion', savedMotion);
         }
       } catch (e) {
         // Fallback silently when storage is unavailable
@@ -55,11 +59,334 @@
     <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
   </div>
 
+  <!-- Background Atmosphere + Animated Owl · Eagle · Goat Totem Stage -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-grid"></div>
     <div class="ambient-orb ambient-orb--amber"></div>
     <div class="ambient-orb ambient-orb--cyan"></div>
     <div class="film-grain"></div>
+  </div>
+
+  <div class="totem-stage" id="totem-stage" data-focus="all" aria-hidden="true">
+    <canvas id="totem-fx-canvas" class="totem-fx-canvas"></canvas>
+
+    <!-- Multi-Plane Alpine Horizon Ridge -->
+    <svg class="alpine-ridge" id="alpine-ridge" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ridge-back-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--totem-cyan)" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="var(--bg)" stop-opacity="0.02" />
+        </linearGradient>
+        <linearGradient id="ridge-front-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--totem-amber)" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="var(--bg)" stop-opacity="0.04" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 320 L0 218 L145 142 L290 198 L455 110 L625 186 L780 124 L955 192 L1130 92 L1295 162 L1440 112 L1440 320 Z"
+        fill="url(#ridge-back-grad)"
+        stroke="var(--totem-cyan)"
+        stroke-opacity="0.18"
+        stroke-width="1"
+      />
+      <path
+        d="M0 320 L0 256 L110 214 L240 248 L395 174 L550 232 L715 176 L875 244 L1045 156 L1205 204 L1320 132 L1440 176 L1440 320 Z"
+        fill="url(#ridge-front-grad)"
+        stroke="var(--totem-amber)"
+        stroke-opacity="0.24"
+        stroke-width="1.2"
+      />
+    </svg>
+
+    <!-- Sculpted Articulated Horned Owl -->
+    <div class="totem-entity totem-owl" id="totem-owl">
+      <svg viewBox="0 0 300 200" fill="none">
+        <defs>
+          <linearGradient id="owl-body-grad" x1="150" y1="24" x2="150" y2="178" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="var(--totem-amber)" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="var(--totem-amber)" stop-opacity="0.08" />
+          </linearGradient>
+          <linearGradient id="owl-wing-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--totem-amber)" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="var(--totem-cyan)" stop-opacity="0.12" />
+          </linearGradient>
+        </defs>
+
+        <!-- Articulated Sweeping Left Wing -->
+        <g class="owl-wing owl-wing--left">
+          <path
+            d="M128 74 C96 46, 52 36, 14 52 C28 60, 32 64, 18 72 C34 77, 38 82, 24 90 C44 94, 52 96, 40 108 C68 103, 98 102, 128 106 Z"
+            fill="url(#owl-wing-grad)"
+            stroke="var(--totem-amber)"
+            stroke-opacity="0.72"
+            stroke-width="1.45"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M126 81 C90 62, 58 58, 34 64 M125 90 C92 80, 62 80, 38 86 M126 98 C96 94, 70 96, 50 102"
+            stroke="var(--totem-amber)"
+            stroke-opacity="0.42"
+            stroke-width="1.05"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Articulated Sweeping Right Wing -->
+        <g class="owl-wing owl-wing--right">
+          <path
+            d="M172 74 C204 46, 248 36, 286 52 C272 60, 268 64, 282 72 C266 77, 262 82, 276 90 C256 94, 248 96, 260 108 C232 103, 202 102, 172 106 Z"
+            fill="url(#owl-wing-grad)"
+            stroke="var(--totem-amber)"
+            stroke-opacity="0.72"
+            stroke-width="1.45"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M174 81 C210 62, 242 58, 266 64 M175 90 C208 80, 238 80, 262 86 M174 98 C204 94, 230 96, 250 102"
+            stroke="var(--totem-amber)"
+            stroke-opacity="0.42"
+            stroke-width="1.05"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Fanned Tail -->
+        <path
+          d="M136 132 L124 172 L139 166 L150 178 L161 166 L176 172 L164 132 Z"
+          fill="url(#owl-body-grad)"
+          stroke="var(--totem-amber)"
+          stroke-opacity="0.6"
+          stroke-width="1.3"
+          stroke-linejoin="round"
+        />
+        <path d="M143 136 L138 166 M150 138 L150 176 M157 136 L162 166" stroke="var(--totem-amber)" stroke-opacity="0.35" stroke-width="1" />
+
+        <!-- Faceted Body & Chest Plumage -->
+        <path
+          d="M150 54 L174 76 L168 128 L150 144 L132 128 L126 76 Z"
+          fill="url(#owl-body-grad)"
+          stroke="var(--totem-amber)"
+          stroke-opacity="0.74"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M136 94 L150 104 L164 94 M138 108 L150 118 L162 108 M141 122 L150 130 L159 122"
+          stroke="var(--totem-amber)"
+          stroke-opacity="0.44"
+          stroke-width="1.15"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- Horned Ear Tufts & Heart Facial Disc -->
+        <path
+          d="M128 48 L110 20 L137 36 L150 42 L163 36 L190 20 L172 48 C176 66, 165 78, 150 82 C135 78, 124 66, 128 48 Z"
+          fill="url(#owl-body-grad)"
+          stroke="var(--totem-amber)"
+          stroke-opacity="0.84"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M130 52 C130 42, 144 42, 150 50 C156 42, 170 42, 170 52 C170 66, 159 74, 150 76 C141 74, 130 66, 130 52 Z"
+          stroke="var(--totem-amber)"
+          stroke-opacity="0.48"
+          stroke-width="1.1"
+        />
+
+        <!-- Glowing Blinking Eyes -->
+        <g class="owl-eyes">
+          <circle cx="139" cy="56" r="5.5" fill="var(--totem-amber)" fill-opacity="0.24" stroke="var(--totem-amber)" stroke-width="1.4" />
+          <circle cx="139" cy="56" r="2.2" fill="var(--totem-amber)" />
+          <circle cx="161" cy="56" r="5.5" fill="var(--totem-amber)" fill-opacity="0.24" stroke="var(--totem-amber)" stroke-width="1.4" />
+          <circle cx="161" cy="56" r="2.2" fill="var(--totem-amber)" />
+        </g>
+
+        <!-- Hooked Beak -->
+        <path d="M146 62 L154 62 L150 72 Z" fill="var(--totem-amber)" fill-opacity="0.88" />
+      </svg>
+    </div>
+
+    <!-- Sculpted Articulated Soaring Eagle -->
+    <div class="totem-entity totem-eagle" id="totem-eagle">
+      <svg viewBox="0 0 340 190" fill="none">
+        <defs>
+          <linearGradient id="eagle-wing-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--totem-cyan)" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="var(--totem-amber)" stop-opacity="0.14" />
+          </linearGradient>
+          <linearGradient id="eagle-body-grad" x1="170" y1="22" x2="170" y2="174" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="var(--totem-cyan)" stop-opacity="0.4" />
+            <stop offset="100%" stop-color="var(--totem-cyan)" stop-opacity="0.08" />
+          </linearGradient>
+        </defs>
+
+        <!-- Swept-Back Left Soaring Wing with Tapered Splayed Primaries -->
+        <g class="eagle-wing eagle-wing--left">
+          <path
+            d="M156 76 C122 48, 72 28, 16 34 C34 44, 42 48, 18 54 C38 60, 44 63, 24 70 C46 74, 52 77, 34 85 C62 84, 96 86, 154 98 Z"
+            fill="url(#eagle-wing-grad)"
+            stroke="var(--totem-cyan)"
+            stroke-opacity="0.76"
+            stroke-width="1.45"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M154 82 C116 62, 76 50, 42 48 M152 89 C116 76, 80 70, 48 70 M153 94 C122 88, 92 86, 62 84"
+            stroke="var(--totem-cyan)"
+            stroke-opacity="0.4"
+            stroke-width="1.05"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Swept-Back Right Soaring Wing with Tapered Splayed Primaries -->
+        <g class="eagle-wing eagle-wing--right">
+          <path
+            d="M184 76 C218 48, 268 28, 324 34 C306 44, 298 48, 322 54 C302 60, 296 63, 316 70 C294 74, 288 77, 306 85 C278 84, 244 86, 186 98 Z"
+            fill="url(#eagle-wing-grad)"
+            stroke="var(--totem-cyan)"
+            stroke-opacity="0.76"
+            stroke-width="1.45"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M186 82 C224 62, 264 50, 298 48 M188 89 C224 76, 260 70, 292 70 M187 94 C218 88, 248 86, 278 84"
+            stroke="var(--totem-cyan)"
+            stroke-opacity="0.4"
+            stroke-width="1.05"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Flared Wedge Tail -->
+        <path
+          d="M159 122 L139 166 L156 159 L170 174 L184 159 L201 166 L181 122 Z"
+          fill="url(#eagle-body-grad)"
+          stroke="var(--totem-cyan)"
+          stroke-opacity="0.64"
+          stroke-width="1.35"
+          stroke-linejoin="round"
+        />
+        <path d="M164 128 L156 158 M170 128 L170 172 M176 128 L184 158" stroke="var(--totem-cyan)" stroke-opacity="0.36" stroke-width="1" />
+
+        <!-- Aerodynamic Raptor Body -->
+        <path
+          d="M170 46 C182 58, 185 96, 178 124 L170 134 L162 124 C155 96, 158 58, 170 46 Z"
+          fill="url(#eagle-body-grad)"
+          stroke="var(--totem-cyan)"
+          stroke-opacity="0.8"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+
+        <!-- Proud Raptor Head & Hooked Beak -->
+        <path
+          d="M160 50 L159 35 C162 24, 176 22, 186 28 L204 33 C200 41, 193 43, 184 42 L180 51 Z"
+          fill="url(#eagle-body-grad)"
+          stroke="var(--totem-cyan)"
+          stroke-opacity="0.88"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+        <path d="M188 29 L204 33 L194 42 Z" fill="var(--totem-amber)" fill-opacity="0.9" />
+        <circle cx="180" cy="33" r="2.2" fill="var(--totem-amber)" />
+      </svg>
+    </div>
+
+    <!-- Sculpted Alpine Mountain Goat / Ibex on Faceted Crag -->
+    <div class="totem-entity totem-goat" id="totem-goat">
+      <svg viewBox="0 0 260 220" fill="none">
+        <defs>
+          <linearGradient id="goat-body-grad" x1="120" y1="20" x2="120" y2="210" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="var(--totem-amber)" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="var(--totem-amber)" stop-opacity="0.06" />
+          </linearGradient>
+          <linearGradient id="crag-grad" x1="130" y1="150" x2="130" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="var(--totem-amber)" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="var(--totem-cyan)" stop-opacity="0.04" />
+          </linearGradient>
+        </defs>
+
+        <!-- Faceted Rock Crag -->
+        <path
+          d="M18 218 L48 178 L96 162 L152 168 L198 150 L246 218 Z"
+          fill="url(#crag-grad)"
+          stroke="var(--totem-amber)"
+          stroke-opacity="0.52"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M96 162 L116 218 M152 168 L142 218 M198 150 L182 218"
+          stroke="var(--totem-amber)"
+          stroke-opacity="0.28"
+          stroke-width="1"
+        />
+
+        <!-- Body, Haunches, Tail & Anchored Hooved Legs -->
+        <path
+          d="M92 98 L124 94 L176 98 L196 112 L208 98 L200 116 L186 134 L190 156 L180 158 L174 134 L164 166 L154 166 L160 132 L120 132 L106 164 L96 164 L104 130 L92 150 L82 148 L92 118 Z"
+          fill="url(#goat-body-grad)"
+          stroke="var(--totem-amber)"
+          stroke-opacity="0.72"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path d="M124 94 L138 132 M176 98 L160 132" stroke="var(--totem-amber)" stroke-opacity="0.32" stroke-width="1" />
+
+        <!-- Proud Ibex Neck, Head, Beard & Grand Swept-Back Ridged Horns -->
+        <g class="goat-head">
+          <!-- Back Horn (for 3D perspective) -->
+          <path
+            d="M84 64 C96 34, 128 18, 166 28 C182 32, 194 42, 200 52 C182 39, 158 34, 134 40 C114 45, 98 56, 92 68 Z"
+            fill="var(--totem-cyan)"
+            fill-opacity="0.16"
+            stroke="var(--totem-cyan)"
+            stroke-opacity="0.46"
+            stroke-width="1.2"
+          />
+          <!-- Primary Grand Sweeping Horn -->
+          <path
+            d="M76 66 C86 30, 120 12, 162 24 C180 30, 192 42, 198 56 C180 41, 154 34, 126 40 C106 44, 92 56, 86 70 Z"
+            fill="url(#goat-body-grad)"
+            stroke="var(--totem-amber)"
+            stroke-opacity="0.88"
+            stroke-width="1.65"
+            stroke-linejoin="round"
+          />
+          <!-- Horn Ridge Notches -->
+          <path
+            d="M92 44 L97 49 M107 31 L111 37 M124 23 L127 30 M142 21 L143 28 M160 24 L158 31"
+            stroke="var(--totem-amber)"
+            stroke-opacity="0.65"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+
+          <!-- Head, Jaw, Ear & Pointed Goat Beard -->
+          <path
+            d="M94 102 L74 88 L56 94 L42 86 L48 76 L72 64 L84 66 L96 58 L91 71 L104 98 Z"
+            fill="url(#goat-body-grad)"
+            stroke="var(--totem-amber)"
+            stroke-opacity="0.84"
+            stroke-width="1.55"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M58 93 L55 112 L68 95 Z"
+            fill="var(--totem-amber)"
+            fill-opacity="0.45"
+            stroke="var(--totem-amber)"
+            stroke-opacity="0.72"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+          <circle cx="67" cy="75" r="2.3" fill="var(--totem-amber)" />
+        </g>
+      </svg>
+    </div>
   </div>
 
   <header class="site-header" id="site-header">
@@ -78,7 +405,7 @@
 
         <nav class="nav-desktop" id="nav-desktop" aria-label="Primary navigation">
           <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
-          <a class="nav-link is-active" href="#about">About</a>
+          <a class="nav-link" href="#about">About</a>
           <a class="nav-link" href="#expertise">Expertise</a>
           <a class="nav-link" href="#projects">Projects</a>
           <a class="nav-link" href="#achievements">Honors</a>
@@ -99,6 +426,23 @@
             </svg>
             <span class="cmdk-label">Search</span>
             <kbd id="cmdk-shortcut">Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn motion-toggle"
+            id="motion-toggle"
+            aria-label="Pause background animation"
+            aria-pressed="false"
+            title="Pause / Play background animation"
+          >
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13l10-6.5-10-6.5Z" />
+            </svg>
           </button>
 
           <button
@@ -152,8 +496,6 @@
 
   <main id="main-content">
     <section class="hero section" aria-labelledby="hero-title">
-      <canvas id="neural-canvas" class="neural-canvas" aria-hidden="true"></canvas>
-
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="hero-meta-row">
@@ -252,14 +594,16 @@
 
             <div class="console-panels">
               <div class="console-panel is-active" role="tabpanel" data-console-panel="ethos">
+                <p class="panel-hint">Click any crest below to spotlight its animated background totem</p>
                 <div class="pillar-list">
-                  <div class="pillar-item">
-                    <div class="pillar-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 7l3 3h8l3-3v8a7 7 0 0 1-14 0V7Z" />
-                        <circle cx="9.5" cy="13" r="1.5" />
-                        <circle cx="14.5" cy="13" r="1.5" />
-                        <path d="M12 15.5l-1 1.5h2l-1-1.5Z" />
+                  <button type="button" class="pillar-item pillar-btn" data-summon-totem="owl" aria-pressed="false">
+                    <div class="pillar-crest" aria-hidden="true">
+                      <svg viewBox="0 0 44 44" fill="none">
+                        <path d="M11 10 L17 16 L22 14 L27 16 L33 10 L31 21 C32 30, 27 36, 22 38 C17 36, 12 30, 13 21 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M15 21 C15 17, 20 17, 22 20 C24 17, 29 17, 29 21 C29 26, 25 29, 22 30 C19 29, 15 26, 15 21 Z" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+                        <circle cx="18.5" cy="22" r="2.1" fill="currentColor" />
+                        <circle cx="25.5" cy="22" r="2.1" fill="currentColor" />
+                        <path d="M20.5 25.5 L23.5 25.5 L22 28.5 Z" fill="currentColor" />
                       </svg>
                     </div>
                     <div class="pillar-content">
@@ -269,13 +613,14 @@
                       </div>
                       <p>Predictive modeling, RAG, AlphaFold 2/3 &amp; time series pipelines.</p>
                     </div>
-                  </div>
+                  </button>
 
-                  <div class="pillar-item">
-                    <div class="pillar-icon pillar-icon--cyan" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 16l5-8 4 3 4-6 5 11" />
-                        <path d="M5 19h14" />
+                  <button type="button" class="pillar-item pillar-btn" data-summon-totem="eagle" aria-pressed="false">
+                    <div class="pillar-crest pillar-crest--cyan" aria-hidden="true">
+                      <svg viewBox="0 0 44 44" fill="none">
+                        <path d="M13 33 L15 18 C17 11, 26 10, 32 14 L38 17 C35 21, 31 22, 27 21 L29 33 L22 29 L13 33 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M31 14 L38 17 L32 21 Z" fill="currentColor" />
+                        <circle cx="26.5" cy="16.5" r="1.7" fill="currentColor" />
                       </svg>
                     </div>
                     <div class="pillar-content">
@@ -285,13 +630,15 @@
                       </div>
                       <p>Production AI deployment, RESTful APIs &amp; L2/L3 network reliability.</p>
                     </div>
-                  </div>
+                  </button>
 
-                  <div class="pillar-item">
-                    <div class="pillar-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 19l6.5-11 3.5 5 2.5-3.5L20 19H4Z" />
-                        <path d="M9.5 6.5C8 4.5 6 4 4.5 4.5M14.5 6.5C16 4.5 18 4 19.5 4.5" />
+                  <button type="button" class="pillar-item pillar-btn" data-summon-totem="goat" aria-pressed="false">
+                    <div class="pillar-crest" aria-hidden="true">
+                      <svg viewBox="0 0 44 44" fill="none">
+                        <path d="M18 18 C20 10, 29 6, 36 12 C34 11, 26 12, 22 19 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                        <path d="M23 36 L16 29 L9 27 L11 22 L19 18 L24 19 L28 16 L26 22 L29 34 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M15 29 L14 36 L19 30 Z" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1.1" />
+                        <circle cx="17.5" cy="22.5" r="1.6" fill="currentColor" />
                       </svg>
                     </div>
                     <div class="pillar-content">
@@ -301,7 +648,15 @@
                       </div>
                       <p>VR voice NPCs with NVIDIA ACE, AIoT vision &amp; PhD exploration.</p>
                     </div>
-                  </div>
+                  </button>
+                </div>
+
+                <div class="totem-stage-bar" role="group" aria-label="Spotlight background totem">
+                  <span class="mono-tag">Stage:</span>
+                  <button type="button" class="totem-chip is-active" data-summon-totem="all">All</button>
+                  <button type="button" class="totem-chip" data-summon-totem="owl">Owl</button>
+                  <button type="button" class="totem-chip" data-summon-totem="eagle">Eagle</button>
+                  <button type="button" class="totem-chip" data-summon-totem="goat">Goat</button>
                 </div>
 
                 <div class="dossier-stats" aria-label="Verified profile summary">
@@ -1173,7 +1528,7 @@
           type="text"
           inputmode="search"
           id="cmdk-input"
-          placeholder="Jump to a section, project case study, or action..."
+          placeholder="Jump to a section, project case study, or totem..."
           aria-label="Command search"
           autocomplete="off"
         />

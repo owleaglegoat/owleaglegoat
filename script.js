@@ -176,142 +176,386 @@
     window.setInterval(updateClock, 30000);
   }
 
-  function initNeuralCanvas() {
-    var canvas = document.getElementById('neural-canvas');
-    var heroSection = canvas ? canvas.closest('.hero') : null;
-    if (!canvas || !heroSection || prefersReducedMotion) {
-      return;
+  /**
+   * Drive the animated Owl · Eagle · Goat background stage, pointer parallax,
+   * luminous trails, summit sparkles, and interactive totem bursts.
+   */
+  function initTotemStage() {
+    var root = document.documentElement;
+    var stage = document.getElementById('totem-stage');
+    var canvas = document.getElementById('totem-fx-canvas');
+    var owlEl = document.getElementById('totem-owl');
+    var eagleEl = document.getElementById('totem-eagle');
+    var goatEl = document.getElementById('totem-goat');
+    var ridgeEl = document.getElementById('alpine-ridge');
+    var motionBtn = document.getElementById('motion-toggle');
+    var pillarBtns = Array.prototype.slice.call(document.querySelectorAll('.pillar-btn[data-summon-totem]'));
+    var stageChips = Array.prototype.slice.call(document.querySelectorAll('.totem-chip[data-summon-totem]'));
+
+    if (!stage || !canvas || !owlEl || !eagleEl || !goatEl) {
+      return {
+        summonTotem: function () {},
+        toggleMotion: function () {}
+      };
     }
 
     var ctx = canvas.getContext('2d');
-    if (!ctx) {
-      return;
+    var width = window.innerWidth;
+    var height = window.innerHeight;
+    var stars = [];
+    var particles = [];
+    var pointer = { x: width * 0.5, y: height * 0.4, sx: 0, sy: 0, lastX: 0, lastY: 0, active: false };
+    var positions = {
+      owl: { x: 0, y: 0, w: 180, h: 130 },
+      eagle: { x: 0, y: 0, w: 220, h: 125 },
+      goat: { x: 0, y: 0, w: 190, h: 160 }
+    };
+    var animTime = 0;
+    var lastTimestamp = 0;
+    var rafId = null;
+    var activeFocus = 'all';
+
+    function isMotionPaused() {
+      return root.getAttribute('data-motion') === 'paused';
     }
 
-    var nodes = [];
-    var pointer = { x: -9999, y: -9999, active: false };
-    var rafId = null;
-    var isVisible = true;
-    var width = 0;
-    var height = 0;
+    function syncMotionUI() {
+      var paused = isMotionPaused();
+      if (motionBtn) {
+        motionBtn.setAttribute('aria-pressed', String(paused));
+        motionBtn.setAttribute(
+          'aria-label',
+          paused ? 'Play background animation' : 'Pause background animation'
+        );
+      }
+    }
 
-    function buildNodes() {
-      var count = width < 700 ? 22 : 42;
-      nodes = [];
+    function buildStars() {
+      var count = width < 700 ? 26 : 48;
+      stars = [];
       for (var i = 0; i < count; i += 1) {
-        nodes.push({
+        stars.push({
           x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.36,
-          vy: (Math.random() - 0.5) * 0.36,
-          radius: 1.3 + Math.random() * 1.4,
+          y: Math.random() * height * 0.72,
+          r: 0.8 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
           cyan: i % 3 === 0
         });
       }
     }
 
     function resize() {
-      var rect = heroSection.getBoundingClientRect();
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildNodes();
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      buildStars();
+      updateTotemTransforms(animTime);
     }
 
-    function draw() {
-      if (!isVisible || document.hidden) {
+    function spawnParticle(x, y, vx, vy, radius, life, colorKind) {
+      if (particles.length > 160) {
+        particles.shift();
+      }
+      particles.push({
+        x: x,
+        y: y,
+        vx: vx,
+        vy: vy,
+        r: radius,
+        life: life,
+        maxLife: life,
+        colorKind: colorKind
+      });
+    }
+
+    function emitBurst(x, y, colorKind) {
+      for (var i = 0; i < 28; i += 1) {
+        var angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.16;
+        var speed = 1.2 + Math.random() * 2.6;
+        spawnParticle(
+          x,
+          y,
+          Math.cos(angle) * speed,
+          Math.sin(angle) * speed - 0.35,
+          1.6 + Math.random() * 2.2,
+          44 + Math.random() * 20,
+          colorKind
+        );
+      }
+    }
+
+    function updateTotemTransforms(t) {
+      var scrollProgress = Math.min(1, (window.scrollY || 0) / Math.max(600, document.documentElement.scrollHeight - height));
+      var owlW = owlEl.offsetWidth || 200;
+      var owlH = owlEl.offsetHeight || 140;
+      var eagleW = eagleEl.offsetWidth || 230;
+      var eagleH = eagleEl.offsetHeight || 130;
+      var goatW = goatEl.offsetWidth || 195;
+      var goatH = goatEl.offsetHeight || 165;
+      var ridgeH = ridgeEl ? ridgeEl.offsetHeight || 220 : 220;
+
+      // Eagle: soaring gracefully across the upper sky clearing
+      var eagleX = width * 0.25 - eagleW * 0.3 + Math.sin(t * 0.42) * Math.min(260, width * 0.22) + pointer.sx * 18;
+      var eagleY = height * 0.085 + Math.sin(t * 0.84) * Math.min(54, height * 0.065) + pointer.sy * 10;
+      var eagleBank = Math.cos(t * 0.42) * 8.5;
+
+      // Owl: silent glide through the open center-left / center sky channel
+      var owlX = (width >= 980 ? width * 0.43 - owlW * 0.35 : width * 0.56 - owlW * 0.4) + Math.sin(t * 0.33 - 0.3) * Math.min(140, width * 0.14) + pointer.sx * 20;
+      var owlY = height * 0.28 + Math.cos(t * 0.58) * Math.min(72, height * 0.09) - scrollProgress * 60 + pointer.sy * 14;
+      var owlTilt = Math.cos(t * 0.33 - 0.3) * 6;
+
+      // Mountain Goat: anchored visibly on the open center alpine peak on desktop, lower-right on narrow screens
+      var goatBaseX = width >= 980
+        ? width * 0.47 - goatW * 0.45
+        : Math.max(12, width - goatW - Math.max(14, width * 0.03));
+      var goatX = goatBaseX + pointer.sx * 9;
+      var goatY = height - ridgeH * 0.52 - goatH * 0.72 - scrollProgress * 32 + Math.sin(t * 0.9) * 3 + pointer.sy * 5;
+
+      positions.owl = { x: owlX, y: owlY, w: owlW, h: owlH };
+      positions.eagle = { x: eagleX, y: eagleY, w: eagleW, h: eagleH };
+      positions.goat = { x: goatX, y: goatY, w: goatW, h: goatH };
+
+      owlEl.style.transform = 'translate3d(' + owlX.toFixed(1) + 'px, ' + owlY.toFixed(1) + 'px, 0) rotate(' + owlTilt.toFixed(2) + 'deg)';
+      eagleEl.style.transform = 'translate3d(' + eagleX.toFixed(1) + 'px, ' + eagleY.toFixed(1) + 'px, 0) rotate(' + eagleBank.toFixed(2) + 'deg)';
+      goatEl.style.transform = 'translate3d(' + goatX.toFixed(1) + 'px, ' + goatY.toFixed(1) + 'px, 0)';
+
+      if (ridgeEl) {
+        ridgeEl.style.transform = 'translate3d(' + (pointer.sx * -10).toFixed(1) + 'px, ' + (scrollProgress * 22).toFixed(1) + 'px, 0)';
+      }
+    }
+
+    function drawFrame(timestamp) {
+      if (document.hidden) {
         rafId = null;
         return;
       }
 
-      var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      var amberRgb = isLight ? '180, 83, 9' : '245, 158, 11';
-      var cyanRgb = isLight ? '3, 105, 161' : '34, 211, 238';
-      var maxDist = width < 700 ? 110 : 145;
+      var dt = lastTimestamp ? Math.min(0.05, (timestamp - lastTimestamp) / 1000) : 0.016;
+      lastTimestamp = timestamp;
 
-      ctx.clearRect(0, 0, width, height);
+      if (!isMotionPaused()) {
+        animTime += dt;
+      }
 
-      for (var i = 0; i < nodes.length; i += 1) {
-        var n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
+      // Smooth eased pointer parallax
+      var targetSx = pointer.active ? (pointer.x / width - 0.5) * 2 : 0;
+      var targetSy = pointer.active ? (pointer.y / height - 0.5) * 2 : 0;
+      pointer.sx += (targetSx - pointer.sx) * 0.06;
+      pointer.sy += (targetSy - pointer.sy) * 0.06;
 
-        if (n.x < 0 || n.x > width) {
-          n.vx *= -1;
+      updateTotemTransforms(animTime);
+
+      if (!isMotionPaused()) {
+        // Emit wingtip slipstream trails and crag sparks gently
+        if (Math.random() < 0.36) {
+          spawnParticle(
+            positions.eagle.x + positions.eagle.w * 0.12,
+            positions.eagle.y + positions.eagle.h * 0.42,
+            -0.8 - Math.random() * 0.8,
+            (Math.random() - 0.5) * 0.3,
+            1.4 + Math.random() * 1.4,
+            34 + Math.random() * 14,
+            'cyan'
+          );
+          spawnParticle(
+            positions.eagle.x + positions.eagle.w * 0.88,
+            positions.eagle.y + positions.eagle.h * 0.42,
+            -0.8 - Math.random() * 0.8,
+            (Math.random() - 0.5) * 0.3,
+            1.4 + Math.random() * 1.4,
+            34 + Math.random() * 14,
+            'cyan'
+          );
         }
-        if (n.y < 0 || n.y > height) {
-          n.vy *= -1;
+        if (Math.random() < 0.28) {
+          spawnParticle(
+            positions.owl.x + positions.owl.w * (0.2 + Math.random() * 0.6),
+            positions.owl.y + positions.owl.h * 0.6,
+            (Math.random() - 0.5) * 0.5,
+            0.25 + Math.random() * 0.45,
+            1.5 + Math.random() * 1.6,
+            40 + Math.random() * 16,
+            'amber'
+          );
         }
-
-        if (pointer.active) {
-          var dxp = n.x - pointer.x;
-          var dyp = n.y - pointer.y;
-          var dp = Math.sqrt(dxp * dxp + dyp * dyp);
-          if (dp < 110 && dp > 0.1) {
-            n.x += (dxp / dp) * 0.45;
-            n.y += (dyp / dp) * 0.45;
-          }
-        }
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + (n.cyan ? cyanRgb : amberRgb) + ', ' + (isLight ? 0.34 : 0.42) + ')';
-        ctx.fill();
-
-        for (var j = i + 1; j < nodes.length; j += 1) {
-          var m = nodes[j];
-          var dx = n.x - m.x;
-          var dy = n.y - m.y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < maxDist) {
-            var alpha = (1 - dist / maxDist) * (isLight ? 0.14 : 0.18);
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = 'rgba(' + amberRgb + ', ' + alpha.toFixed(3) + ')';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
+        if (Math.random() < 0.22) {
+          spawnParticle(
+            positions.goat.x + positions.goat.w * (0.25 + Math.random() * 0.5),
+            positions.goat.y + positions.goat.h * 0.72,
+            (Math.random() - 0.5) * 0.35,
+            -0.55 - Math.random() * 0.55,
+            1.3 + Math.random() * 1.4,
+            36 + Math.random() * 16,
+            'amber'
+          );
         }
       }
 
-      rafId = window.requestAnimationFrame(draw);
+      if (ctx) {
+        var isLight = root.getAttribute('data-theme') === 'light';
+        var amberRgb = isLight ? '180, 83, 9' : '245, 158, 11';
+        var cyanRgb = isLight ? '3, 105, 161' : '34, 211, 238';
+        ctx.clearRect(0, 0, width, height);
+
+        // Starlight field + subtle constellation chords
+        for (var i = 0; i < stars.length; i += 1) {
+          var s = stars[i];
+          var twinkle = 0.2 + 0.26 * Math.sin(animTime * 1.6 + s.phase);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + (s.cyan ? cyanRgb : amberRgb) + ', ' + twinkle.toFixed(3) + ')';
+          ctx.fill();
+
+          if (i > 0 && i % 4 === 0) {
+            var prev = stars[i - 1];
+            var dx = s.x - prev.x;
+            var dy = s.y - prev.y;
+            if (dx * dx + dy * dy < 24000) {
+              ctx.beginPath();
+              ctx.moveTo(s.x, s.y);
+              ctx.lineTo(prev.x, prev.y);
+              ctx.strokeStyle = 'rgba(' + amberRgb + ', ' + (isLight ? 0.06 : 0.08) + ')';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Update & render luminous trail / burst particles
+        for (var pIdx = particles.length - 1; pIdx >= 0; pIdx -= 1) {
+          var p = particles[pIdx];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 1;
+          if (p.life <= 0) {
+            particles.splice(pIdx, 1);
+            continue;
+          }
+          var alpha = (p.life / p.maxLife) * (isLight ? 0.45 : 0.65);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + (p.colorKind === 'cyan' ? cyanRgb : amberRgb) + ', ' + alpha.toFixed(3) + ')';
+          ctx.fill();
+        }
+      }
+
+      if (!isMotionPaused() || particles.length > 0) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      } else {
+        rafId = null;
+      }
     }
 
     function ensureRunning() {
-      if (!rafId && isVisible && !document.hidden) {
-        rafId = window.requestAnimationFrame(draw);
+      if (!rafId && !document.hidden && (!isMotionPaused() || particles.length > 0)) {
+        lastTimestamp = 0;
+        rafId = window.requestAnimationFrame(drawFrame);
       }
     }
 
-    resize();
-    ensureRunning();
+    function summonTotem(name, toggleIfSame) {
+      var nextFocus = toggleIfSame && activeFocus === name ? 'all' : name || 'all';
+      activeFocus = nextFocus;
+      stage.setAttribute('data-focus', nextFocus);
 
-    window.addEventListener('resize', resize);
-    document.addEventListener('visibilitychange', ensureRunning);
+      pillarBtns.forEach(function (btn) {
+        var active = btn.getAttribute('data-summon-totem') === nextFocus;
+        btn.classList.toggle('is-spotlighted', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      stageChips.forEach(function (chip) {
+        chip.classList.toggle('is-active', chip.getAttribute('data-summon-totem') === nextFocus);
+      });
+
+      if (nextFocus !== 'all' && positions[nextFocus]) {
+        var pos = positions[nextFocus];
+        emitBurst(pos.x + pos.w * 0.5, pos.y + pos.h * 0.5, nextFocus === 'eagle' ? 'cyan' : 'amber');
+        ensureRunning();
+      }
+    }
+
+    function toggleMotion() {
+      var next = isMotionPaused() ? 'running' : 'paused';
+      root.setAttribute('data-motion', next);
+      syncMotionUI();
+      try {
+        localStorage.setItem('portfolio-motion', next);
+      } catch (e) {
+        // Ignore storage errors
+      }
+      if (next === 'running') {
+        ensureRunning();
+      }
+      return next;
+    }
+
+    pillarBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        summonTotem(btn.getAttribute('data-summon-totem'), true);
+      });
+    });
+
+    stageChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        summonTotem(chip.getAttribute('data-summon-totem'), false);
+      });
+    });
+
+    if (motionBtn) {
+      motionBtn.addEventListener('click', toggleMotion);
+    }
 
     if (hasFinePointer) {
-      heroSection.addEventListener('pointermove', function (event) {
-        var rect = heroSection.getBoundingClientRect();
-        pointer.x = event.clientX - rect.left;
-        pointer.y = event.clientY - rect.top;
-        pointer.active = true;
-      });
-      heroSection.addEventListener('pointerleave', function () {
+      window.addEventListener(
+        'pointermove',
+        function (event) {
+          pointer.x = event.clientX;
+          pointer.y = event.clientY;
+          pointer.active = true;
+          if (!isMotionPaused()) {
+            var dist = Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
+            if (dist > 26) {
+              pointer.lastX = pointer.x;
+              pointer.lastY = pointer.y;
+              spawnParticle(
+                pointer.x,
+                pointer.y,
+                (Math.random() - 0.5) * 0.6,
+                (Math.random() - 0.5) * 0.6,
+                1.3 + Math.random() * 1.1,
+                26,
+                Math.random() > 0.5 ? 'amber' : 'cyan'
+              );
+            }
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('pointerleave', function () {
         pointer.active = false;
       });
     }
 
-    if ('IntersectionObserver' in window) {
-      var heroObserver = new IntersectionObserver(function (entries) {
-        isVisible = entries[0].isIntersecting;
-        ensureRunning();
-      });
-      heroObserver.observe(heroSection);
-    }
+    window.addEventListener('resize', resize);
+    window.addEventListener('scroll', function () {
+      updateTotemTransforms(animTime);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', ensureRunning);
+
+    syncMotionUI();
+    resize();
+    ensureRunning();
+
+    return {
+      summonTotem: summonTotem,
+      toggleMotion: toggleMotion
+    };
   }
 
   function initNavigationAndScroll() {
@@ -320,7 +564,6 @@
     var backToTop = document.getElementById('back-to-top');
     var navDesktop = document.getElementById('nav-desktop');
     var navIndicator = document.getElementById('nav-indicator');
-    var desktopLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
     var allLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link, .mobile-nav-link'));
     var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
     var menuToggle = document.getElementById('menu-toggle');
@@ -373,7 +616,7 @@
       });
     }
 
-    desktopLinks.forEach(function (link) {
+    document.querySelectorAll('.nav-link').forEach(function (link) {
       link.addEventListener('mouseenter', function () {
         moveIndicator(navIndicator, link);
       });
@@ -461,7 +704,7 @@
 
   function initRoleRotation() {
     var roleEl = document.getElementById('rotating-role');
-    if (!roleEl || prefersReducedMotion) {
+    if (!roleEl) {
       return;
     }
 
@@ -473,6 +716,9 @@
     var idx = 0;
 
     window.setInterval(function () {
+      if (document.documentElement.getAttribute('data-motion') === 'paused') {
+        return;
+      }
       roleEl.classList.add('is-switching');
       window.setTimeout(function () {
         idx = (idx + 1) % roles.length;
@@ -533,8 +779,7 @@
     });
 
     window.addEventListener('resize', function () {
-      var current = document.querySelector('.console-tab.is-active');
-      moveIndicator(indicator, current);
+      moveIndicator(indicator, document.querySelector('.console-tab.is-active'));
     });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
@@ -545,7 +790,7 @@
   }
 
   function initPointerEffects() {
-    if (!hasFinePointer || prefersReducedMotion) {
+    if (!hasFinePointer) {
       return;
     }
 
@@ -560,6 +805,9 @@
     var consoleCard = document.getElementById('hero-console');
     if (consoleCard) {
       consoleCard.addEventListener('pointermove', function (event) {
+        if (document.documentElement.getAttribute('data-motion') === 'paused') {
+          return;
+        }
         var rect = consoleCard.getBoundingClientRect();
         var x = (event.clientX - rect.left) / rect.width - 0.5;
         var y = (event.clientY - rect.top) / rect.height - 0.5;
@@ -987,7 +1235,7 @@
     return copyText;
   }
 
-  function initCommandPalette(toggleTheme, openDrawer, copyEmailFn) {
+  function initCommandPalette(toggleTheme, openDrawer, copyEmailFn, totemCtrl) {
     var dialog = document.getElementById('command-palette');
     var input = document.getElementById('cmdk-input');
     var listEl = document.getElementById('cmdk-list');
@@ -1013,6 +1261,12 @@
       { group: 'Navigation', label: 'Featured Projects', hint: '#projects', run: function () { jumpTo('#projects'); } },
       { group: 'Navigation', label: 'Honors & Competitions', hint: '#achievements', run: function () { jumpTo('#achievements'); } },
       { group: 'Navigation', label: 'Contact & Links', hint: '#contact', run: function () { jumpTo('#contact'); } },
+
+      { group: 'Totem Stage', label: 'Spotlight Horned Owl (Resourceful)', hint: 'Owl', run: function () { totemCtrl.summonTotem('owl', false); } },
+      { group: 'Totem Stage', label: 'Spotlight Soaring Eagle (Resilient)', hint: 'Eagle', run: function () { totemCtrl.summonTotem('eagle', false); } },
+      { group: 'Totem Stage', label: 'Spotlight Alpine Goat (Curious)', hint: 'Goat', run: function () { totemCtrl.summonTotem('goat', false); } },
+      { group: 'Totem Stage', label: 'Show All Background Totems', hint: 'Reset', run: function () { totemCtrl.summonTotem('all', false); } },
+      { group: 'Totem Stage', label: 'Pause / Play Background Motion', hint: 'Motion', run: function () { totemCtrl.toggleMotion(); } },
 
       { group: 'Case Studies', label: 'VR-AI Simulation (NVIDIA ACE)', hint: 'Case Study', run: function () { openDrawer('vr-ai-simulation', triggerBtn); } },
       { group: 'Case Studies', label: 'HDCR Protein Prediction (AlphaFold 2/3)', hint: 'Case Study', run: function () { openDrawer('hdcr-protein', triggerBtn); } },
@@ -1189,7 +1443,7 @@
 
   var toggleThemeFn = initThemeToggle();
   initLiveClock();
-  initNeuralCanvas();
+  var totemCtrl = initTotemStage();
   initNavigationAndScroll();
   initRoleRotation();
   var applyExpertiseFilter = initExpertiseControls();
@@ -1199,5 +1453,5 @@
   initProjectFilters();
   var openDrawerFn = initCaseStudyDrawer();
   var copyEmailFn = initCopyEmail();
-  initCommandPalette(toggleThemeFn, openDrawerFn, copyEmailFn);
+  initCommandPalette(toggleThemeFn, openDrawerFn, copyEmailFn, totemCtrl);
 })();
