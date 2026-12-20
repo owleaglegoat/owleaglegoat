@@ -1,0 +1,190 @@
+/* The guide and the portfolio share a document, including the audio player. */
+html.guide-open { background:#070925; scroll-behavior:auto; }
+.guide-open body { background:#070925; }
+.guide-open #portfolio, html:not(.guide-open) #guide, #guide [hidden] {display:none!important}
+#portfolio {display:contents}
+#guide {
+  color:#faf8ff; color-scheme:dark;
+  --lavender:#d3b6ff;
+  isolation:isolate; position:relative; overflow:hidden; overflow-anchor:none; background:#090a2b;
+  min-height:100vh; min-height:100svh; display:grid; align-items:center;
+  grid-template-columns: 52fr 48fr; padding:7rem 0 5rem;
+  font-family:var(--font-display);
+}
+#guide :focus-visible { outline: 3px solid #f5eeff; outline-offset:4px }
+#guide svg:not(.face), #ask-access svg {width:19px;height:19px;flex:none}
+.vista {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 74% 40%, #1b1951, #060929 67%);
+  pointer-events: none;
+}
+.guardian {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 1672 / 941;
+  left: 30%;
+  translate: -31.2% 0;
+  background: url('./assets/guardian.webp') center / cover;
+  mask-image: linear-gradient(90deg, black 52%, transparent 94%);
+}
+.guardian::after {
+  content: "© HAARI";
+  position: absolute;
+  top: 64%;
+  left: 31.2%;
+  translate: -50%;
+  font: 500 clamp(9px, 1.3svh, 14px)/1.3 Space, sans-serif;
+  color: #eee5ff99;
+  letter-spacing: .26em;
+  text-shadow: 0 1px 5px #110d34;
+}
+.vista::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: linear-gradient(90deg, transparent 34%, #07092be6 62%, #09092499);
+}
+.pendant {
+  position: absolute;
+  left: 31.2%;
+  top: 45%;
+  translate: -50% -50%;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #d8b3ff 7%, #ab47ff9c 28%, transparent 70%);
+  opacity: .30;
+  mix-blend-mode: screen;
+  transition: opacity .22s, scale .65s;
+  animation: gem 3.4s ease-in-out infinite alternate;
+}
+@keyframes gem { to { transform: scale(1.33); } }
+.snow, .snow::after {
+  position: absolute;
+  content: '';
+  inset: -145px 0 0 -72px;
+  background-image: radial-gradient(circle at 22% 12%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 60% 72%, #d6d2ff 1.25px, transparent 1.9px),
+    radial-gradient(circle at 86% 44%, #fff 0.65px, transparent 1.1px);
+  background-size: 241px 145px;
+  opacity: .5;
+  animation: fall 8s linear infinite;
+  mask-image: linear-gradient(90deg, black 20%, transparent 66%);
+}
+.snow::after { animation-duration: 6s; background-position: 87px 30px; }
+@keyframes fall { to { transform: translateY(145px); } }
+
+
+.face {width:100%;height:100%;position:absolute;inset:0}
+.blink {transform-origin:505px 211px; animation:eyelids 6.4s infinite}
+@keyframes eyelids {0%,46%,50%,95%,99%,100% {opacity:0;transform:scaleY(.02)}48%,97% {opacity:1;transform:scaleY(1)}}
+.guide-bar,.guide-actions,.audio-tools,#ask,#listen,#suggestions,.guide-kicker,.step-in,.audio-tools button,.local-note,#ask-access {display:flex;align-items:center}
+.guide-bar {position:absolute; inset:clamp(20px,4.3vh,55px) 4.8% auto;justify-content:space-between}
+#guide .brand {font-size:clamp(1.4rem,2.1vw,2rem); color:white;text-shadow:0 1px 12px #12053c88}
+#guide .brand span {color:var(--lavender)}
+.audio-tools {gap:.6rem}
+#guide button {color:inherit}
+.audio-tools button,#suggestions button {
+ border:1px solid #b99ce04f; border-radius:100px; background:#16163e8c;
+ padding: .58rem 1rem; font-size:.91rem; min-height:40px; gap:.5rem;
+ transition:background .2s,border-color .2s;
+}
+.audio-tools button {backdrop-filter:blur(14px)}
+.audio-tools button[aria-pressed=true] svg {color:#debaff;filter:drop-shadow(0 0 6px #c48fff88)}
+#guide .audio-tools button[aria-pressed=false]{color:#c7c3dc}
+.audio-tools button:hover,#suggestions button:hover {background:#463874;border-color:#a993eb}
+.guide-panel {grid-column:2; min-width:0; width:min(88%,670px)}
+.guide-kicker {gap:.65rem;color:var(--lavender);font:500 clamp(.67rem,.81vw,.82rem)/1.5 var(--font-mono);letter-spacing:.17em;text-transform:uppercase}
+#guide-heading {font:500 clamp(2.55rem,4.85vw,5.25rem)/1.09 var(--font-display);letter-spacing:-.076em; margin:1.18rem 0 1.4rem; color:white}
+#guide-heading em {font:italic 400 1.25em/.87 var(--font-serif);color:var(--lavender);letter-spacing:-.044em;white-space:nowrap;margin-left:.055em}
+.conversation {font:400 clamp(1rem,1.3vw,1.27rem)/1.66 var(--font-sans); color:#e4dff5;max-width:53ch;overflow-wrap:anywhere}
+#guide p { margin:0 }
+#guide #last-question {font:500 .87em/1.5 var(--font-display);color:#c8abe9;margin-bottom:.55rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#reply-link {display:inline-block; margin-top:.5rem;color:#d9c2ff;font-weight:600;font-size:.86em;text-decoration:underline;text-underline-offset:4px}
+#ask {gap:.65rem; padding: .6rem .6rem .6rem 1.33rem; margin-top:clamp(20px,3.5svh,40px);border:1px solid #c8b3ff78;border-radius:21px;background:linear-gradient(115deg,#ffffff10,#b988ff13),#161637bf;box-shadow:0 8px 48px #250d8333, inset 0 1px #ffffff0b}
+#ask:focus-within {border-color:#dbbdff; box-shadow:0 0 28px #b46fff42}
+#guide #question {flex:1 1 auto; min-width:0;outline:0;color:white;font:400 clamp(1rem,1.25vw,1.3rem)/1.55 var(--font-display);background:none;border:0}
+#question::placeholder {color:#b7b6cf}
+#guide #ask button { display:grid;place-items:center; background:#dcc1ff;color:#251342; border-radius:14px; width:46px;height:46px;flex:none }
+#guide #ask button:hover {background:#f0e5ff}
+#guide #ask button svg {width:24px;height:24px}
+#suggestions {flex-wrap:wrap;gap:.55rem; margin-top:.96rem}
+#guide #suggestions button {color:#e5ddff; font-size:clamp(.82rem,1vw,1rem); padding:.5rem 1rem}
+.guide-actions {margin-top:clamp(28px,4.8svh,56px);gap:clamp(1rem,2vw,2.1rem);flex-wrap:wrap}
+.step-in {justify-content:center;gap:1.15rem;min-height:56px;padding:.94rem 1.6rem;border-radius:99px;color:#201137;background:linear-gradient(115deg,#f2e8ff,#c9a2ff);font-size:1.04rem;font-weight:700;box-shadow:0 9px 35px #9d48ff38;transition:transform .2s}
+.step-in:hover {transform:translateY(-3px)}
+#guide #listen {gap:.6em;color:#e4d2ff;font-size:.96rem;min-height:44px}
+#guide #listen:hover {color:white}
+.equalizer {display:inline-flex; height:20px; align-items:center; gap:2.5px;}
+.equalizer i {height:28%;width:2.5px;border-radius:5px;background:currentColor}
+.equalizer i:nth-child(2n) {height:70%}
+.equalizer i:nth-child(3) {height:100%}
+.speaking .equalizer i {animation:levels .45s ease-in-out infinite alternate}
+.speaking .equalizer i:nth-child(2n){animation-delay:-.28s}
+@keyframes levels {to{transform:scaleY(.32)}}
+#guide .local-note {margin-top:1.5rem; font-size:.83rem;gap:.42rem; color:#acaac9}
+#guide .local-note svg {width:14px;height:14px}
+[data-music][aria-pressed=true] {color:var(--accent);background:var(--accent-soft)}
+#private-project {margin:auto; width:min(90vw,440px);padding:0;border:1px solid var(--border);border-radius:23px;color:var(--text);background:var(--bg-solid);box-shadow:var(--shadow-card)}
+#private-project::backdrop {background:#040322aa;backdrop-filter:blur(8px)}
+.access-area {padding:clamp(1.25rem,3.2vw,2rem);position:relative}
+#dismiss-private {position:absolute;right:15px;top:15px}
+.access-area h2 {font:600 1.8rem/1.2 var(--font-display);letter-spacing:-.04em;margin:.8rem 0}
+.access-area p {color:var(--text-muted);font-size:.92rem;line-height:1.6}
+#verify-access {display:flex;gap:.7rem;margin-top:1.1rem}
+#project-key {min-width:0;width:100%;flex:1;padding:.6rem .9rem;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-strong);color:var(--text);font-size:1rem}
+#key-status {margin:.75rem 0}
+#ask-access {gap:.5rem;color:var(--accent);font-weight:600;font-size:.95rem}
+@media (min-aspect-ratio:19/10){.guardian{height:auto;width:100%;top:-3%}}
+@media(min-width:941px) and (max-height:810px) and (min-aspect-ratio:1/1) {
+ #guide {padding:5.5rem 0 2rem}
+ #guide-heading {margin:.9rem 0 1.1rem}
+ .guide-actions {margin-top:1.6rem}
+ #guide .local-note {margin-top:1.25rem}
+}
+@media (max-width:1180px){.nav-desktop{gap:.8rem}.guide-panel{width:92%}.guide-actions{gap:1.3rem}.step-in{padding-inline:1.25rem}#guide #suggestions button{padding:.42rem .75rem}}
+@media (max-width:940px),(max-aspect-ratio:1/1) {
+ #guide {display:flex;flex-direction:column;justify-content:flex-start;--sky:clamp(208px,36svh,490px);padding:var(--sky) 0 26px; background:#09092a}
+ .guide-bar {top:16px;inset-inline:5%;z-index:1}
+ .vista {height:calc(var(--sky) * 1.24);mask-image:linear-gradient(black 67%,transparent);background:#0a0930}
+ .vista::after {background:linear-gradient(#07062288,transparent 28%,transparent 60%,#09092a80)}
+ .guardian {height:calc(var(--sky) * 1.95);width:auto;left:50%;top:0;translate:-30.7% 0;mask-image:none}
+ .guardian::after {display:none}
+ .guide-panel {width:min(90%,600px)}
+ #guide-heading {font-size:clamp(2.12rem,8.85vw,4.1rem);margin:.52rem 0 .96rem}
+ .guide-kicker {font-size:.63rem;gap:.4rem}
+ .conversation {font-size:clamp(.93rem,2.7vw,1.12rem);line-height:1.55}
+ #ask {margin-top:1.14rem;border-radius:17px;padding:.42rem .42rem .42rem 1rem}
+ #guide #ask button {width:42px;height:42px;border-radius:12px}
+ #suggestions {margin-top:.73rem;gap:.42rem}
+ #guide #suggestions button {font-size:.8rem; min-height:38px; padding:.48rem .83rem}
+ .guide-actions {margin-top:1.4rem;gap:1.2rem}
+ .step-in {min-height:49px; font-size:.96rem;padding:.72rem 1.22rem;gap:.8rem}
+ #guide .local-note {margin-top:1rem;font-size:.76rem}
+ #guide #listen {font-size:.88rem}
+ .audio-tools {gap:.4rem}
+ .audio-tools button {min-height:38px;padding:.48rem .7rem;font-size:.8rem;gap:.4rem}
+ #guide .audio-tools svg {width:16px;height:16px}
+}
+@media(max-width:540px) {
+ #portfolio .nav-actions {gap:3px}
+ #portfolio .nav-actions button {width:34px;height:34px}
+ #portfolio .nav-actions .theme-toggle {width:62px}
+ #portfolio .nav-bar {gap:.4rem}
+ #guide .guide-bar .brand {font-size:1.27rem;text-shadow:0 0 9px #0a0925,0 1px 3px #090720}
+ .guide-actions {gap:.9rem}
+ .step-in {padding-inline:1rem}
+}
+@media(max-width:384px){
+ #portfolio .nav-actions #cmdk-trigger {display:none}
+ #guide .audio-tools button {padding:.4rem .6rem;font-size:.74rem}
+ #guide #suggestions button {padding:.46rem .66rem;font-size:.76rem}
+ .step-in {padding-inline:.92rem;font-size:.88rem}
+ .guide-actions {gap:.8rem}
+ #guide #listen {font-size:.79rem}
+}
+@media(max-height:740px) and (max-width:940px){#guide {--sky:clamp(185px,32svh,235px)}}
+@media(max-height:480px) and (orientation:landscape){#guide {display:grid;grid-template-columns:40fr 60fr;padding:4.7rem 0 1.8rem}.vista{height:100%;mask-image:none}.guardian{left:20%;height:100%;translate:-31% 0}.vista::after{background:linear-gradient(90deg,transparent 24%,#09092a 55%)}.guide-panel{width:94%}#guide-heading{font-size:2.2rem}}
