@@ -207,3 +207,21 @@ html.guide-open { background:#070925; scroll-behavior:auto; }
  .guardian {mask-image:linear-gradient(90deg,transparent,black 14%,black 62%,transparent 90%)}
 }
 @media(max-height:480px) and (orientation:landscape){#guide {display:grid;grid-template-columns:40fr 60fr;padding:4.7rem 0 1.8rem}.vista{height:100%;mask-image:none}.guardian{left:20%;height:100%;translate:-31% 0}.vista::after{background:linear-gradient(90deg,transparent 24%,#09092a 55%)}.guide-panel{width:94%}#guide-heading{font-size:2.2rem}}
+.model-bar {margin-top:1rem;display:flex;gap:.35rem .68rem;align-items:center;flex-wrap:wrap;color:#c6c1df;font-size:.82rem;line-height:1.45}
+.model-name {font-weight:600;color:#ddc4fc;white-space:nowrap;display:inline-flex;gap:.48em;align-items:center}
+.model-name::before {content:"";height:7px;width:7px;background:currentColor;border-radius:50%;box-shadow:0 0 10px #d38bffac}
+#guide[data-ready] .model-name::before {color:#8ae2d3;box-shadow:0 0 10px #71fbe977}
+#guide .model-bar button {font:inherit;text-decoration:underline;text-underline-offset:3px;color:#e4d2ff;min-height:26px}
+#guide .model-bar button:hover {color:white}
+#guide #model-progress {width:100%;height:5px;accent-color:#d8b8ff;border:0}
+#guide #ask {margin-top:.8rem}
+#guide #ask button:disabled,#guide #suggestions button:disabled {cursor:wait;opacity:.56}
+#guide #listen:disabled {cursor:default;opacity:.75}
+#guide #reply {white-space:pre-line}
+@media(max-width:940px) {
+ .model-bar {margin-top:.7rem;font-size:.76rem;gap:.23rem .58rem}
+ #guide #ask {margin-top:.6rem}
+}
+#model-progress::-webkit-progress-bar {background:#413666;border-radius:8px}
+#model-progress::-webkit-progress-value {background:#d9bdff;border-radius:8px}
+#model-progress::-moz-progress-bar {background:#d9bdff;border-radius:8px}

@@ -43,7 +43,7 @@
   </script>
 
   <link rel="stylesheet" href="./portfolio.css?v=goat1" />
-  <link rel="stylesheet" href="./guide.css?v=goat3" />
+  <link rel="stylesheet" href="./guide.css?v=llm1" />
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex, noarchive, nosnippet" />
 </head>
@@ -84,6 +84,13 @@
         <p id="last-question" hidden></p>
         <p id="reply">Welcome! I’m Haari’s mountain guide. Ask me about his work, or head straight into the portfolio.</p>
         <a id="reply-link" href="#projects" hidden></a>
+      </div>
+      <div class="model-bar">
+        <span class="model-name">LFM2.5 · 350M</span>
+        <span id="model-state" role="status">First question downloads about 240 MB</span>
+        <button type="button" id="cancel-model" hidden>Cancel</button>
+        <button type="button" id="reset-chat" hidden>Start over</button>
+        <progress id="model-progress" aria-label="Loading local AI" max="100" hidden></progress>
       </div>
       <form id="ask" role="search" autocomplete="off">
         <input type="text" maxlength="240" spellcheck="false" autocomplete="off" aria-label="Ask the goat about Haari" placeholder="What has he built?" id="question" enterkeyhint="send" />
@@ -1268,6 +1275,6 @@
   </div>
   <script src="./portfolio.js?v=goat2" defer></script>
   <script src="./wings.js?v=goat2" defer></script>
-  <script type="module" src="./guide.js?v=goat1"></script>
+  <script type="module" src="./guide.js?v=llm1"></script>
 </body>
 </html>
