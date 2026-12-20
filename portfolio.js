@@ -218,6 +218,10 @@
     }
 
     function updateScroll() {
+      if (document.documentElement.classList.contains('guide-open')) {
+        ticking = false;
+        return;
+      }
       var scrollY = window.scrollY || window.pageYOffset;
       var docHeight = document.documentElement.scrollHeight - window.innerHeight;
       var progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
@@ -250,6 +254,7 @@
       },
       { passive: true }
     );
+    document.addEventListener('portfolio-enter', updateScroll);
     updateScroll();
 
     if (backToTop) {

@@ -122,7 +122,7 @@
   }
 
   function paintSky(time, progress, x = 0, y = 0) {
-    if (!sky) return;
+    if (!sky || !width || !height || !side) return;
     sky.clearRect(0, 0, width, height);
     const light = isDay();
     const seconds = time / 1000;
@@ -424,6 +424,10 @@
   syncControls();
 
   function enterScene() {
+    // Portraits may finish loading before the guide has revealed the hero.
+    if (root.classList.contains('guide-open')) return;
+    if (!side) resize();
+    if (!side) return;
     const portrait = isDay() ? eagle : owl;
     const missing = portrait.complete && !portrait.naturalWidth;
     stage.classList.toggle('art-unavailable', missing);
@@ -455,6 +459,6 @@
     else pendingFlight=!paused;
   });
   if (!root.classList.contains('guide-open') && ['', '#top', '#home'].includes(location.hash) && window.scrollY < 10) enterScene();
-  else pendingFlight = !paused;
+  else pendingFlight = !paused && !root.classList.contains('guide-open');
   wake();
 })();
