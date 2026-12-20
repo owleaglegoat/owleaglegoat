@@ -212,11 +212,57 @@
       eagle: { x: 0, y: 0, w: 360, h: 360 },
       goat: { x: 0, y: 0, w: 320, h: 320 }
     };
+    var flight = {
+      eagle: { x: -110, dir: 1, wait: 0, lane: 0, trail: [], wingTrail: [] },
+      owl: { x: Math.max(0, width - 220), dir: -1, wait: 0, lane: 0, trail: [] },
+      goat: { x: -45, dir: 1, wait: 0, lane: 0 }
+    };
+    var flightInitialized = false;
+    var trailTimer = 0;
     var animTime = 0;
     var lastTimestamp = 0;
     var rafId = null;
     var mode = 'auto';
     var manualFocus = 'auto';
+
+    function getTotemBounds(kind) {
+      var w = kind === 'eagle'
+        ? (eagleEl.offsetWidth || 360)
+        : kind === 'owl'
+          ? (owlEl.offsetWidth || 320)
+          : (goatEl.offsetWidth || 320);
+
+      if (kind === 'eagle') {
+        return { w: w, minX: -w * 0.92, maxX: width + w * 0.22 };
+      }
+      if (kind === 'owl') {
+        return { w: w, minX: -w * 0.95, maxX: width + w * 0.08 };
+      }
+      return { w: w, minX: -w * 0.85, maxX: width + w * 0.1 };
+    }
+
+    function initFlightPositions() {
+      var eagleW = eagleEl.offsetWidth || 360;
+      var owlW = owlEl.offsetWidth || 320;
+      var goatW = goatEl.offsetWidth || 320;
+
+      flight.eagle.x = -eagleW * 0.28;
+      flight.eagle.dir = 1;
+      flight.eagle.wait = 0;
+      flight.eagle.trail = [];
+      flight.eagle.wingTrail = [];
+
+      flight.owl.x = width - owlW * 0.65;
+      flight.owl.dir = -1;
+      flight.owl.wait = 0;
+      flight.owl.trail = [];
+
+      flight.goat.x = -goatW * 0.14;
+      flight.goat.dir = 1;
+      flight.goat.wait = 0;
+
+      flightInitialized = true;
+    }
 
     function isMotionPaused() {
       return root.getAttribute('data-motion') === 'paused';
@@ -255,6 +301,21 @@
       canvas.height = Math.floor(height * dpr);
       if (ctx) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      if (!flightInitialized) {
+        initFlightPositions();
+      } else {
+        ['eagle', 'owl', 'goat'].forEach(function (kind) {
+          var b = getTotemBounds(kind);
+          if (flight[kind].x < b.minX) {
+            flight[kind].x = b.minX;
+          } else if (flight[kind].x > b.maxX) {
+            flight[kind].x = b.maxX;
+          }
+        });
+        flight.eagle.trail = [];
+        flight.eagle.wingTrail = [];
+        flight.owl.trail = [];
       }
       buildStars();
       updateTotemTransforms(animTime);
@@ -324,6 +385,42 @@
       }
     }
 
+    function stepHorizontalFlight(kind, speed, dt, restSeconds) {
+      var state = flight[kind];
+      var bounds = getTotemBounds(kind);
+
+      if (state.wait > 0) {
+        state.wait = Math.max(0, state.wait - dt);
+        return;
+      }
+
+      state.x += state.dir * speed * dt;
+
+      if (state.dir === 1 && state.x > bounds.maxX) {
+        state.x = bounds.maxX;
+        state.dir = -1;
+        state.wait = restSeconds;
+        state.lane += 1;
+        if (state.trail) {
+          state.trail = [];
+        }
+        if (state.wingTrail) {
+          state.wingTrail = [];
+        }
+      } else if (state.dir === -1 && state.x < bounds.minX) {
+        state.x = bounds.minX;
+        state.dir = 1;
+        state.wait = restSeconds;
+        state.lane += 1;
+        if (state.trail) {
+          state.trail = [];
+        }
+        if (state.wingTrail) {
+          state.wingTrail = [];
+        }
+      }
+    }
+
     function updateTotemTransforms(t) {
       var scrollY = window.scrollY || 0;
       var docRange = Math.max(600, document.documentElement.scrollHeight - height);
@@ -337,37 +434,61 @@
       var goatH = goatEl.offsetHeight || 320;
       var ridgeH = ridgeEl ? ridgeEl.offsetHeight || 220 : 220;
 
-      // Eagle: high sweeping aerial glide across upper sky
-      var eagleX = width * 0.14 - eagleW * 0.24 + Math.sin(t * 0.34) * Math.min(240, width * 0.2) + pointer.sx * 20;
-      var eagleY = height * 0.02 + Math.sin(t * 0.68) * Math.min(34, height * 0.045) + pointer.sy * 12;
-      var eagleBank = Math.cos(t * 0.34) * 5.5;
+      // Eagle: high-altitude thermal arc crossing left <-> right (naturally faces right)
+      var eagleX = flight.eagle.x + pointer.sx * 16;
+      var eagleLaneOffset = (flight.eagle.lane % 2) * 0.045;
+      var eagleY = height * (0.02 + eagleLaneOffset) + Math.sin(eagleX * 0.0052 + t * 0.65) * Math.min(38, height * 0.05) + pointer.sy * 10;
+      var eagleBank = Math.cos(eagleX * 0.0052 + t * 0.65) * 6 * flight.eagle.dir;
+      var eagleFlip = flight.eagle.dir === 1 ? 1 : -1;
 
-      // Owl: nocturnal glide across open central canopy
-      var owlBaseX = width >= 980 ? width * 0.5 - owlW * 0.48 : width * 0.56 - owlW * 0.48;
-      var owlX = owlBaseX + Math.sin(t * 0.28 + 0.5) * Math.min(82, width * 0.075) + pointer.sx * 24;
-      var owlY = height * 0.15 + Math.cos(t * 0.5) * Math.min(54, height * 0.068) - scrollProgress * 42 + pointer.sy * 14;
-      var owlTilt = Math.cos(t * 0.28 + 0.5) * 4.5;
+      // Owl: serene canopy wave crossing right <-> left (symmetrical front-facing)
+      var owlX = flight.owl.x + pointer.sx * 20;
+      var owlLaneOffset = (flight.owl.lane % 2) * 0.07;
+      var owlY = height * (0.24 + owlLaneOffset) + Math.sin(owlX * 0.0046 + t * 0.52) * Math.min(56, height * 0.075) - scrollProgress * 44 + pointer.sy * 12;
+      var owlTilt = flight.owl.dir * 4.2 + Math.cos(owlX * 0.0046 + t * 0.52) * 3.2;
 
-      // Mountain Goat: anchored visibly in open center horizon gap on desktop, lower-right on mobile
-      var goatBaseX = width >= 980
-        ? width * 0.505 - goatW * 0.48
-        : Math.max(-16, width - goatW * 0.92);
-      var goatX = goatBaseX + pointer.sx * 10;
-      var goatY = height - ridgeH * 0.42 - goatH * 0.72 - scrollProgress * 26 + Math.sin(t * 0.85) * 2.5 + pointer.sy * 6;
+      // Mountain Goat: noble alpine horizon traversal along lower ridge (naturally faces left)
+      var goatX = flight.goat.x + pointer.sx * 9;
+      var goatY = height - ridgeH * 0.38 - goatH * 0.72 + Math.sin(goatX * 0.0065) * 16 - scrollProgress * 22 + pointer.sy * 5;
+      var goatFlip = flight.goat.dir === -1 ? 1 : -1;
 
       positions.owl = { x: owlX, y: owlY, w: owlW, h: owlH };
       positions.eagle = { x: eagleX, y: eagleY, w: eagleW, h: eagleH };
       positions.goat = { x: goatX, y: goatY, w: goatW, h: goatH };
 
-      owlEl.style.transform = 'translate3d(' + owlX.toFixed(1) + 'px, ' + owlY.toFixed(1) + 'px, 0) rotate(' + owlTilt.toFixed(2) + 'deg)';
-      eagleEl.style.transform = 'translate3d(' + eagleX.toFixed(1) + 'px, ' + eagleY.toFixed(1) + 'px, 0) rotate(' + eagleBank.toFixed(2) + 'deg)';
-      goatEl.style.transform = 'translate3d(' + goatX.toFixed(1) + 'px, ' + goatY.toFixed(1) + 'px, 0)';
+      owlEl.style.transform =
+        'translate3d(' + owlX.toFixed(1) + 'px, ' + owlY.toFixed(1) + 'px, 0) rotate(' + owlTilt.toFixed(2) + 'deg)';
+      eagleEl.style.transform =
+        'translate3d(' + eagleX.toFixed(1) + 'px, ' + eagleY.toFixed(1) + 'px, 0) scaleX(' + eagleFlip + ') rotate(' + (eagleBank * eagleFlip).toFixed(2) + 'deg)';
+      goatEl.style.transform =
+        'translate3d(' + goatX.toFixed(1) + 'px, ' + goatY.toFixed(1) + 'px, 0) scaleX(' + goatFlip + ')';
 
       if (ridgeEl) {
-        ridgeEl.style.transform = 'translate3d(' + (pointer.sx * -10).toFixed(1) + 'px, ' + (scrollProgress * 20).toFixed(1) + 'px, 0)';
+        ridgeEl.style.transform =
+          'translate3d(' + (pointer.sx * -10).toFixed(1) + 'px, ' + (scrollProgress * 20).toFixed(1) + 'px, 0)';
       }
 
       updateAutoFocus(scrollY);
+    }
+
+    function drawSlipstream(points, rgbStr, maxAlpha, maxWidth) {
+      if (!ctx || points.length < 3) {
+        return;
+      }
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (var i = 1; i < points.length; i += 1) {
+        var progress = i / (points.length - 1);
+        var p0 = points[i - 1];
+        var p1 = points[i];
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = 'rgba(' + rgbStr + ', ' + (progress * maxAlpha).toFixed(3) + ')';
+        ctx.lineWidth = 0.5 + progress * maxWidth;
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     function drawAurora(isLight) {
@@ -422,6 +543,10 @@
 
       if (!isMotionPaused()) {
         animTime += dt;
+        var isNarrow = width < 700;
+        stepHorizontalFlight('eagle', isNarrow ? 72 : 115, dt, 1.0);
+        stepHorizontalFlight('owl', isNarrow ? 52 : 76, dt, 1.2);
+        stepHorizontalFlight('goat', isNarrow ? 22 : 30, dt, 1.4);
       }
 
       var targetSx = pointer.active ? (pointer.x / width - 0.5) * 2 : 0;
@@ -432,41 +557,64 @@
       updateTotemTransforms(animTime);
 
       if (!isMotionPaused()) {
-        if (Math.random() < 0.34) {
+        trailTimer += dt;
+        if (trailTimer >= 0.045) {
+          trailTimer = 0;
+
+          if (flight.eagle.wait <= 0) {
+            flight.eagle.trail.push({
+              x: positions.eagle.x + positions.eagle.w * (flight.eagle.dir === 1 ? 0.34 : 0.66),
+              y: positions.eagle.y + positions.eagle.h * 0.48
+            });
+            flight.eagle.wingTrail.push({
+              x: positions.eagle.x + positions.eagle.w * (flight.eagle.dir === 1 ? 0.24 : 0.76),
+              y: positions.eagle.y + positions.eagle.h * 0.3
+            });
+            if (flight.eagle.trail.length > 26) {
+              flight.eagle.trail.shift();
+            }
+            if (flight.eagle.wingTrail.length > 22) {
+              flight.eagle.wingTrail.shift();
+            }
+          }
+
+          if (flight.owl.wait <= 0) {
+            flight.owl.trail.push({
+              x: positions.owl.x + positions.owl.w * (flight.owl.dir === 1 ? 0.42 : 0.58),
+              y: positions.owl.y + positions.owl.h * 0.52
+            });
+            if (flight.owl.trail.length > 24) {
+              flight.owl.trail.shift();
+            }
+          }
+        }
+
+        if (flight.eagle.wait <= 0 && Math.random() < 0.38) {
           spawnParticle(
-            positions.eagle.x + positions.eagle.w * 0.22,
-            positions.eagle.y + positions.eagle.h * 0.45,
-            -0.85 - Math.random() * 0.8,
-            (Math.random() - 0.5) * 0.3,
-            1.4 + Math.random() * 1.4,
-            34 + Math.random() * 14,
-            'cyan'
-          );
-          spawnParticle(
-            positions.eagle.x + positions.eagle.w * 0.78,
-            positions.eagle.y + positions.eagle.h * 0.42,
-            -0.85 - Math.random() * 0.8,
+            positions.eagle.x + positions.eagle.w * (flight.eagle.dir === 1 ? 0.28 : 0.72),
+            positions.eagle.y + positions.eagle.h * 0.46,
+            -flight.eagle.dir * (0.9 + Math.random() * 0.7),
             (Math.random() - 0.5) * 0.3,
             1.4 + Math.random() * 1.4,
             34 + Math.random() * 14,
             'cyan'
           );
         }
-        if (Math.random() < 0.26) {
+        if (flight.owl.wait <= 0 && Math.random() < 0.3) {
           spawnParticle(
-            positions.owl.x + positions.owl.w * (0.28 + Math.random() * 0.44),
-            positions.owl.y + positions.owl.h * 0.55,
-            (Math.random() - 0.5) * 0.45,
-            0.25 + Math.random() * 0.45,
-            1.5 + Math.random() * 1.5,
-            40 + Math.random() * 16,
+            positions.owl.x + positions.owl.w * (0.3 + Math.random() * 0.4),
+            positions.owl.y + positions.owl.h * 0.54,
+            -flight.owl.dir * (0.5 + Math.random() * 0.4),
+            0.2 + Math.random() * 0.35,
+            1.5 + Math.random() * 1.4,
+            38 + Math.random() * 16,
             'amber'
           );
         }
-        if (Math.random() < 0.22) {
+        if (flight.goat.wait <= 0 && Math.random() < 0.22) {
           spawnParticle(
-            positions.goat.x + positions.goat.w * (0.3 + Math.random() * 0.4),
-            positions.goat.y + positions.goat.h * 0.65,
+            positions.goat.x + positions.goat.w * (0.32 + Math.random() * 0.36),
+            positions.goat.y + positions.goat.h * 0.68,
             (Math.random() - 0.5) * 0.35,
             -0.55 - Math.random() * 0.55,
             1.3 + Math.random() * 1.4,
@@ -483,6 +631,10 @@
         ctx.clearRect(0, 0, width, height);
 
         drawAurora(isLight);
+
+        drawSlipstream(flight.eagle.wingTrail, cyanRgb, isLight ? 0.16 : 0.26, 1.8);
+        drawSlipstream(flight.eagle.trail, amberRgb, isLight ? 0.18 : 0.28, 2.4);
+        drawSlipstream(flight.owl.trail, amberRgb, isLight ? 0.15 : 0.24, 2.0);
 
         for (var i = 0; i < stars.length; i += 1) {
           var s = stars[i];
@@ -574,7 +726,26 @@
       stage.setAttribute('data-focus', choice);
       syncTotemControls(choice);
 
-      if (positions[choice]) {
+      if (flight[choice] && positions[choice]) {
+        var b = getTotemBounds(choice);
+        var state = flight[choice];
+        if (state.wait > 0 || state.x < -b.w * 0.45 || state.x > width - b.w * 0.45) {
+          if (state.x < width * 0.5) {
+            state.x = -b.w * 0.12;
+            state.dir = 1;
+          } else {
+            state.x = width - b.w * 0.88;
+            state.dir = -1;
+          }
+          state.wait = 0;
+          if (state.trail) {
+            state.trail = [];
+          }
+          if (state.wingTrail) {
+            state.wingTrail = [];
+          }
+          updateTotemTransforms(animTime);
+        }
         var pos = positions[choice];
         emitBurst(pos.x + pos.w * 0.5, pos.y + pos.h * 0.5, choice === 'eagle' ? 'cyan' : 'amber');
         ensureRunning();
