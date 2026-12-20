@@ -107,7 +107,7 @@
     }
 
     if (themeMeta) {
-      themeMeta.setAttribute('content', isLight ? '#F7F6F2' : '#06080D');
+      themeMeta.setAttribute('content', isLight ? '#F7F6F2' : '#05070C');
     }
   }
 
@@ -177,8 +177,8 @@
   }
 
   /**
-   * Drive the animated Owl · Eagle · Goat background stage, pointer parallax,
-   * luminous trails, summit sparkles, and interactive totem bursts.
+   * Drive the bespoke Owl · Eagle · Goat artwork stage, volumetric aurora waves,
+   * scroll-choreographed spotlighting, luminous trails, and summon shockwaves.
    */
   function initTotemStage() {
     var root = document.documentElement;
@@ -191,6 +191,7 @@
     var motionBtn = document.getElementById('motion-toggle');
     var pillarBtns = Array.prototype.slice.call(document.querySelectorAll('.pillar-btn[data-summon-totem]'));
     var stageChips = Array.prototype.slice.call(document.querySelectorAll('.totem-chip[data-summon-totem]'));
+    var dockBtns = Array.prototype.slice.call(document.querySelectorAll('.totem-dock-btn[data-summon-totem]'));
 
     if (!stage || !canvas || !owlEl || !eagleEl || !goatEl) {
       return {
@@ -204,16 +205,18 @@
     var height = window.innerHeight;
     var stars = [];
     var particles = [];
+    var shockwaves = [];
     var pointer = { x: width * 0.5, y: height * 0.4, sx: 0, sy: 0, lastX: 0, lastY: 0, active: false };
     var positions = {
-      owl: { x: 0, y: 0, w: 180, h: 130 },
-      eagle: { x: 0, y: 0, w: 220, h: 125 },
-      goat: { x: 0, y: 0, w: 190, h: 160 }
+      owl: { x: 0, y: 0, w: 320, h: 320 },
+      eagle: { x: 0, y: 0, w: 360, h: 360 },
+      goat: { x: 0, y: 0, w: 320, h: 320 }
     };
     var animTime = 0;
     var lastTimestamp = 0;
     var rafId = null;
-    var activeFocus = 'all';
+    var mode = 'auto';
+    var manualFocus = 'auto';
 
     function isMotionPaused() {
       return root.getAttribute('data-motion') === 'paused';
@@ -231,13 +234,13 @@
     }
 
     function buildStars() {
-      var count = width < 700 ? 26 : 48;
+      var count = width < 700 ? 28 : 54;
       stars = [];
       for (var i = 0; i < count; i += 1) {
         stars.push({
           x: Math.random() * width,
-          y: Math.random() * height * 0.72,
-          r: 0.8 + Math.random() * 1.4,
+          y: Math.random() * height * 0.74,
+          r: 0.7 + Math.random() * 1.4,
           phase: Math.random() * Math.PI * 2,
           cyan: i % 3 === 0
         });
@@ -258,7 +261,7 @@
     }
 
     function spawnParticle(x, y, vx, vy, radius, life, colorKind) {
-      if (particles.length > 160) {
+      if (particles.length > 170) {
         particles.shift();
       }
       particles.push({
@@ -274,47 +277,83 @@
     }
 
     function emitBurst(x, y, colorKind) {
-      for (var i = 0; i < 28; i += 1) {
-        var angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.16;
-        var speed = 1.2 + Math.random() * 2.6;
+      shockwaves.push({
+        x: x,
+        y: y,
+        r: 18,
+        maxR: Math.min(240, width * 0.25),
+        alpha: 0.65,
+        colorKind: colorKind
+      });
+
+      for (var i = 0; i < 32; i += 1) {
+        var angle = (Math.PI * 2 * i) / 32 + Math.random() * 0.14;
+        var speed = 1.3 + Math.random() * 2.8;
         spawnParticle(
           x,
           y,
           Math.cos(angle) * speed,
-          Math.sin(angle) * speed - 0.35,
-          1.6 + Math.random() * 2.2,
-          44 + Math.random() * 20,
+          Math.sin(angle) * speed - 0.3,
+          1.5 + Math.random() * 2.1,
+          44 + Math.random() * 22,
           colorKind
         );
       }
     }
 
+    function updateAutoFocus(scrollY) {
+      if (mode !== 'auto') {
+        return;
+      }
+      var aboutEl = document.getElementById('about');
+      var projectsEl = document.getElementById('projects');
+      var achievementsEl = document.getElementById('achievements');
+      var marker = scrollY + height * 0.45;
+      var nextFocus = 'auto';
+
+      if (achievementsEl && marker >= achievementsEl.offsetTop) {
+        nextFocus = 'goat';
+      } else if (projectsEl && marker >= projectsEl.offsetTop) {
+        nextFocus = 'eagle';
+      } else if (aboutEl && marker >= aboutEl.offsetTop) {
+        nextFocus = 'owl';
+      }
+
+      if (stage.getAttribute('data-focus') !== nextFocus) {
+        stage.setAttribute('data-focus', nextFocus);
+      }
+    }
+
     function updateTotemTransforms(t) {
-      var scrollProgress = Math.min(1, (window.scrollY || 0) / Math.max(600, document.documentElement.scrollHeight - height));
-      var owlW = owlEl.offsetWidth || 200;
-      var owlH = owlEl.offsetHeight || 140;
-      var eagleW = eagleEl.offsetWidth || 230;
-      var eagleH = eagleEl.offsetHeight || 130;
-      var goatW = goatEl.offsetWidth || 195;
-      var goatH = goatEl.offsetHeight || 165;
+      var scrollY = window.scrollY || 0;
+      var docRange = Math.max(600, document.documentElement.scrollHeight - height);
+      var scrollProgress = Math.min(1, scrollY / docRange);
+
+      var owlW = owlEl.offsetWidth || 320;
+      var owlH = owlEl.offsetHeight || 320;
+      var eagleW = eagleEl.offsetWidth || 360;
+      var eagleH = eagleEl.offsetHeight || 360;
+      var goatW = goatEl.offsetWidth || 320;
+      var goatH = goatEl.offsetHeight || 320;
       var ridgeH = ridgeEl ? ridgeEl.offsetHeight || 220 : 220;
 
-      // Eagle: soaring gracefully across the upper sky clearing
-      var eagleX = width * 0.25 - eagleW * 0.3 + Math.sin(t * 0.42) * Math.min(260, width * 0.22) + pointer.sx * 18;
-      var eagleY = height * 0.085 + Math.sin(t * 0.84) * Math.min(54, height * 0.065) + pointer.sy * 10;
-      var eagleBank = Math.cos(t * 0.42) * 8.5;
+      // Eagle: high sweeping aerial glide across upper sky
+      var eagleX = width * 0.14 - eagleW * 0.24 + Math.sin(t * 0.34) * Math.min(240, width * 0.2) + pointer.sx * 20;
+      var eagleY = height * 0.02 + Math.sin(t * 0.68) * Math.min(34, height * 0.045) + pointer.sy * 12;
+      var eagleBank = Math.cos(t * 0.34) * 5.5;
 
-      // Owl: silent glide through the open center-left / center sky channel
-      var owlX = (width >= 980 ? width * 0.43 - owlW * 0.35 : width * 0.56 - owlW * 0.4) + Math.sin(t * 0.33 - 0.3) * Math.min(140, width * 0.14) + pointer.sx * 20;
-      var owlY = height * 0.28 + Math.cos(t * 0.58) * Math.min(72, height * 0.09) - scrollProgress * 60 + pointer.sy * 14;
-      var owlTilt = Math.cos(t * 0.33 - 0.3) * 6;
+      // Owl: nocturnal glide across open central canopy
+      var owlBaseX = width >= 980 ? width * 0.5 - owlW * 0.48 : width * 0.56 - owlW * 0.48;
+      var owlX = owlBaseX + Math.sin(t * 0.28 + 0.5) * Math.min(82, width * 0.075) + pointer.sx * 24;
+      var owlY = height * 0.15 + Math.cos(t * 0.5) * Math.min(54, height * 0.068) - scrollProgress * 42 + pointer.sy * 14;
+      var owlTilt = Math.cos(t * 0.28 + 0.5) * 4.5;
 
-      // Mountain Goat: anchored visibly on the open center alpine peak on desktop, lower-right on narrow screens
+      // Mountain Goat: anchored visibly in open center horizon gap on desktop, lower-right on mobile
       var goatBaseX = width >= 980
-        ? width * 0.47 - goatW * 0.45
-        : Math.max(12, width - goatW - Math.max(14, width * 0.03));
-      var goatX = goatBaseX + pointer.sx * 9;
-      var goatY = height - ridgeH * 0.52 - goatH * 0.72 - scrollProgress * 32 + Math.sin(t * 0.9) * 3 + pointer.sy * 5;
+        ? width * 0.505 - goatW * 0.48
+        : Math.max(-16, width - goatW * 0.92);
+      var goatX = goatBaseX + pointer.sx * 10;
+      var goatY = height - ridgeH * 0.42 - goatH * 0.72 - scrollProgress * 26 + Math.sin(t * 0.85) * 2.5 + pointer.sy * 6;
 
       positions.owl = { x: owlX, y: owlY, w: owlW, h: owlH };
       positions.eagle = { x: eagleX, y: eagleY, w: eagleW, h: eagleH };
@@ -325,8 +364,51 @@
       goatEl.style.transform = 'translate3d(' + goatX.toFixed(1) + 'px, ' + goatY.toFixed(1) + 'px, 0)';
 
       if (ridgeEl) {
-        ridgeEl.style.transform = 'translate3d(' + (pointer.sx * -10).toFixed(1) + 'px, ' + (scrollProgress * 22).toFixed(1) + 'px, 0)';
+        ridgeEl.style.transform = 'translate3d(' + (pointer.sx * -10).toFixed(1) + 'px, ' + (scrollProgress * 20).toFixed(1) + 'px, 0)';
       }
+
+      updateAutoFocus(scrollY);
+    }
+
+    function drawAurora(isLight) {
+      if (!ctx) {
+        return;
+      }
+      var amberAlpha = isLight ? 0.055 : 0.075;
+      var cyanAlpha = isLight ? 0.045 : 0.065;
+
+      // Soft drifting amber horizon ribbon
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, height * 0.48);
+      for (var x = 0; x <= width; x += 48) {
+        var y = height * 0.44 + Math.sin(x * 0.004 + animTime * 0.42) * 52 + Math.cos(x * 0.002 - animTime * 0.28) * 28;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, height);
+      ctx.lineTo(0, height);
+      ctx.closePath();
+      var gradA = ctx.createLinearGradient(0, height * 0.3, 0, height);
+      gradA.addColorStop(0, 'rgba(' + (isLight ? '180, 83, 9' : '245, 158, 11') + ', ' + amberAlpha + ')');
+      gradA.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = gradA;
+      ctx.fill();
+
+      // Soft drifting cyan upper atmospheric wave
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(width, 0);
+      for (var x2 = width; x2 >= 0; x2 -= 48) {
+        var y2 = height * 0.28 + Math.cos(x2 * 0.0038 + animTime * 0.36) * 44;
+        ctx.lineTo(x2, y2);
+      }
+      ctx.closePath();
+      var gradC = ctx.createLinearGradient(0, 0, 0, height * 0.42);
+      gradC.addColorStop(0, 'rgba(' + (isLight ? '3, 105, 161' : '34, 211, 238') + ', ' + cyanAlpha + ')');
+      gradC.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = gradC;
+      ctx.fill();
+      ctx.restore();
     }
 
     function drawFrame(timestamp) {
@@ -342,7 +424,6 @@
         animTime += dt;
       }
 
-      // Smooth eased pointer parallax
       var targetSx = pointer.active ? (pointer.x / width - 0.5) * 2 : 0;
       var targetSy = pointer.active ? (pointer.y / height - 0.5) * 2 : 0;
       pointer.sx += (targetSx - pointer.sx) * 0.06;
@@ -351,42 +432,41 @@
       updateTotemTransforms(animTime);
 
       if (!isMotionPaused()) {
-        // Emit wingtip slipstream trails and crag sparks gently
-        if (Math.random() < 0.36) {
+        if (Math.random() < 0.34) {
           spawnParticle(
-            positions.eagle.x + positions.eagle.w * 0.12,
-            positions.eagle.y + positions.eagle.h * 0.42,
-            -0.8 - Math.random() * 0.8,
+            positions.eagle.x + positions.eagle.w * 0.22,
+            positions.eagle.y + positions.eagle.h * 0.45,
+            -0.85 - Math.random() * 0.8,
             (Math.random() - 0.5) * 0.3,
             1.4 + Math.random() * 1.4,
             34 + Math.random() * 14,
             'cyan'
           );
           spawnParticle(
-            positions.eagle.x + positions.eagle.w * 0.88,
+            positions.eagle.x + positions.eagle.w * 0.78,
             positions.eagle.y + positions.eagle.h * 0.42,
-            -0.8 - Math.random() * 0.8,
+            -0.85 - Math.random() * 0.8,
             (Math.random() - 0.5) * 0.3,
             1.4 + Math.random() * 1.4,
             34 + Math.random() * 14,
             'cyan'
           );
         }
-        if (Math.random() < 0.28) {
+        if (Math.random() < 0.26) {
           spawnParticle(
-            positions.owl.x + positions.owl.w * (0.2 + Math.random() * 0.6),
-            positions.owl.y + positions.owl.h * 0.6,
-            (Math.random() - 0.5) * 0.5,
+            positions.owl.x + positions.owl.w * (0.28 + Math.random() * 0.44),
+            positions.owl.y + positions.owl.h * 0.55,
+            (Math.random() - 0.5) * 0.45,
             0.25 + Math.random() * 0.45,
-            1.5 + Math.random() * 1.6,
+            1.5 + Math.random() * 1.5,
             40 + Math.random() * 16,
             'amber'
           );
         }
         if (Math.random() < 0.22) {
           spawnParticle(
-            positions.goat.x + positions.goat.w * (0.25 + Math.random() * 0.5),
-            positions.goat.y + positions.goat.h * 0.72,
+            positions.goat.x + positions.goat.w * (0.3 + Math.random() * 0.4),
+            positions.goat.y + positions.goat.h * 0.65,
             (Math.random() - 0.5) * 0.35,
             -0.55 - Math.random() * 0.55,
             1.3 + Math.random() * 1.4,
@@ -402,31 +482,32 @@
         var cyanRgb = isLight ? '3, 105, 161' : '34, 211, 238';
         ctx.clearRect(0, 0, width, height);
 
-        // Starlight field + subtle constellation chords
+        drawAurora(isLight);
+
         for (var i = 0; i < stars.length; i += 1) {
           var s = stars[i];
-          var twinkle = 0.2 + 0.26 * Math.sin(animTime * 1.6 + s.phase);
+          var twinkle = 0.18 + 0.24 * Math.sin(animTime * 1.5 + s.phase);
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(' + (s.cyan ? cyanRgb : amberRgb) + ', ' + twinkle.toFixed(3) + ')';
           ctx.fill();
-
-          if (i > 0 && i % 4 === 0) {
-            var prev = stars[i - 1];
-            var dx = s.x - prev.x;
-            var dy = s.y - prev.y;
-            if (dx * dx + dy * dy < 24000) {
-              ctx.beginPath();
-              ctx.moveTo(s.x, s.y);
-              ctx.lineTo(prev.x, prev.y);
-              ctx.strokeStyle = 'rgba(' + amberRgb + ', ' + (isLight ? 0.06 : 0.08) + ')';
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
-          }
         }
 
-        // Update & render luminous trail / burst particles
+        for (var wIdx = shockwaves.length - 1; wIdx >= 0; wIdx -= 1) {
+          var wave = shockwaves[wIdx];
+          wave.r += 4.5;
+          wave.alpha *= 0.94;
+          if (wave.alpha <= 0.02 || wave.r >= wave.maxR) {
+            shockwaves.splice(wIdx, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(wave.x, wave.y, wave.r, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(' + (wave.colorKind === 'cyan' ? cyanRgb : amberRgb) + ', ' + wave.alpha.toFixed(3) + ')';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
         for (var pIdx = particles.length - 1; pIdx >= 0; pIdx -= 1) {
           var p = particles[pIdx];
           p.x += p.vx;
@@ -436,7 +517,7 @@
             particles.splice(pIdx, 1);
             continue;
           }
-          var alpha = (p.life / p.maxLife) * (isLight ? 0.45 : 0.65);
+          var alpha = (p.life / p.maxLife) * (isLight ? 0.42 : 0.68);
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(' + (p.colorKind === 'cyan' ? cyanRgb : amberRgb) + ', ' + alpha.toFixed(3) + ')';
@@ -444,7 +525,7 @@
         }
       }
 
-      if (!isMotionPaused() || particles.length > 0) {
+      if (!isMotionPaused() || particles.length > 0 || shockwaves.length > 0) {
         rafId = window.requestAnimationFrame(drawFrame);
       } else {
         rafId = null;
@@ -452,30 +533,50 @@
     }
 
     function ensureRunning() {
-      if (!rafId && !document.hidden && (!isMotionPaused() || particles.length > 0)) {
+      if (!rafId && !document.hidden && (!isMotionPaused() || particles.length > 0 || shockwaves.length > 0)) {
         lastTimestamp = 0;
         rafId = window.requestAnimationFrame(drawFrame);
       }
     }
 
-    function summonTotem(name, toggleIfSame) {
-      var nextFocus = toggleIfSame && activeFocus === name ? 'all' : name || 'all';
-      activeFocus = nextFocus;
-      stage.setAttribute('data-focus', nextFocus);
-
+    function syncTotemControls(activeChoice) {
       pillarBtns.forEach(function (btn) {
-        var active = btn.getAttribute('data-summon-totem') === nextFocus;
+        var active = btn.getAttribute('data-summon-totem') === activeChoice;
         btn.classList.toggle('is-spotlighted', active);
         btn.setAttribute('aria-pressed', String(active));
       });
-
       stageChips.forEach(function (chip) {
-        chip.classList.toggle('is-active', chip.getAttribute('data-summon-totem') === nextFocus);
+        chip.classList.toggle('is-active', chip.getAttribute('data-summon-totem') === activeChoice);
       });
+      dockBtns.forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-summon-totem') === activeChoice);
+      });
+    }
 
-      if (nextFocus !== 'all' && positions[nextFocus]) {
-        var pos = positions[nextFocus];
-        emitBurst(pos.x + pos.w * 0.5, pos.y + pos.h * 0.5, nextFocus === 'eagle' ? 'cyan' : 'amber');
+    function summonTotem(name, toggleIfSame) {
+      var choice = name || 'auto';
+      if (toggleIfSame && mode === 'manual' && manualFocus === choice) {
+        choice = 'auto';
+      }
+
+      if (choice === 'auto') {
+        mode = 'auto';
+        manualFocus = 'auto';
+        stage.setAttribute('data-mode', 'auto');
+        updateAutoFocus(window.scrollY || 0);
+        syncTotemControls('auto');
+        return;
+      }
+
+      mode = 'manual';
+      manualFocus = choice;
+      stage.setAttribute('data-mode', 'manual');
+      stage.setAttribute('data-focus', choice);
+      syncTotemControls(choice);
+
+      if (positions[choice]) {
+        var pos = positions[choice];
+        emitBurst(pos.x + pos.w * 0.5, pos.y + pos.h * 0.5, choice === 'eagle' ? 'cyan' : 'amber');
         ensureRunning();
       }
     }
@@ -507,6 +608,12 @@
       });
     });
 
+    dockBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        summonTotem(btn.getAttribute('data-summon-totem'), false);
+      });
+    });
+
     if (motionBtn) {
       motionBtn.addEventListener('click', toggleMotion);
     }
@@ -520,14 +627,14 @@
           pointer.active = true;
           if (!isMotionPaused()) {
             var dist = Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
-            if (dist > 26) {
+            if (dist > 28) {
               pointer.lastX = pointer.x;
               pointer.lastY = pointer.y;
               spawnParticle(
                 pointer.x,
                 pointer.y,
-                (Math.random() - 0.5) * 0.6,
-                (Math.random() - 0.5) * 0.6,
+                (Math.random() - 0.5) * 0.55,
+                (Math.random() - 0.5) * 0.55,
                 1.3 + Math.random() * 1.1,
                 26,
                 Math.random() > 0.5 ? 'amber' : 'cyan'
@@ -549,6 +656,7 @@
     document.addEventListener('visibilitychange', ensureRunning);
 
     syncMotionUI();
+    syncTotemControls('auto');
     resize();
     ensureRunning();
 
@@ -562,6 +670,7 @@
     var header = document.getElementById('site-header');
     var progressBar = document.getElementById('scroll-progress-bar');
     var backToTop = document.getElementById('back-to-top');
+    var totemDock = document.getElementById('totem-dock');
     var navDesktop = document.getElementById('nav-desktop');
     var navIndicator = document.getElementById('nav-indicator');
     var allLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link, .mobile-nav-link'));
@@ -666,6 +775,9 @@
       }
       if (backToTop) {
         backToTop.classList.toggle('is-visible', scrollY > 420);
+      }
+      if (totemDock) {
+        totemDock.classList.toggle('is-visible', scrollY > 420);
       }
       updateActiveSection(scrollY);
       ticking = false;
@@ -1265,7 +1377,7 @@
       { group: 'Totem Stage', label: 'Spotlight Horned Owl (Resourceful)', hint: 'Owl', run: function () { totemCtrl.summonTotem('owl', false); } },
       { group: 'Totem Stage', label: 'Spotlight Soaring Eagle (Resilient)', hint: 'Eagle', run: function () { totemCtrl.summonTotem('eagle', false); } },
       { group: 'Totem Stage', label: 'Spotlight Alpine Goat (Curious)', hint: 'Goat', run: function () { totemCtrl.summonTotem('goat', false); } },
-      { group: 'Totem Stage', label: 'Show All Background Totems', hint: 'Reset', run: function () { totemCtrl.summonTotem('all', false); } },
+      { group: 'Totem Stage', label: 'Auto Scroll Choreography (All Totems)', hint: 'Auto', run: function () { totemCtrl.summonTotem('auto', false); } },
       { group: 'Totem Stage', label: 'Pause / Play Background Motion', hint: 'Motion', run: function () { totemCtrl.toggleMotion(); } },
 
       { group: 'Case Studies', label: 'VR-AI Simulation (NVIDIA ACE)', hint: 'Case Study', run: function () { openDrawer('vr-ai-simulation', triggerBtn); } },
