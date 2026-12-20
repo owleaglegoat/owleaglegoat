@@ -28,7 +28,7 @@ html.guide-open { background:#070925; scroll-behavior:auto; }
   left: 30%;
   translate: -31.2% 0;
   background: url('./assets/guardian.webp') center / cover;
-  mask-image: linear-gradient(90deg, black 52%, transparent 94%);
+  mask-image: linear-gradient(90deg, transparent 0, black 5%, black 52%, transparent 94%);
 }
 .guardian::after {
   content: "© HAARI";
@@ -151,7 +151,7 @@ html.guide-open { background:#070925; scroll-behavior:auto; }
  .guide-bar {top:16px;inset-inline:5%;z-index:1}
  .vista {height:calc(var(--sky) * 1.24);mask-image:linear-gradient(black 67%,transparent);background:#0a0930}
  .vista::after {background:linear-gradient(#07062288,transparent 28%,transparent 60%,#09092a80)}
- .guardian {height:calc(var(--sky) * 1.95);width:auto;left:50%;top:0;translate:-30.7% 0;mask-image:none}
+ .guardian {height:calc(var(--sky) * 1.95);width:auto;left:50%;top:0;translate:-30.7% 0;mask-image:linear-gradient(90deg,transparent 0%,black 8%)}
  .guardian::after {display:none}
  .guide-panel {width:min(90%,600px)}
  #guide-heading {font-size:clamp(2.12rem,8.85vw,4.1rem);margin:.52rem 0 .96rem}
@@ -187,4 +187,23 @@ html.guide-open { background:#070925; scroll-behavior:auto; }
  #guide #listen {font-size:.79rem}
 }
 @media(max-height:740px) and (max-width:940px){#guide {--sky:clamp(185px,32svh,235px)}}
+@media (min-width:541px) and (max-aspect-ratio:1/1) {
+ #guide {--sky:min(51svh,64vw);padding-bottom:3rem}
+ .guardian {mask-image:none}
+ .guide-panel {width:min(86%,720px)}
+ .guide-bar {top:clamp(18px,3.5svh,45px)}
+ .audio-tools button {font-size:1rem;padding:.65rem 1rem}
+ #guide-heading {font-size:clamp(2.85rem,7vw,5rem);margin-block:.8rem 1.3rem}
+ .conversation {font-size:clamp(1rem,1.8vw,1.27rem)}
+ #ask {margin-top:1.5rem; padding:.6rem .6rem .6rem 1.25rem}
+ #guide #ask button {width:48px;height:48px}
+ #guide #question {font-size:1.12rem}
+ #guide #suggestions button {font-size:.94rem;padding:.6rem 1rem}
+ .guide-actions {margin-top:1.8rem;gap:1.7rem}
+ .step-in {min-height:56px;padding-inline:1.6rem;font-size:1.06rem}
+ #guide #listen {font-size:1rem}
+}
+@media (min-width:541px) and (max-width:940px) and (min-aspect-ratio:1/1) {
+ .guardian {mask-image:linear-gradient(90deg,transparent,black 14%,black 62%,transparent 90%)}
+}
 @media(max-height:480px) and (orientation:landscape){#guide {display:grid;grid-template-columns:40fr 60fr;padding:4.7rem 0 1.8rem}.vista{height:100%;mask-image:none}.guardian{left:20%;height:100%;translate:-31% 0}.vista::after{background:linear-gradient(90deg,transparent 24%,#09092a 55%)}.guide-panel{width:94%}#guide-heading{font-size:2.2rem}}
