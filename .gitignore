@@ -1,5 +1,14 @@
-# Editable portfolio content stays local. Only the encrypted bundle is published.
+# The public checkout is a publish target. Editable files go in portfolio-source.
 /.private/
+/assets/*
+!/assets/fonts/
+!/assets/guardian.webp
+!/assets/initial.svg
+/tools/
 /script.js
-/assets/portrait.jpg
-/assets/banner-time.jpg
+/flight.js
+/style.css
+/portfolio.sealed.js
+/.env*
+/.dev.vars*
+/.wrangler/
