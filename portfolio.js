@@ -848,6 +848,7 @@
       { group: 'Navigation', label: 'Skills, Stack & Certifications', hint: '#expertise', run: function () { jumpTo('#expertise'); } },
       { group: 'Navigation', label: 'Projects & Publications', hint: '#projects', run: function () { jumpTo('#projects'); } },
       { group: 'Navigation', label: 'Education, Patents & Honors', hint: '#achievements', run: function () { jumpTo('#achievements'); } },
+      { group: 'Navigation', label: 'News, social posts & research', hint: '#news', run: function () { jumpTo('#news'); } },
       { group: 'Navigation', label: 'Contact & Links', hint: '#contact', run: function () { jumpTo('#contact'); } },
 
       { group: 'Navigation', label: 'About Me', hint: 'Profile', run: openAbout },

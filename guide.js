@@ -1,6 +1,7 @@
 import {ground,notice,topicState} from './llm/ground.js?v=cloud1';
 import {askGuide} from './llm/host.js?v=cloud1';
 import motion from './timing.js?v=goat1';
+import {pressAnswer} from './stories.js?v=n1';
 
 const el=id=>document.getElementById(id);
 const root=document.documentElement, panel=el('guide'), voice=el('narration'), music=el('soundtrack');
@@ -16,6 +17,7 @@ const levels=atob(motion.welcome);
 // Retire only the outdated, portfolio-specific model cache on this origin.
 if('caches' in window)window.caches.delete('haari-llm-v1').catch(()=>{});
 const prompts={
+  news:['Gold award','PETRONAS profile','Graduation speech'],
   welcome:['Who is Haari?', 'Top projects', 'His skills'],
   intro:['His career','Top projects','His PhD'],
   projects:['Compare both', 'Explain DICE','What else?'],
@@ -136,6 +138,7 @@ function setVoice(enabled){
 }
 el('voice-toggle').onclick=()=>setVoice(!audible);
 el('listen').onclick=()=>{if(playing||utterance||!voice.paused)return stop();setVoice(true);speak()};
+document.addEventListener('reading-news',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();music.pause()}});
 window.addEventListener('pagehide',()=>{cancel();stop();music.pause()});
 
@@ -155,6 +158,7 @@ function setBusy(busy){
 }
 function showAnswer(topic,text,section){
   current=topic;
+  delete link.dataset.story;
   reply.textContent=text;
   link.hidden=!section;
   if(section){
@@ -197,6 +201,19 @@ async function ask(input){
   link.hidden=true;
   if(panel.querySelector('.conversation').getBoundingClientRect().top<0)el('guide-heading').scrollIntoView({block:'start'});
   const context=ground(question,previous);
+  const story=context.notice!=='privacy' && pressAnswer(question);
+  if(story){
+    previous=undefined;
+    showAnswer('news',story.summary);
+    link.hidden=false;
+    link.dataset.story=story.id;
+    link.href='#news';
+    link.textContent='Read story & sources →';
+    state.textContent='Story from '+story.source;
+    setBusy(false);
+    if(audible)speak();
+    return;
+  }
   if(context.notice){
     showAnswer('unknown',notice(context.notice,true),context.notice==='privacy'?'contact':undefined);
     setBusy(false);

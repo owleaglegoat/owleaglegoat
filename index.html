@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="./portfolio.css?v=goat1" />
   <link rel="stylesheet" href="./guide.css?v=cloud1" />
   <link rel="stylesheet" href="./tour.css?v=t1" />
+  <link rel="stylesheet" href="./news.css?v=n1" />
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex, noarchive, nosnippet" />
 </head>
@@ -101,6 +102,7 @@
       <div id="suggestions" aria-label="Suggested questions"></div>
       <div class="guide-actions">
         <a href="#home" class="step-in">Explore portfolio <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <button type="button" class="open-news" data-news-open aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg> News &amp; posts</button>
         <button id="listen" type="button"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Hear me speak</span></button>
       </div>
       <p class="local-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg> Cloudflare processes your questions. Please leave out private details.</p>
@@ -163,6 +165,7 @@
           <a class="nav-link" href="#expertise">Expertise</a>
           <a class="nav-link" href="#projects">Projects</a>
           <a class="nav-link" href="#achievements">Education &amp; Honors</a>
+          <a class="nav-link" href="#news">News</a>
           <a class="nav-link" href="#contact">Contact</a>
         </nav>
 
@@ -245,7 +248,8 @@
           <a class="mobile-nav-link" href="#expertise">02 &middot; Expertise</a>
           <a class="mobile-nav-link" href="#projects">03 &middot; Projects</a>
           <a class="mobile-nav-link" href="#achievements">04 &middot; Education &amp; Honors</a>
-          <a class="mobile-nav-link" href="#contact">05 &middot; Contact</a>
+          <a class="mobile-nav-link" href="#news">05 &middot; News &amp; posts</a>
+          <a class="mobile-nav-link" href="#contact">06 &middot; Contact</a>
         </nav>
       </div>
     </div>
@@ -303,6 +307,10 @@
               </svg>
               <span>LinkedIn</span>
             </a>
+            <button type="button" class="social-link open-news" data-news-open aria-haspopup="dialog">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+              <span>News &amp; posts</span>
+            </button>
           </div>
         </div>
 
@@ -1031,12 +1039,50 @@
       </div>
     </section>
 
+    <section class="section" id="news" aria-labelledby="news-heading">
+      <div class="container" id="news-home">
+        <div class="section-head">
+          <span class="section-eyebrow">05 // NEWS &amp; POSTS</span>
+          <h2 class="section-title" id="news-heading">Haari on the <span class="serif-italic">web.</span></h2>
+        </div>
+        <div id="news-browser">
+          <div class="news-toolbar">
+            <span class="news-brand"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg> Haari on the web</span>
+            <form role="search" aria-label="Search news and posts" id="news-search">
+              <button type="submit" aria-label="Search stories"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+              <input type="search" id="news-query" maxlength="100" placeholder="Search Haari’s stories…" aria-label="Search Haari’s stories" autocomplete="off" />
+            </form>
+            <a id="news-google" href="https://www.google.com/search?q=%22Haarinesh+Selvaraju%22" target="_blank" rel="noopener noreferrer" aria-label="Search Google in a new tab">Search Google <span aria-hidden="true">↗</span></a>
+            <button type="button" data-news-open aria-label="Expand news reader" title="Expand" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></button>
+            <button type="button" id="news-close" aria-label="Close news reader" title="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div class="news-filters">
+            <div id="news-types" role="group" aria-label="Filter stories">
+              <button type="button" aria-pressed="true">All</button>
+              <button type="button" aria-pressed="false">News</button>
+              <button type="button" aria-pressed="false">Social</button>
+              <button type="button" aria-pressed="false">Research</button>
+            </div>
+            <button type="button" id="news-live" title="Check GDELT and Crossref for Haarinesh Selvaraju"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></svg>Check for updates</button>
+          </div>
+          <p id="news-status" role="status" hidden></p>
+          <div class="news-body">
+            <div class="news-results">
+              <p id="news-count" aria-live="polite"></p>
+              <div id="news-list"></div>
+            </div>
+            <article id="news-story" aria-label="Story reader" tabindex="-1"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="contact-panel glow-card reveal">
           <div class="contact-body">
             <div class="contact-copy">
-              <span class="section-eyebrow">05 // CONNECT</span>
+              <span class="section-eyebrow">06 // CONNECT</span>
               <h2 id="contact-heading" class="section-title">
                 Let&rsquo;s build <span class="serif-italic">high-impact</span> AI systems.
               </h2>
@@ -1124,6 +1170,7 @@
         <a href="#expertise">Expertise</a>
         <a href="#projects">Projects</a>
         <a href="#achievements">Education &amp; Honors</a>
+        <a href="#news">News</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -1276,6 +1323,7 @@
   </div>
 
   </div>
+  <dialog id="news-dialog" aria-label="Haari on the web"></dialog>
   <div id="tour" hidden>
     <div class="tour-ring" aria-hidden="true"></div>
     <aside class="tour-card" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-copy">
@@ -1300,9 +1348,10 @@
       </div>
     </aside>
   </div>
-  <script src="./portfolio.js?v=goat2" defer></script>
+  <script src="./portfolio.js?v=n1" defer></script>
   <script src="./wings.js?v=goat2" defer></script>
-  <script type="module" src="./guide.js?v=cloud1"></script>
+  <script type="module" src="./guide.js?v=n1"></script>
+  <script type="module" src="./news.js?v=n1"></script>
   <script type="module" src="./tour.js?v=t1"></script>
 </body>
 </html>
