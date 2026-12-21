@@ -44,6 +44,7 @@
 
   <link rel="stylesheet" href="./portfolio.css?v=goat1" />
   <link rel="stylesheet" href="./guide.css?v=cloud1" />
+  <link rel="stylesheet" href="./tour.css?v=t1" />
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex, noarchive, nosnippet" />
 </head>
@@ -73,6 +74,7 @@
     <div class="guide-bar">
       <a class="brand" href="#home" aria-label="Explore Haari’s portfolio">HAARI<span>.</span></a>
       <div class="audio-tools">
+        <button type="button" data-tour title="Quick tour" aria-label="Quick tour" aria-controls="tour" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/><circle cx="12" cy="12" r=".65" fill="currentColor"/></svg><span>Quick tour</span></button>
         <button type="button" id="voice-toggle" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>Voice on</span></button>
         <button type="button" data-music aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.8" rx="3" ry="2.6"/><ellipse cx="17" cy="15.8" rx="3" ry="2.6"/></svg><span>Music off</span></button>
       </div>
@@ -214,6 +216,7 @@
             </svg>
           </button>
 
+          <button type="button" data-tour class="icon-btn" title="Quick tour" aria-label="Quick tour" aria-controls="tour" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/><circle cx="12" cy="12" r=".65" fill="currentColor"/></svg></button>
           <button
             type="button"
             class="icon-btn menu-toggle"
@@ -1273,8 +1276,33 @@
   </div>
 
   </div>
+  <div id="tour" hidden>
+    <div class="tour-ring" aria-hidden="true"></div>
+    <aside class="tour-card" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-copy">
+      <div class="tour-meta">
+        <span class="tour-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/><circle cx="12" cy="12" r=".65" fill="currentColor"/></svg></span>
+        <span id="tour-count">Quick tour</span>
+        <span class="tour-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="tour-title"></h2>
+        <p id="tour-copy"></p>
+      </div>
+      <div class="tour-controls">
+        <button type="button" id="tour-skip">Skip tour</button>
+        <button type="button" id="tour-back" aria-label="Previous tip" title="Back" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5"/></svg>
+        </button>
+        <button type="button" id="tour-next">
+          <span>Tour portfolio</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+      </div>
+    </aside>
+  </div>
   <script src="./portfolio.js?v=goat2" defer></script>
   <script src="./wings.js?v=goat2" defer></script>
   <script type="module" src="./guide.js?v=cloud1"></script>
+  <script type="module" src="./tour.js?v=t1"></script>
 </body>
 </html>
