@@ -43,7 +43,7 @@
   </script>
 
   <link rel="stylesheet" href="./portfolio.css?v=goat1" />
-  <link rel="stylesheet" href="./guide.css?v=cloud1" />
+  <link rel="stylesheet" href="./guide.css?v=voice2" />
   <link rel="stylesheet" href="./tour.css?v=t1" />
   <link rel="stylesheet" href="./news.css?v=n1" />
   <meta name="referrer" content="no-referrer" />
@@ -94,6 +94,10 @@
         <button type="button" id="cancel-model" hidden>Cancel</button>
         <button type="button" id="reset-chat" hidden>Start over</button>
         <progress id="model-progress" aria-label="Waiting for the guide" max="100" hidden></progress>
+      </div>
+      <div id="answer-player" hidden>
+        <span id="voice-status" role="status"></span>
+        <span id="voice-time" aria-hidden="true"></span>
       </div>
       <form id="ask" role="search" autocomplete="off">
         <input type="text" maxlength="240" spellcheck="false" autocomplete="off" aria-label="Ask the goat about Haari" placeholder="What has he built?" id="question" enterkeyhint="send" />
@@ -1350,7 +1354,7 @@
   </div>
   <script src="./portfolio.js?v=n1" defer></script>
   <script src="./wings.js?v=goat2" defer></script>
-  <script type="module" src="./guide.js?v=n1"></script>
+  <script type="module" src="./guide.js?v=voice2"></script>
   <script type="module" src="./news.js?v=n1"></script>
   <script type="module" src="./tour.js?v=t1"></script>
 </body>

@@ -118,6 +118,32 @@ html.guide-open { background:#070925; scroll-behavior:auto; }
 .step-in:hover {transform:translateY(-3px)}
 #guide #listen {gap:.6em;color:#e4d2ff;font-size:.96rem;min-height:44px}
 #guide #listen:hover {color:white}
+#guide #answer-player {
+  display:flex; align-items:center; flex-wrap:wrap; position:relative;
+  gap:.35rem .92rem; margin-top:.65rem; padding-block:.2rem;
+  color:#ded4f4; font:500 .88rem/1.4 var(--font-display);
+}
+#guide #answer-player #listen {
+  color:#eadcff; border-radius:30px; border:1px solid #d2acff59;
+  background:#b17eff18; padding:.45rem .9rem; font-size:.88rem; min-height:39px;
+  white-space:nowrap;
+}
+#guide #answer-player #listen:hover {background:#b17eff38}
+#guide.speaking #answer-player #listen {border-color:#a6ecd8aa;color:#b0f7e4}
+#guide.speaking #answer-player {padding-bottom:.65rem}
+#guide.speaking #answer-player::after {
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:4px;
+  background:linear-gradient(to right,#a1ebd9, #d8afff var(--read),#ffffff1f var(--read));
+}
+#voice-time {font:500 .74rem/1.4 var(--font-mono);margin-left:auto;white-space:nowrap}
+#voice-time:empty,#voice-status:empty {display:none}
+@media (max-width:490px){
+  #guide #answer-player {gap:.25rem .55rem;font-size:.8rem}
+  #guide #answer-player #listen {font-size:.8rem;padding:.4rem .65rem}
+  #voice-time {font-size:.69rem}
+  #voice-status:not(:empty) {order:3}
+}
+html[data-motion=paused] #guide .equalizer i {animation:none}
 .equalizer {display:inline-flex; height:20px; align-items:center; gap:2.5px;}
 .equalizer i {height:28%;width:2.5px;border-radius:5px;background:currentColor}
 .equalizer i:nth-child(2n) {height:70%}

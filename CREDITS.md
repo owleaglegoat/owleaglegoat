@@ -4,7 +4,9 @@ Built with [Llama 3.3 70B Instruct](https://www.llama.com/) served by [Cloudflar
 
 The browser can display a labeled portfolio excerpt if the AI service is unavailable. It does not download model weights.
 
-Generated replies use an installed local English voice when available. The recorded greeting was synthesized using [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) and [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), with the British English George voice.
+When Voice is on, the guide reads generated replies with [Deepgram Aura](https://developers.cloudflare.com/workers-ai/models/aura-1/) on Cloudflare Workers AI using the Luna voice. Only a checked answer with a short-lived playback ticket can be narrated. The browser reuses the current recording for replay. If the service is unavailable, the guide can use an installed English voice or a recorded overview.
+
+The offline recordings and story summaries use [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) and [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), blending Heart and Bella. Audio is synthesized, and no voice model is downloaded by the visitor.
 
 Windward is an original piece written for this portfolio and rendered with [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) by S. Christian Collins. See [instrument credits](assets/GeneralUser-license.txt).
 

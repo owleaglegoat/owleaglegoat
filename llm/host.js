@@ -21,7 +21,7 @@ export async function askGuide(context,previous,signal,request=fetch){
     if(!result.ok)return {reason:result.status===429?'Busy':result.status===422?'Source check':'AI offline'};
     const data=await result.json();
     const answer=typeof data?.answer==='string'&&data.answer.length<=900&&checked(data.answer,context);
-    return answer?{answer}:{reason:'Source check'};
+    return answer?{answer,ticket:typeof data.ticket==='string'?data.ticket:undefined}:{reason:'Source check'};
   }catch{
     signal.throwIfAborted();
     return {reason:'AI offline'};
@@ -29,4 +29,16 @@ export async function askGuide(context,previous,signal,request=fetch){
     clearTimeout(timeout);
     signal.removeEventListener('abort',stop);
   }
+}
+
+export async function fetchSpeech(answer,ticket,signal,request=fetch){
+  const response=await request(new URL('/speak',endpoint),{
+    method:'POST',mode:'cors',cache:'no-store',redirect:'error',
+    credentials:'omit',referrerPolicy:'no-referrer',signal,
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({answer,ticket})
+  });
+  if(!response.ok||!response.headers.get('content-type')?.startsWith('audio/mpeg'))throw Error('Voice unavailable');
+  const audio=await response.blob();
+  if(audio.size<256||audio.size>3000000)throw Error('Invalid voice clip');
+  return audio;
 }
