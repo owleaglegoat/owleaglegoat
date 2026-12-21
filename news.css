@@ -80,29 +80,17 @@ html[data-theme=light]:not(.guide-open) #news-browser {
 #news-list,#news-story {overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #news-list {padding:0 .6rem 1rem;min-height:0}
 .news-item {display:grid;width:100%;gap:.36rem;text-align:left;padding:1.05rem .9rem;border-radius:14px;color:var(--strong);overflow-wrap:anywhere}
-.news-item span,.news-source {font:500 .8rem/1.5 var(--font-display);color:var(--detail)}
+.news-item>span:not(.source-thumb),.news-source {font:500 .8rem/1.5 var(--font-display);color:var(--detail)}
 .news-item strong {font:600 clamp(1rem,1.25vw,1.16rem)/1.28 var(--font-display);letter-spacing:-.02em}
 .news-item:hover {background:var(--line)}
 .news-item[aria-current=true] {background:var(--pick)}
-.news-item[aria-current=true] span {color:var(--tint)}
+.news-item[aria-current=true]>span:not(.source-thumb) {color:var(--tint)}
 .news-empty {max-width:450px;margin:2rem auto;text-align:center;padding:1rem}
 .news-empty p {color:var(--soft);margin:.5rem 0}
 .news-empty button {padding:.7rem;color:var(--tint);text-decoration:underline}
 #news-browser.no-story .news-body {grid-template-columns:1fr}
 #news-browser.no-story .news-results {border:0}
 #news-story {--pad:clamp(24px,3.1vw,54px);padding:1.5rem var(--pad) 2rem;outline:0;min-width:0}
-.news-mast {
-  position:relative;isolation:isolate;overflow:hidden;--sky:#7653cd;--sun:#efcc86;
-  display:flex;justify-content:space-between;align-items:center;
-  background:radial-gradient(ellipse at 18% 90%,var(--sun),transparent 46%),linear-gradient(145deg,var(--sky),#181331);
-  border-radius:17px; height:clamp(96px,15vh,153px); padding:0 6%;color:white;
-}
-.news-mast[data-art=stage],.news-mast[data-art=vr] {--sky:#305bc0;--sun:#9adeff}
-.news-mast[data-art=fruit],.news-mast[data-art=speech] {--sky:#256666;--sun:#ffc786}
-.news-mast[data-art=light] {--sky:#a73975;--sun:#ffae47}
-.news-mast::before {content:'';position:absolute;inset:0;z-index:-1;background:url(./assets/ridgeline.webp) center 33%/cover;opacity:.62;mask-image:linear-gradient(transparent,#000 83%)}
-.news-mast span {order:-1;align-self:end;margin-bottom:1.05rem;font:600 .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.15em;text-shadow:0 1px 6px #100636}
-#news-browser .news-mast svg {height:68%;width:auto;padding:12px;stroke-width:1.2;border:1px solid #fff6;border-radius:50%;background:#130c353f;box-shadow:0 0 36px #fff3}
 #news-story .news-source {color:var(--tint);margin:1.3rem 0 .4rem;font-size:.91rem}
 #news-story h3 {color:var(--strong);font:600 clamp(1.6rem,2.65vw,2.65rem)/1.1 var(--font-display);letter-spacing:-.04em;text-wrap:balance;margin:0}
 #news-story :is(.news-lead,.news-detail) {margin:1rem 0 0;line-height:1.72;max-width:72ch;text-wrap:pretty}
@@ -111,7 +99,7 @@ html[data-theme=light]:not(.guide-open) #news-browser {
 .news-original,.news-more {display:inline-flex;align-items:center;font:600 .92rem var(--font-display);margin:1.3rem 1rem 0 0;color:var(--tint)}
 .news-original {padding:.78rem 1.1rem;background:var(--pick);border-radius:28px}
 .news-original:hover,.news-more:hover {text-decoration:underline;text-underline-offset:4px}
-#news-home .news-body {height:clamp(510px,66svh,700px);flex:none}
+#news-home .news-body {height:clamp(555px,74svh,780px);flex:none}
 #news-dialog #news-browser {height:min(90dvh,820px)}
 #news-dialog :is(#news-story,#news-list) {overscroll-behavior:contain}
 @media (max-width:960px) {
@@ -143,15 +131,12 @@ html[data-theme=light]:not(.guide-open) #news-browser {
   #news-browser:not(.reading) #news-story, #news-browser.reading .news-results {display:none}
   .news-results {border:none}
   #news-story {--pad:16px;padding-top:0}
-  .news-back {display:block;position:sticky;top:0;z-index:1;background:var(--page);width:100%;color:var(--tint);text-align:left;padding:.75rem 0;font:500 .9rem var(--font-display)}
+  .news-back {display:block;position:sticky;top:0;z-index:3;background:var(--page);width:100%;color:var(--tint);text-align:left;padding:.75rem 0;font:500 .9rem var(--font-display)}
   .news-item[aria-current=true] {background:transparent}
   .news-item {border-bottom:1px solid var(--line);border-radius:0;padding:.92rem .65rem}
   .news-item:active {background:var(--pick)}
   #news-count,.news-live-label {padding:.7rem 1.2rem .22rem}
   #news-story .news-lead {font-size:.97rem}
-  .news-mast {height:100px}
-  .news-mast span {font-size:.64rem;letter-spacing:.07em}
-  #news-browser .news-mast svg {height:55%}
 }
 @media (max-width:400px) {
   .news-brand {font-size:.85rem}

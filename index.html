@@ -42,10 +42,11 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./portfolio.css?v=goat1" />
+  <link rel="stylesheet" href="./portfolio.css?v=p3" />
   <link rel="stylesheet" href="./guide.css?v=voice2" />
   <link rel="stylesheet" href="./tour.css?v=t1" />
-  <link rel="stylesheet" href="./news.css?v=n1" />
+  <link rel="stylesheet" href="./news.css?v=p3" />
+  <link rel="stylesheet" href="./previews.css?v=p3" />
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex, noarchive, nosnippet" />
 </head>
@@ -56,17 +57,11 @@
         <div class="pendant"></div>
         <svg class="face" viewBox="0 0 1672 941">
           <defs>
-            <linearGradient id="chin"><stop stop-color="#fff4e4"/><stop offset=".35" stop-color="#c6b8b5"/><stop offset="1" stop-color="#797499"/></linearGradient>
             <linearGradient id="lids"><stop stop-color="#fff1ed"/><stop offset="1" stop-color="#8376ad"/></linearGradient>
           </defs>
           <g class="blink" fill="url(#lids)" stroke="#615375" stroke-width="1.2">
             <path d="M460 209Q465 196 476 211L478 218Q466 222 460 209"/>
             <path d="M535 217Q542 196 553 207Q551 217 535 217"/>
-          </g>
-          <g id="speaking-jaw" opacity="0">
-            <path id="lower-lip" fill="url(#chin)" d="M492 277Q515 289 530 277Q527 298 510 296Q498 295 492 277"/>
-            <path id="mouth" fill="#200f21" d="M493 278Q503 284 516 280Q523 284 530 278Q517 289 493 278"/>
-            <path id="tongue" fill="#a55a75" d="M502 284Q514 281 522 284Q515 289 502 284"/>
           </g>
         </svg>
       </div>
@@ -718,21 +713,7 @@
 
         <div class="project-grid" id="project-grid">
           <article class="project-card glow-card reveal" data-category="mlops research" data-project-id="lejot-databricks">
-            <div class="project-visual" aria-hidden="true">
-              <div class="visual-hud">
-                <span>PATENT 2 // 2 IEEE PAPERS</span>
-                <span class="hud-live">&lt;10% MAPE</span>
-              </div>
-              <svg viewBox="0 0 380 140" fill="none">
-                <rect width="380" height="140" fill="var(--accent)" fill-opacity="0.06" />
-                <path d="M36 106 H344" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" />
-                <path d="M40 94 L98 76 L154 82 L212 46 L272 54 L336 28" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M212 46 L272 36 L336 20" stroke="var(--accent-secondary)" stroke-dasharray="4 4" stroke-width="1.8" stroke-linecap="round" />
-                <circle cx="212" cy="46" r="4.5" fill="var(--accent)" />
-                <circle cx="336" cy="28" r="4.5" fill="var(--accent-secondary)" />
-              </svg>
-            </div>
-
+            <button type="button" class="preview-project" data-preview="lejot-databricks" aria-haspopup="dialog" hidden></button>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-badge project-badge--award">Patent 2 &middot; 2 IEEE Papers &middot; ~$100K/yr</span>
@@ -758,21 +739,7 @@
           </article>
 
           <article class="project-card glow-card reveal" data-category="agentic" data-project-id="ludp-dice">
-            <div class="project-visual" aria-hidden="true">
-              <div class="visual-hud">
-                <span>PATENT 1 // MCP INGESTION</span>
-                <span class="hud-live">7d &rarr; 0.5d</span>
-              </div>
-              <svg viewBox="0 0 380 140" fill="none">
-                <rect width="380" height="140" fill="var(--accent-secondary)" fill-opacity="0.06" />
-                <rect x="44" y="48" width="66" height="44" rx="10" stroke="var(--accent)" stroke-width="1.6" />
-                <rect x="157" y="42" width="66" height="56" rx="12" stroke="var(--accent-secondary)" stroke-width="1.8" />
-                <rect x="270" y="48" width="66" height="44" rx="10" stroke="var(--accent)" stroke-width="1.6" />
-                <path d="M110 70 H157 M223 70 H270" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="4 4" stroke-width="1.5" />
-                <circle cx="190" cy="70" r="8" fill="var(--accent-secondary)" fill-opacity="0.35" stroke="var(--accent-secondary)" stroke-width="1.5" />
-              </svg>
-            </div>
-
+            <button type="button" class="preview-project" data-preview="ludp-dice" aria-haspopup="dialog" hidden></button>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-badge project-badge--award">Patent 1 &middot; 70% Time &amp; Cost Savings</span>
@@ -798,21 +765,7 @@
           </article>
 
           <article class="project-card glow-card reveal" data-category="agentic" data-project-id="fifa-ai-pro">
-            <div class="project-visual" aria-hidden="true">
-              <div class="visual-hud">
-                <span>LIVE TOURNAMENT // 1,000+ USERS</span>
-                <span class="hud-live">4.5 / 5.0 &#9733;</span>
-              </div>
-              <svg viewBox="0 0 380 140" fill="none">
-                <rect width="380" height="140" fill="var(--accent)" fill-opacity="0.05" />
-                <circle cx="190" cy="70" r="34" stroke="var(--accent-secondary)" stroke-opacity="0.4" stroke-width="1.5" />
-                <circle cx="190" cy="70" r="20" stroke="var(--accent)" stroke-width="1.8" />
-                <path d="M62 70 H148 M232 70 H318" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 4" stroke-width="1.4" />
-                <circle cx="62" cy="70" r="4" fill="var(--accent)" />
-                <circle cx="318" cy="70" r="4" fill="var(--accent-secondary)" />
-              </svg>
-            </div>
-
+            <button type="button" class="preview-project" data-preview="fifa-ai-pro" aria-haspopup="dialog" hidden></button>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-badge project-badge--award">4.5/5&#9733; &middot; Zero Critical Downtime</span>
@@ -837,19 +790,7 @@
           </article>
 
           <article class="project-card glow-card reveal" data-category="agentic mlops" data-project-id="gtm-na-migration">
-            <div class="project-visual" aria-hidden="true">
-              <div class="visual-hud">
-                <span>GTM &amp; NA MIGRATION // 4,000+ USERS</span>
-                <span class="hud-live">98%+ SLA</span>
-              </div>
-              <svg viewBox="0 0 380 140" fill="none">
-                <rect width="380" height="140" fill="var(--accent-secondary)" fill-opacity="0.05" />
-                <path d="M40 94 L118 94 L168 48 L244 48 L296 86 L342 86" stroke="var(--accent-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="168" cy="48" r="5" fill="var(--accent)" />
-                <circle cx="244" cy="48" r="5" fill="var(--accent-secondary)" />
-              </svg>
-            </div>
-
+            <button type="button" class="preview-project" data-preview="gtm-na-migration" aria-haspopup="dialog" hidden></button>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-badge">60%+ Faster SoW &middot; 2,361 SQL Checks</span>
@@ -874,26 +815,7 @@
           </article>
 
           <article class="project-card glow-card reveal" data-category="research" data-project-id="vr-llm-npcs">
-            <div class="project-visual" aria-hidden="true">
-              <div class="visual-hud">
-                <span>PUBLICATION // VR + LLMS</span>
-                <span class="hud-live">BEST ARTICLE 2024</span>
-              </div>
-              <svg viewBox="0 0 380 140" fill="none">
-                <defs>
-                  <linearGradient id="grad-vr" x1="0" y1="0" x2="380" y2="140" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22" />
-                    <stop offset="100%" stop-color="var(--accent-secondary)" stop-opacity="0.1" />
-                  </linearGradient>
-                </defs>
-                <rect width="380" height="140" fill="url(#grad-vr)" />
-                <path d="M24 78 C78 34, 128 116, 190 70 C246 28, 294 106, 356 56" stroke="var(--accent-secondary)" stroke-opacity="0.72" stroke-width="2" />
-                <rect x="136" y="42" width="108" height="62" rx="16" fill="var(--bg)" fill-opacity="0.45" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" />
-                <circle cx="170" cy="73" r="10" stroke="var(--accent)" stroke-width="1.8" />
-                <circle cx="210" cy="73" r="10" stroke="var(--accent-secondary)" stroke-width="1.8" />
-              </svg>
-            </div>
-
+            <button type="button" class="preview-project" data-preview="vr-llm-npcs" aria-haspopup="dialog" hidden></button>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-badge project-badge--award">Peer-Reviewed Paper &middot; VR-AI</span>
@@ -918,19 +840,7 @@
           </article>
 
           <article class="project-card glow-card reveal" data-category="mlops research" data-project-id="rockmelon-grading">
-            <div class="project-visual" aria-hidden="true">
-              <div class="visual-hud">
-                <span>PUBLICATION // AIoT VISION</span>
-                <span class="hud-live">GOLD AIoTIE 2024</span>
-              </div>
-              <svg viewBox="0 0 380 140" fill="none">
-                <rect width="380" height="140" fill="var(--accent)" fill-opacity="0.06" />
-                <rect x="122" y="28" width="136" height="86" rx="10" stroke="var(--accent)" stroke-opacity="0.45" stroke-dasharray="5 4" stroke-width="1.4" />
-                <circle cx="190" cy="71" r="25" stroke="var(--accent)" stroke-width="2" />
-                <path d="M112 40V28h12M268 40V28h-12M112 102v12h12M268 102v12h-12" stroke="var(--accent-secondary)" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </div>
-
+            <button type="button" class="preview-project" data-preview="rockmelon-grading" aria-haspopup="dialog" hidden></button>
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-badge project-badge--award">Peer-Reviewed Paper &middot; Gold Award</span>
@@ -953,6 +863,10 @@
               </button>
             </div>
           </article>
+        </div>
+        <div id="papers" hidden>
+          <h3>Published work</h3>
+          <div id="paper-list"></div>
         </div>
       </div>
     </section>
@@ -1327,6 +1241,7 @@
   </div>
 
   </div>
+  <dialog id="source-preview" aria-labelledby="preview-title"></dialog>
   <dialog id="news-dialog" aria-label="Haari on the web"></dialog>
   <div id="tour" hidden>
     <div class="tour-ring" aria-hidden="true"></div>
@@ -1354,8 +1269,8 @@
   </div>
   <script src="./portfolio.js?v=n1" defer></script>
   <script src="./wings.js?v=goat2" defer></script>
-  <script type="module" src="./guide.js?v=voice2"></script>
-  <script type="module" src="./news.js?v=n1"></script>
+  <script type="module" src="./guide.js?v=p3"></script>
+  <script type="module" src="./news.js?v=p3"></script>
   <script type="module" src="./tour.js?v=t1"></script>
 </body>
 </html>

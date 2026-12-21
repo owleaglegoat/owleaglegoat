@@ -1,15 +1,15 @@
 import {ground,notice,topicState} from './llm/ground.js?v=cloud1';
 import {askGuide} from './llm/host.js?v=voice2';
-import {createReader} from './readout.js?v=voice2';
+import {createReader} from './readout.js?v=p3';
 import topics from './topics.js?v=goat1';
-import {pressAnswer} from './stories.js?v=n1';
+import {pressAnswer} from './stories.js?v=p3';
 
 const el=id=>document.getElementById(id);
 const root=document.documentElement, panel=el('guide'), voice=el('narration'), music=el('soundtrack');
 const questionBox=el('question'), reply=el('reply'), state=el('model-state'), progress=el('model-progress');
 const listen=el('listen'), link=el('reply-link');
 const intro=reply.textContent, initialState=state.textContent;
-const sections={home:'Meet Haari',experience:'See experience',projects:'View projects',achievements:'Education & honors',expertise:'Explore skills',contact:'Open contact'};
+const sections={papers:'Preview papers',home:'Meet Haari',experience:'See experience',projects:'View projects',achievements:'Education & honors',expertise:'Explore skills',contact:'Open contact'};
 let current='welcome', audible=true, frame=0, playing=false;
 let priorLevel=0, previous, running;
 const recordings=new Map(topics.map(([id,,,text])=>[id,text]));
@@ -78,12 +78,6 @@ function animateVoice(){
     const now=performance.now();
     const level=sample.level??(.38+.22*Math.sin(now/42)+.16*Math.sin(now/25));
     priorLevel=priorLevel*.45+level*.55;
-    const d=priorLevel*13;
-    el('speaking-jaw').setAttribute('opacity',String(Math.min(1,d*.6)));
-    el('lower-lip').setAttribute('transform','translate(0 '+d+')');
-    el('mouth').setAttribute('d','M493 278Q503 284 516 280Q523 284 530 278Q517 '+(287+d*2)+' 493 278');
-    el('tongue').setAttribute('opacity',String(Math.max(0,d/9-.25)));
-    el('tongue').setAttribute('transform','translate(0 '+(d-4)+')');
     panel.querySelector('.pendant').style.opacity=String(.3+priorLevel*.7);
   }
   frame=requestAnimationFrame(animateVoice);
@@ -109,7 +103,6 @@ function indicator(phase='idle',message=''){
   if(playing)animateVoice();
   else{
     priorLevel=0;
-    el('speaking-jaw').setAttribute('opacity','0');
     panel.querySelector('.pendant').style.opacity='';
   }
   mix();
@@ -161,6 +154,7 @@ function showAnswer(topic,text,section,{clip,ticket}={}){
   reader.set({text,ticket,clip:clip||(exact?topic:undefined),overview:!clip&&!exact&&recordings.has(topic)?topic:undefined});
   delete link.dataset.story;
   reply.textContent=text;
+  if(topic==='papers')section='papers';
   link.hidden=!section;
   if(section){
     link.href='#'+section;

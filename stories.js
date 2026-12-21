@@ -1,7 +1,7 @@
-// Editorial summaries and source links. No third-party page is framed or scraped.
+// Verified editorial summaries and publication links.
 export const stories = [
   {
-    id:'gold', type:'News', date:'24 Nov 2025', art:'medal',
+    id:'gold', type:'News', date:'24 Nov 2025',
     source:'Astro Awani', language:'Malay',
     title:'UTP’s Chancellor’s Gold Award goes to Haari',
     summary:'At UTP’s 25th convocation, Haari received the Chancellor’s Gold Award in a graduating class of 1,441. He studied computer science.',
@@ -10,7 +10,7 @@ export const stories = [
     url:'https://www.astroawani.com/berita-malaysia/utp-terus-unggul-1441-graduan-dirai-gemilang-548905'
   },
   {
-    id:'stage', type:'News', date:'28 Oct 2025', art:'stage',
+    id:'stage', type:'News', date:'28 Oct 2025',
     source:'Bernama', language:'English',
     title:'The moment Haari received the award',
     summary:'Bernama’s photographer captured Haari on stage at Universiti Teknologi PETRONAS, receiving the gold award from Pro-Chancellor Tan Sri Zaharah Ibrahim.',
@@ -20,7 +20,7 @@ export const stories = [
     more:{label:'See the photo in Bernama’s Malay coverage', url:'https://www.bernama.com/bm/news.php?id=2484414'}
   },
   {
-    id:'speech', type:'Social', date:'2025', art:'speech',
+    id:'speech', type:'Social', date:'2025',
     source:'Zamri Abdullah', platform:'LinkedIn',
     title:'A name in the graduation speech',
     summary:'Zamri Abdullah was watching Haari’s graduation speech when he heard his own name. For Zamri, that brief mention brought back five years of memories.',
@@ -29,7 +29,7 @@ export const stories = [
     url:'https://www.linkedin.com/posts/zamri-abdullah_it-was-unexpected-every-convocation-i-activity-7388439838368313344-UtHm'
   },
   {
-    id:'vr', type:'Research', date:'2024', art:'vr',
+    id:'vr', type:'Research', date:'2024',
     source:'UTP Press', doi:'10.61762/pjstvol7iss2art003',
     title:'Giving VR characters a memory for conversation',
     summary:'What happens when a trainee asks a question nobody scripted? Haari and his co-authors built a virtual training scene where characters could respond to the conversation so far.',
@@ -38,7 +38,7 @@ export const stories = [
     url:'https://pressjournal.utp.edu.my/index.php/PJST/article/view/112'
   },
   {
-    id:'scholar', type:'Social', date:'2024', art:'light',
+    id:'scholar', type:'Social', date:'2024',
     source:'PETRONAS', platform:'LinkedIn',
     title:'A scholar’s Deepavali, in his own words',
     summary:'In a PETRONAS profile, Haari talks about two things he looked forward to as a final-year student — making sweets with family and one day leading a technology company.',
@@ -47,7 +47,7 @@ export const stories = [
     url:'https://www.linkedin.com/posts/petronas_petronas-passionateaboutprogress-petronaspoweringknowledge-activity-7261256272514080768-DMmk'
   },
   {
-    id:'harvest', type:'Research', date:'2024', art:'fruit',
+    id:'harvest', type:'Research', date:'2024',
     source:'UiTM Repository',
     title:'Can a camera grade a rockmelon?',
     summary:'Two melons can weigh the same and look quite different. Haari’s team combined a scale with a camera so the system could check both measurements together.',
@@ -56,7 +56,7 @@ export const stories = [
     url:'https://ir.uitm.edu.my/id/eprint/105328/'
   },
   {
-    id:'data', type:'Research', date:'2023', art:'data',
+    id:'data', type:'Research', date:'2023',
     source:'ResearchGate',
     title:'What shapes pay in AI and cybersecurity?',
     summary:'An early data analysis project asked how experience, location and responsibilities affect salaries in two technical fields.',
@@ -120,12 +120,12 @@ function paperMatch(item) {
   if(typeof item.DOI!=='string'||!/^10\.\d{4,9}\/[-._;()/:a-z0-9]+$/i.test(item.DOI))return;
   const doi=item.DOI.toLowerCase();
   return {source:'Crossref',title:item.title[0].slice(0,180),type:'Research',date:item.published?.['date-parts']?.[0]?.[0],
-    url:'https://doi.org/'+doi,verified:knownDOI.has(doi),live:true};
+    detail:[item['container-title']?.[0],doi].filter(Boolean).join(' · '),url:'https://doi.org/'+doi,verified:knownDOI.has(doi),live:true};
 }
 export const indexes=[
   {label:'GDELT',url:'https://api.gdeltproject.org/api/v2/doc/doc?query=%22Haarinesh%20Selvaraju%22&mode=artlist&format=json&maxrecords=25&timespan=90d&sort=datedesc',
     parse:data=>data.articles.map(pressMatch).filter(Boolean)},
-  {label:'Crossref',url:'https://api.crossref.org/works?query.author=Haarinesh%20Selvaraju&rows=20&select=title,DOI,author,published',
+  {label:'Crossref',url:'https://api.crossref.org/works?query.author=Haarinesh%20Selvaraju&rows=20&select=title,DOI,author,published,container-title',
     parse:data=>data.message.items.map(paperMatch).filter(Boolean)}
 ];
 export async function lookup(index,request=fetch) {

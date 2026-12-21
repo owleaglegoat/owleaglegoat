@@ -1839,56 +1839,6 @@ html[data-motion="paused"] .ribbon-group[aria-hidden] { display: none; }
   transform: translateY(-4px);
 }
 
-.project-visual {
-  position: relative;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-surface);
-  aspect-ratio: 380 / 140;
-  overflow: hidden;
-}
-
-.project-visual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--grid-dot) 1px, transparent 1px), linear-gradient(90deg, var(--grid-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-.project-visual svg {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.visual-hud {
-  position: absolute;
-  z-index: 2;
-  top: 10px;
-  left: 12px;
-  right: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  pointer-events: none;
-}
-
-.hud-live {
-  padding: 0.16rem 0.48rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--header-glass);
-  color: var(--accent);
-}
-
 .project-body {
   display: flex;
   flex: 1;

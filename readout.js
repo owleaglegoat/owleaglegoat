@@ -1,5 +1,40 @@
 import {fetchSpeech} from './llm/host.js?v=voice2';
 
+const pace=.85;
+// Web Audio changes pitch if the buffer's playbackRate changes. Instead, overlap
+// short, phase-matched sections of speech at their original sample rate (WSOLA).
+export function slowSpeech(context,buffer){
+  const {sampleRate:hz,length,numberOfChannels:channels}=buffer;
+  const hop=Math.round(.020*hz), search=Math.round(.008*hz);
+  if(length<4*hop)return buffer;
+  const out=context.createBuffer(channels,Math.round(length/pace),hz);
+  const stride=Math.max(1,Math.floor(hz/6000));
+  const input=buffer.getChannelData(0), result=out.getChannelData(0);
+  for(let c=0;c<channels;c++)out.getChannelData(c).set(buffer.getChannelData(c).subarray(0,2*hop));
+  for(let pos=hop;pos<out.length-hop;pos+=hop){
+    const count=Math.min(2*hop,out.length-pos);
+    const center=Math.min(length-count,Math.round(pos*pace));
+    let start=center, best=-Infinity;
+    for(let k=Math.max(0,center-search);k<=Math.min(length-count,center+search);k+=stride){
+      let power=0, dot=0;
+      for(let i=0;i<hop;i+=stride){
+        const x=input[k+i];
+        dot+=x*result[pos+i];power+=x*x;
+      }
+      const score=dot/Math.sqrt(power+1e-8);
+      if(score>best){best=score;start=k}
+    }
+    // Preserve the full tail, including the last consonant.
+    if(count<2*hop||pos+count===out.length)start=length-count;
+    for(let c=0;c<channels;c++){
+      const src=buffer.getChannelData(c), dst=out.getChannelData(c);
+      for(let i=0;i<hop;i++)dst[pos+i]+=(src[start+i]-dst[pos+i])*i/hop;
+      dst.set(src.subarray(start+hop,start+count),pos+hop);
+    }
+  }
+  return out;
+}
+
 // One reply at a time. Keep its decoded sound in this tab for instant replay.
 export function createReader({media,update,getSpeech=fetchSpeech}){
   let context, active, current;
@@ -51,7 +86,7 @@ export function createReader({media,update,getSpeech=fetchSpeech}){
       return {level:Math.min(1,Math.sqrt(power/job.samples.length)*5),
         time:context.currentTime-job.start,duration:job.source.buffer.duration};
     }
-    if(job.url)return {time:media.currentTime,duration:media.duration};
+    if(job.url)return {time:media.currentTime/pace,duration:media.duration/pace};
     return {};
   }
   function device(job){
@@ -79,7 +114,7 @@ export function createReader({media,update,getSpeech=fetchSpeech}){
       }
       if(!best)return failed();
       const line=job.line=new window.SpeechSynthesisUtterance(current.text);
-      line.voice=best;line.lang=best.lang;line.rate=.93;line.pitch=1;
+      line.voice=best;line.lang=best.lang;line.rate=.80;line.pitch=1;
       line.onstart=()=>{
         if(job!==active)return;
         clearTimeout(job.timeout);
@@ -113,8 +148,9 @@ export function createReader({media,update,getSpeech=fetchSpeech}){
       }else job.blob=line.blob;
       clearTimeout(job.timeout);
       if(context?.state==='running'){
-        const buffer=line.buffer||await context.decodeAudioData(await job.blob.arrayBuffer());
+        const decoded=line.buffer||await context.decodeAudioData(await job.blob.arrayBuffer());
         if(active!==job)return;
+        const buffer=line.buffer||slowSpeech(context,decoded);
         if(!job.summary)line.buffer=buffer;
         job.source=context.createBufferSource();
         job.source.buffer=buffer;
@@ -130,6 +166,8 @@ export function createReader({media,update,getSpeech=fetchSpeech}){
       }else{
         // Some browsers only allow the media element after another direct tap.
         media.src=job.url=URL.createObjectURL(job.blob);
+        media.preservesPitch=true;
+        media.playbackRate=pace;
         media.onplaying=()=>{if(job===active)update('speaking',label)};
         media.onended=()=>{if(job===active)stop()};
         media.onerror=()=>{if(job===active)stop('Audio unavailable. Tap to retry.')};
