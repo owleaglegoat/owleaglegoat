@@ -1,10 +1,8 @@
 # Portfolio AI, speech and music
 
-The guide generates replies on the visitor’s device with [LiquidAI LFM2.5-350M](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/tree/657e078c94084481950a2d555a941481f715536b) (Q4_K_M). The unmodified weights are fetched from Hugging Face when needed. See the [Liquid AI license](llm/lfm-license.txt).
+Built with [Llama 3.3 70B Instruct](https://www.llama.com/) served by [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/). The guide sends the current question and, for context, public topic identifiers to the portfolio’s Cloudflare Worker. It uses a small set of public portfolio records. AI answers can contain mistakes.
 
-The browser runs [wllama 4.1.0](https://github.com/ngxson/wllama) including the compatibility build ([MIT notice](llm/wllama-license.txt)) and [llama.cpp](https://github.com/ggml-org/llama.cpp) ([MIT notice](llm/llama-cpp-license.txt)).
-
-The in-browser search table is an int8 conversion of [minishlab/potion-base-2M](https://huggingface.co/minishlab/potion-base-2M/tree/389b9f64be5aa4ae7a6bc6fe95ef20ce485ae5da), an MIT-licensed Model2Vec model. See [MIT notice](assets/potion-license.txt).
+The browser can display a labeled portfolio excerpt if the AI service is unavailable. It does not download model weights.
 
 Generated replies use an installed local English voice when available. The recorded greeting was synthesized using [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) and [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), with the British English George voice.
 

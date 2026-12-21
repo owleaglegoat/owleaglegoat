@@ -1,4 +1,5 @@
-import {ground,checked,notice,loadIndex} from './llm/ground.js?v=llm2';
+import {ground,notice,topicState} from './llm/ground.js?v=cloud1';
+import {askGuide} from './llm/host.js?v=cloud1';
 import motion from './timing.js?v=goat1';
 
 const el=id=>document.getElementById(id);
@@ -9,25 +10,11 @@ const intro=reply.textContent, initialState=state.textContent;
 const sections={home:'Meet Haari',experience:'See experience',projects:'View projects',achievements:'Education & honors',expertise:'Explore skills',contact:'Open contact'};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let current='welcome', audible=true, frame=0, playing=false, request=0;
-let utterance, lastWord=0, priorLevel=0, previous, running, index, runtime, ready=false, saved=false;
+let utterance, lastWord=0, priorLevel=0, previous, running;
 const levels=atob(motion.welcome);
 
-function loadSearch(){
-  if(index)return;
-  index=fetch('./assets/potion.dat').then(response=>{
-    if(!response.ok)throw Error('Unavailable');
-    return response.arrayBuffer();
-  }).then(buffer=>{
-    loadIndex(buffer);
-    panel.dataset.search='semantic';
-  }).catch(()=>{panel.dataset.search='keywords'});
-  // Checking for a saved model only loads the JS module. Weights wait for a question.
-  import('./llm/engine.js?v=llm1').then(async api=>{
-    runtime=api;
-    saved=await api.cached();
-    if(!running&&!previous)showIdle();
-  }).catch(()=>{ /* Retried on first question. */ });
-}
+// Retire only the outdated, portfolio-specific model cache on this origin.
+if('caches' in window)window.caches.delete('haari-llm-v1').catch(()=>{});
 const prompts={
   welcome:['Who is Haari?', 'Top projects', 'His skills'],
   intro:['His career','Top projects','His PhD'],
@@ -153,10 +140,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();mus
 window.addEventListener('pagehide',()=>{cancel();stop();music.pause()});
 
 function showIdle(){
-  state.textContent=ready?'Ready on this device':saved?'Model saved on this device':initialState;
+  state.textContent=initialState;
 }
 function setBusy(busy){
-  panel.toggleAttribute('data-ready',ready);
+  panel.toggleAttribute('data-ready',!busy);
   el('ask').setAttribute('aria-busy',String(busy));
   el('ask').querySelector('button').disabled=busy;
   el('cancel-model').hidden=!busy;
@@ -211,69 +198,35 @@ async function ask(input){
   if(panel.querySelector('.conversation').getBoundingClientRect().top<0)el('guide-heading').scrollIntoView({block:'start'});
   const context=ground(question,previous);
   if(context.notice){
-    showAnswer('unknown',notice(context.notice),context.notice==='privacy'?'contact':undefined);
+    showAnswer('unknown',notice(context.notice,true),context.notice==='privacy'?'contact':undefined);
     setBusy(false);
-    showIdle();
+    state.textContent='Guide note · Handled on this device';
     if(audible)speak();
     return;
   }
   const controller=new AbortController(), {signal}=controller;
   running={controller,question};
   setBusy(true);
-  reply.textContent=ready?'Reading Haari’s portfolio…':'Getting the local AI ready. You can still explore the portfolio.';
-  const status=(message,percent)=>{
-    if(signal.aborted)return;
-    state.textContent=message;
-    if(percent==null)progress.removeAttribute('value');
-    else progress.value=percent;
-  };
-  status('Preparing the guide…');
+  reply.textContent='Reading Haari’s portfolio…';
+  state.textContent='Writing an answer…';
   try{
-    runtime??=await import('./llm/engine.js?v=llm1');
-    signal.throwIfAborted();
-    await runtime.prepare(signal,status);
-    signal.throwIfAborted();
-    ready=true;
-    panel.setAttribute('data-ready','');
-    status('Generating on this device…');
-    reply.textContent='Reading Haari’s portfolio…';
-    const output=await runtime.generate(context.messages,signal,partial=>{
-      if(!signal.aborted&&partial.trim()&&reply.textContent!=='Writing my answer…')reply.textContent='Writing my answer…';
-    });
-    signal.throwIfAborted();
-    let answer=checked(output,context);
-    if(!answer){
-      // Retry a rejected completion once without earlier generated text.
-      reply.textContent='Checking the details against Haari’s portfolio…';
-      const retry=[context.messages[0],{
-        role:'user',content:context.messages.at(-1).content+' Use exact facts and figures from the notes. Skip anything missing.'
-      }];
-      answer=checked(await runtime.generate(retry,signal,()=>{}),context);
-      signal.throwIfAborted();
-    }
-    if(answer){
-      previous={question:context.question,answer,ids:context.ids,topic:context.topic};
-      showAnswer(context.topic,answer,context.topic==='welcome'?undefined:context.section);
-      state.textContent='Generated here · AI can make mistakes';
-    }else{
-      showAnswer('unknown','I couldn’t verify that from Haari’s public portfolio. Try asking about a specific project or role.',context.section);
-      state.textContent='Answer withheld · Check the portfolio';
-    }
+    const result=await askGuide(context,previous,signal);
+    if(signal.aborted)return;
+    previous=topicState(context);
+    const text=result.answer||(context.topic==='welcome'?intro:context.facts);
+    showAnswer(context.topic,text,context.topic==='welcome'?undefined:context.section);
+    state.textContent=result.answer?'AI answer · May contain errors':result.reason+' · Portfolio excerpt';
   }catch{
     if(signal.aborted)return;
-    const message=ready?'The local model couldn’t finish that answer.':'The model couldn’t load. Check your connection and try again in a recent browser.';
-    ready=false;
-    runtime?.unload().catch(()=>{});
-    if(!questionBox.value)questionBox.value=question;
-    showAnswer('unknown',message+' You can still read the portfolio.',context.section);
-    state.textContent='AI unavailable · Send again to retry';
+    showAnswer('unknown','Please try that question again. You can also explore the portfolio.',context.section);
+    state.textContent='Guide unavailable';
   }finally{
     if(running?.controller===controller){
       running=null;
       setBusy(false);
     }
   }
-  if(audible&&ready&&!signal.aborted)speak();
+  if(audible&&!signal.aborted)speak();
 }
 el('ask').addEventListener('submit',e=>{e.preventDefault();ask(el('question').value)});
 suggest();
@@ -283,7 +236,7 @@ function navigate(initial){
   const wasGuide=root.classList.contains('guide-open');
   root.classList.toggle('guide-open',front);
   if(front){
-    loadSearch();
+    panel.toggleAttribute('data-ready',!running);
     if(!initial){window.scrollTo({top:0,behavior:'instant'});el('guide-heading').tabIndex=-1;el('guide-heading').focus({preventScroll:true})}
     return;
   }
