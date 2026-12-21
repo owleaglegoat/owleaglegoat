@@ -18,7 +18,7 @@
   <a href="https://owleaglegoat.github.io/owleaglegoat">
     <img src="https://img.shields.io/badge/Portfolio-Live%20Site-F59E0B?style=flat-square&logo=googlechrome&logoColor=11151E" alt="Live Portfolio" />
   </a>
-  <a href="https://linkedin.com/in/haarinesh-selvaraju">
+  <a href="https://my.linkedin.com/in/haarinesh">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
   <a href="mailto:beyondittechno@gmail.com">
@@ -118,7 +118,7 @@
 
 - 🌐 **Portfolio:** [owleaglegoat.github.io/owleaglegoat](https://owleaglegoat.github.io/owleaglegoat)
 - 📧 **Email:** [beyondittechno@gmail.com](mailto:beyondittechno@gmail.com)
-- 🔗 **LinkedIn:** [linkedin.com/in/haarinesh-selvaraju](https://linkedin.com/in/haarinesh-selvaraju)
+- 🔗 **LinkedIn:** [linkedin.com/in/haarinesh](https://my.linkedin.com/in/haarinesh)
 
 <p align="center">
   <a href="https://open.spotify.com/user/iidnnxe6w2gmburlt4os92t68">

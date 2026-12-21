@@ -869,7 +869,7 @@
       { group: 'Actions', label: 'Toggle Dark / Light Theme', hint: 'Theme', run: function () { toggleTheme(); } },
       { group: 'Actions', label: 'Copy Email (shaarinesh@gmail.com)', hint: 'Clipboard', run: function () { copyEmailFn('shaarinesh@gmail.com'); } },
       { group: 'Actions', label: 'Open GitHub Profile (owleaglegoat)', hint: 'External', run: function () { window.open('https://github.com/owleaglegoat', '_blank', 'noopener,noreferrer'); } },
-      { group: 'Actions', label: 'Open LinkedIn Profile', hint: 'External', run: function () { window.open('https://linkedin.com/in/haarinesh-selvaraju', '_blank', 'noopener,noreferrer'); } }
+      { group: 'Actions', label: 'Open LinkedIn Profile', hint: 'External', run: function () { window.open('https://my.linkedin.com/in/haarinesh', '_blank', 'noopener,noreferrer'); } }
     ];
 
     var filtered = commands.slice();
