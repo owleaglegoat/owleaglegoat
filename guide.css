@@ -85,6 +85,44 @@ html.guide-open { background:#070925; scroll-behavior:auto; }
 .guide-bar {position:absolute; inset:clamp(20px,4.3vh,55px) 4.8% auto;justify-content:space-between}
 #guide .brand {font-size:clamp(1.4rem,2.1vw,2rem); color:white;text-shadow:0 1px 12px #12053c88}
 #guide .brand span {color:var(--lavender)}
+.guide-identity,.hero-meta .location {display:flex;align-items:center;gap:.8rem}
+.site-visitors:not([hidden]) {
+  display:inline-flex;align-items:center;gap:.45em;min-height:30px;padding:0;
+  font:500 .82rem/1.3 var(--font-display);font-variant-numeric:tabular-nums;
+  white-space:nowrap;letter-spacing:normal;text-transform:none;color:var(--text-muted);
+}
+.site-visitors:hover {text-decoration:underline;text-underline-offset:4px}
+.site-visitors svg {width:17px;height:17px;color:var(--accent)}
+#guide .site-visitors {
+  color:#f7f2ff;background:#120f38cf;border:1px solid #e0ceff52;
+  border-radius:99px;padding:0 .78rem;backdrop-filter:blur(9px);font-weight:600;
+}
+#guide .site-visitors:hover {background:#302956;border-color:#d5bbff;text-decoration:none}
+#guide .site-visitors svg {width:16px;height:16px;color:var(--lavender)}
+.footer-brand .site-visitors {margin-top:.25rem;display:flex}
+.footer-brand .site-visitors[hidden] {display:none}
+.hero-meta {flex-wrap:wrap}
+.hero-meta .site-visitors {font-family:inherit;font-size:inherit;text-transform:inherit;letter-spacing:inherit;text-shadow:inherit}
+.hero-meta .site-visitors::before {content:'';width:1px;height:1.1em;background:currentColor;opacity:.36;margin-right:.45rem}
+#visitor-info {
+  margin:auto;padding:1.65rem;width:min(92vw,390px);border-radius:20px;
+  background:var(--bg-solid);color:var(--text);border:1px solid var(--border-strong);
+  font:500 .92rem/1.65 var(--font-sans);box-shadow:var(--shadow-card);
+}
+#visitor-info::backdrop {background:#04051caa;backdrop-filter:blur(6px)}
+#visitor-info form {float:right}
+#visitor-info button {width:36px;height:36px;border-radius:50%;background:var(--accent-soft);font-size:1.45rem;line-height:1;color:var(--accent)}
+#visitor-title {font-size:1.5rem;line-height:36px}
+#visitor-total {color:var(--accent);font:600 1.1rem/1.4 var(--font-display);margin:1rem 0 .6rem}
+#visitor-explanation {color:var(--text-muted)}
+@media(max-width:760px){
+  .guide-identity {position:relative}
+  #guide .guide-identity .site-visitors {position:absolute;left:0;top:calc(100% + 6px);font-size:.73rem;min-height:28px;padding:0 .55rem}
+  .hero-meta .site-visitors::before {display:none}
+  .hero-foot .hero-meta {flex-direction:column;align-items:flex-start;gap:0;padding-block:.35rem}
+  .hero-meta .location {gap:.52rem}
+  .hero-meta .site-visitors {min-height:25px;font-size:.68rem}
+}
 .audio-tools {gap:.6rem}
 #guide button {color:inherit}
 .audio-tools button,#suggestions button {

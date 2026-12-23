@@ -43,7 +43,7 @@
   </script>
 
   <link rel="stylesheet" href="./portfolio.css?v=p3" />
-  <link rel="stylesheet" href="./guide.css?v=voice2" />
+  <link rel="stylesheet" href="./guide.css?v=vis1" />
   <link rel="stylesheet" href="./tour.css?v=t1" />
   <link rel="stylesheet" href="./news.css?v=p3" />
   <link rel="stylesheet" href="./previews.css?v=p3" />
@@ -68,7 +68,10 @@
       <div class="snow"></div>
     </div>
     <div class="guide-bar">
-      <a class="brand" href="#home" aria-label="Explore Haari’s portfolio">HAARI<span>.</span></a>
+      <div class="guide-identity">
+        <a class="brand" href="#home" aria-label="Explore Haari’s portfolio">HAARI<span>.</span></a>
+        <button class="site-visitors" type="button" aria-haspopup="dialog" hidden></button>
+      </div>
       <div class="audio-tools">
         <button type="button" data-tour title="Quick tour" aria-label="Quick tour" aria-controls="tour" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/><circle cx="12" cy="12" r=".65" fill="currentColor"/></svg><span>Quick tour</span></button>
         <button type="button" id="voice-toggle" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>Voice on</span></button>
@@ -348,9 +351,12 @@
       </div>
 
       <div class="container hero-foot">
-        <div class="location">
-          <span class="status-dot" aria-hidden="true"></span>
-          Malaysia <span id="live-myt-time" title="Local time in Kuala Lumpur">MYT --:--</span>
+        <div class="hero-meta">
+          <div class="location">
+            <span class="status-dot" aria-hidden="true"></span>
+            Malaysia <span id="live-myt-time" title="Local time in Kuala Lumpur">MYT --:--</span>
+          </div>
+          <button class="site-visitors" type="button" aria-haspopup="dialog" hidden></button>
         </div>
         <a class="scroll-link" href="#experience">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">
@@ -1081,6 +1087,7 @@
         <a class="brand" href="#top">
           <span class="brand-text">HAARI<span class="brand-dot">.</span></span>
         </a>
+        <button class="site-visitors" type="button" aria-haspopup="dialog" hidden></button>
       </div>
 
       <nav class="footer-links" aria-label="Footer navigation">
@@ -1241,6 +1248,17 @@
   </div>
 
   </div>
+  <template id="visitor-icon">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.6M18 14.5q4 1 4 5.5"/>
+    </svg>
+  </template>
+  <dialog id="visitor-info" aria-labelledby="visitor-title" aria-describedby="visitor-explanation">
+    <form method="dialog"><button aria-label="Close visitor details" autofocus>×</button></form>
+    <h2 id="visitor-title">Site visitors</h2>
+    <p id="visitor-total"></p>
+    <p id="visitor-explanation">This estimate counts each browser once. Refreshing the page won't add another visit. Switching devices or clearing site data can count you again.</p>
+  </dialog>
   <dialog id="source-preview" aria-labelledby="preview-title"></dialog>
   <dialog id="news-dialog" aria-label="Haari on the web"></dialog>
   <div id="tour" hidden>
@@ -1272,5 +1290,6 @@
   <script type="module" src="./guide.js?v=p3"></script>
   <script type="module" src="./news.js?v=p3"></script>
   <script type="module" src="./tour.js?v=t1"></script>
+  <script type="module" src="./visitors.js?v=vis1"></script>
 </body>
 </html>
