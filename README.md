@@ -26,7 +26,13 @@
   </a>
   <img src="https://img.shields.io/badge/Location-Malaysia-0F172A?style=flat-square" alt="Location: Malaysia" />
   <img src="https://img.shields.io/badge/Current%20Focus-VR%20Aviation%20System-22D3EE?style=flat-square" alt="Current Focus: VR Aviation System" />
-  <img src="https://komarev.com/ghpvc/?username=owleaglegoat&label=Profile%20views&color=F59E0B&style=flat-square" alt="Profile Views" />
+</p>
+
+<p align="center">
+  <a href="https://owleaglegoat.github.io/owleaglegoat/">
+    <img src="https://haari-goat-guide.owleaglegoat.workers.dev/visitors.svg" alt="Portfolio visitors" />
+  </a>
+  <img src="https://komarev.com/ghpvc/?username=owleaglegoat&label=GitHub%20profile%20views&color=F59E0B&style=flat-square" alt="GitHub profile views" />
 </p>
 
 ---

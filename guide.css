@@ -111,10 +111,17 @@ html.guide-open { background:#070925; scroll-behavior:auto; }
 }
 #visitor-info::backdrop {background:#04051caa;backdrop-filter:blur(6px)}
 #visitor-info form {float:right}
-#visitor-info button {width:36px;height:36px;border-radius:50%;background:var(--accent-soft);font-size:1.45rem;line-height:1;color:var(--accent)}
+#visitor-info form button {width:36px;height:36px;border-radius:50%;background:var(--accent-soft);font-size:1.45rem;line-height:1;color:var(--accent)}
 #visitor-title {font-size:1.5rem;line-height:36px}
 #visitor-total {color:var(--accent);font:600 1.1rem/1.4 var(--font-display);margin:1rem 0 .6rem}
-#visitor-explanation {color:var(--text-muted)}
+#visitor-explanation,#visitor-status {color:var(--text-muted)}
+#visitor-mode:not(:empty) {margin-top:.75rem;font-weight:600}
+#visitor-regular {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.visitor-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem;margin-top:1.1rem}
+#visitor-refresh {background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:.65rem .95rem;font:600 .85rem/1.4 var(--font-display)}
+#visitor-refresh:hover {box-shadow:inset 0 0 0 1px currentColor}
+#visitor-refresh:disabled {opacity:.7;cursor:progress}
+#visitor-status {font-size:.8rem;font-variant-numeric:tabular-nums}
 @media(max-width:760px){
   .guide-identity {position:relative}
   #guide .guide-identity .site-visitors {position:absolute;left:0;top:calc(100% + 6px);font-size:.73rem;min-height:28px;padding:0 .55rem}

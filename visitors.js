@@ -1,15 +1,15 @@
 const endpoint='https://haari-goat-guide.owleaglegoat.workers.dev/visitors';
 const key='owleaglegoat:visitor:v1';
 const counted='counted';
+const isPreview=browser=>new URLSearchParams(browser.location?.search).get('preview')==='1';
 
 // The first attempt gets an anonymous, one-use receipt. A retry sends the
 // same receipt. After success, only a local "counted" flag remains.
 export async function visit(browser,request=fetch){
   const nav=browser.navigator;
   const register=async()=>{
-    let receipt;
-    if(!nav.webdriver&&!nav.globalPrivacyControl&&nav.doNotTrack!=='1'&&
-       new URLSearchParams(browser.location?.search).get('preview')!=='1'){
+    let receipt,mode=isPreview(browser)?'preview':'excluded';
+    if(mode!=='preview'&&!nav.webdriver&&!nav.globalPrivacyControl&&nav.doNotTrack!=='1'){
       try{
         const storage=browser.localStorage;
         const saved=storage.getItem(key);
@@ -18,6 +18,7 @@ export async function visit(browser,request=fetch){
           if(!saved)storage.setItem(key,token);
           receipt=token;
         }
+        mode=counted;
       }catch{} // Read only when storage is blocked.
     }
     const controller=new AbortController();
@@ -37,21 +38,68 @@ export async function visit(browser,request=fetch){
       if(receipt){
         try{browser.localStorage.setItem(key,counted)}catch{}
       }
-      return {total,since};
+      return {total,since,mode};
     }finally{clearTimeout(timer)}
   };
   return nav.locks?nav.locks.request(key,register):register();
+}
+
+// Check again on return, including a restore from the back/forward cache.
+// Hidden tabs don't poll. An explicit refresh always bypasses the timer.
+export function watchVisitors(browser,update){
+  let timer,busy=false,pending=false;
+  const visible=()=>browser.document.visibilityState==='visible';
+  async function refresh(){
+    browser.clearTimeout(timer);
+    if(!visible()||busy)return;
+    busy=true;
+    try{await update()}
+    finally{
+      busy=false;
+      if(visible())timer=browser.setTimeout(refresh,pending?0:60000);
+      pending=false;
+    }
+  }
+  browser.document.addEventListener('visibilitychange',refresh);
+  browser.addEventListener('online',refresh);
+  browser.addEventListener('focus',refresh);
+  browser.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
+  browser.addEventListener('storage',event=>{
+    // Another tab registered this browser while a preview was open.
+    if(event.key!==key||event.newValue!==counted)return;
+    if(busy)pending=true;
+    else refresh();
+  });
+  refresh();
+  return refresh;
 }
 
 function install(){
   const dialog=document.getElementById('visitor-info');
   const controls=document.querySelectorAll('.site-visitors');
   const icon=document.getElementById('visitor-icon');
+  const totalText=document.getElementById('visitor-total');
+  const status=document.getElementById('visitor-status');
+  const modeText=document.getElementById('visitor-mode');
+  const regular=document.getElementById('visitor-regular');
+  const reload=document.getElementById('visitor-refresh');
+  const preview=isPreview(window);
   const formatter=new Intl.NumberFormat('en');
   const date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kuala_Lumpur'});
+  const refresh=watchVisitors(window,update);
+  reload.onclick=refresh;
   for(const button of controls){
-    button.onclick=()=>dialog.showModal();
-    button.title='How visitors are counted';
+    button.onclick=()=>{
+      if(preview){
+        const url=new URL(location.href);
+        url.searchParams.delete('preview');
+        regular.href=url.href;
+        regular.hidden=false;
+      }
+      dialog.showModal();
+      refresh();
+    };
+    button.title='Check the latest visitor count';
   }
   dialog.addEventListener('click',event=>{
     const box=dialog.getBoundingClientRect();
@@ -59,26 +107,30 @@ function install(){
        event.clientY<box.top||event.clientY>box.bottom))dialog.close();
   });
   window.addEventListener('hashchange',()=>dialog.close());
-  let busy=false,last=0;
-  async function update(){
-    if(document.visibilityState!=='visible'||busy||Date.now()-last<60000)return;
-    busy=true;
-    try{
-      const {total,since}=await visit(window);
-      const label=formatter.format(total)+(total===1?' visitor':' visitors');
-      for(const button of controls){
-        button.replaceChildren(icon.content.cloneNode(true),document.createTextNode(label));
-        button.hidden=false;
-      }
-      document.getElementById('visitor-total').textContent=label+(since?' since '+date.format(new Date(since)):'');
-      last=Date.now();
-    }catch{} // Never replace a real total with a fabricated number on failure.
-    finally{busy=false}
+  function showButtons(label){
+    const text=preview?label+' · Preview':label;
+    for(const button of controls){
+      if(button.textContent===text)continue;
+      button.replaceChildren(icon.content.cloneNode(true),document.createTextNode(text));
+      button.hidden=false;
+    }
   }
-  document.addEventListener('visibilitychange',update);
-  window.addEventListener('online',update);
-  window.addEventListener('pageshow',update);
-  update();
+  async function update(){
+    reload.disabled=true;
+    status.textContent='Checking…';
+    try{
+      const {total,since,mode}=await visit(window);
+      const label=formatter.format(total)+(total===1?' visitor':' visitors');
+      showButtons(label);
+      totalText.textContent=label+(since?' since '+date.format(new Date(since)):'');
+      modeText.textContent=mode==='preview'?'Preview mode excludes your visit.':
+        mode===counted?'This browser is already counted.':'This visit is excluded by your browser settings.';
+      status.textContent='Checked '+new Date().toLocaleTimeString();
+    }catch{
+      if(!totalText.textContent)showButtons('Visitor count');
+      status.textContent=totalText.textContent?'Couldn’t refresh. Showing the last count.':'Count unavailable. Try again.';
+    }finally{reload.disabled=false}
+  }
 }
 
 // Local development, staging and other repositories on this origin do not count.

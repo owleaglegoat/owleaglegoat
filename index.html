@@ -43,7 +43,7 @@
   </script>
 
   <link rel="stylesheet" href="./portfolio.css?v=p3" />
-  <link rel="stylesheet" href="./guide.css?v=vis1" />
+  <link rel="stylesheet" href="./guide.css?v=vis2" />
   <link rel="stylesheet" href="./tour.css?v=t1" />
   <link rel="stylesheet" href="./news.css?v=p3" />
   <link rel="stylesheet" href="./previews.css?v=p3" />
@@ -1255,9 +1255,15 @@
   </template>
   <dialog id="visitor-info" aria-labelledby="visitor-title" aria-describedby="visitor-explanation">
     <form method="dialog"><button aria-label="Close visitor details" autofocus>×</button></form>
-    <h2 id="visitor-title">Site visitors</h2>
+    <h2 id="visitor-title">Portfolio visitors</h2>
     <p id="visitor-total"></p>
-    <p id="visitor-explanation">This estimate counts each browser once. Refreshing the page won't add another visit. Switching devices or clearing site data can count you again.</p>
+    <p id="visitor-explanation">This estimate counts each browser once, even after a refresh. Using another device or clearing site data can count you again.</p>
+    <p id="visitor-mode"></p>
+    <a id="visitor-regular" hidden>Open regular site</a>
+    <div class="visitor-actions">
+      <button type="button" id="visitor-refresh">Refresh count</button>
+      <span id="visitor-status" role="status"></span>
+    </div>
   </dialog>
   <dialog id="source-preview" aria-labelledby="preview-title"></dialog>
   <dialog id="news-dialog" aria-label="Haari on the web"></dialog>
@@ -1290,6 +1296,6 @@
   <script type="module" src="./guide.js?v=p3"></script>
   <script type="module" src="./news.js?v=p3"></script>
   <script type="module" src="./tour.js?v=t1"></script>
-  <script type="module" src="./visitors.js?v=vis1"></script>
+  <script type="module" src="./visitors.js?v=vis2"></script>
 </body>
 </html>
