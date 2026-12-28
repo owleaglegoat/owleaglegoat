@@ -43,6 +43,7 @@
   </script>
 
   <link rel="stylesheet" href="./portfolio.css?v=p3" />
+  <link rel="stylesheet" href="./trail.css?v=1" />
   <link rel="stylesheet" href="./guide.css?v=vis2" />
   <link rel="stylesheet" href="./tour.css?v=t1" />
   <link rel="stylesheet" href="./news.css?v=p3" />
@@ -52,10 +53,13 @@
 </head>
 <body id="top">
   <section id="guide" aria-labelledby="guide-heading">
-    <div class="vista" aria-hidden="true">
+    <div class="vista">
       <div class="guardian">
         <div class="pendant"></div>
-        <svg class="face" viewBox="0 0 1672 941">
+        <a href="#experience" class="trail-door" aria-label="Explore Haari’s career trail">
+          <span>Career trail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </a>
+        <svg class="face" viewBox="0 0 1672 941" aria-hidden="true">
           <defs>
             <linearGradient id="lids"><stop stop-color="#fff1ed"/><stop offset="1" stop-color="#8376ad"/></linearGradient>
           </defs>
@@ -362,7 +366,7 @@
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">
             <path d="M10 2v15m-6-6 6 6 6-6"/>
           </svg>
-          Scroll to explore
+          Explore my career
         </a>
         <button type="button" class="replay-flight" id="replay-flight">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -405,16 +409,86 @@
             <span class="section-eyebrow">01 // EXPERIENCE</span>
             <h2 id="experience-heading" class="section-title">Career <span class="serif-italic">timeline</span></h2>
           </div>
-          <button type="button" class="career-toggle" id="career-toggle" aria-controls="career-timeline" hidden>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m7 9 5-5 5 5M7 15l5 5 5-5" />
+          <div class="career-tools">
+            <button type="button" class="career-toggle" id="career-toggle" aria-controls="career-timeline" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m7 9 5-5 5 5M7 15l5 5 5-5" />
+              </svg>
+              <span>Expand all</span>
+            </button>
+            <div class="career-views" role="group" aria-label="Experience layout" hidden>
+              <button type="button" aria-pressed="true" aria-controls="career-trail" data-view="trail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 8-15 5 9 3-5 5 11H2Zm5-9 3 2 3-2"/></svg>Trail
+              </button>
+              <button type="button" aria-pressed="false" aria-controls="career-timeline" data-view="list">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>List
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="career-trail" hidden>
+          <div class="trail-scene">
+            <div class="trail-sky" aria-hidden="true">
+              <div class="trail-stars"></div>
+              <div class="luminary"></div>
+              <div class="cloud cloud--far"></div>
+              <div class="cloud cloud--high cloud--next"></div>
+              <div class="cloud cloud--high cloud--wisp"></div>
+              <div class="trail-ridge"></div>
+              <div class="trail-flock"><i></i><i></i><i></i></div>
+            </div>
+            <svg class="trail-route" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <clipPath id="trail-passed" clipPathUnits="userSpaceOnUse">
+                  <rect width="790" height="300"/>
+                </clipPath>
+                <linearGradient id="trail-light">
+                  <stop stop-color="#ffc979"/><stop offset=".45" stop-color="#fff1a8"/><stop offset="1" stop-color="#ffcf80"/>
+                </linearGradient>
+              </defs>
+              <path id="trail-line" d="M120 195 C192 198 244 111 340 129 S472 212 560 183 S685 105 790 117"/>
+              <use href="#trail-line" class="trail-dashes"/>
+              <use href="#trail-line" class="trail-lit"/>
+              <use href="#trail-line" class="trail-glint"/>
             </svg>
-            <span>Expand all</span>
-          </button>
+            <div class="trail-stops" role="group" aria-label="Choose a company"></div>
+            <div class="trail-bar">
+              <span class="trail-hint">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 14 6-6 2-2 6L6 5Zm8 8 6 6M2 9H1m8-7V1m-6 2L2 2"/></svg>
+                Select a company
+              </span>
+              <div class="trail-arrows">
+                <button type="button" aria-label="Previous role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+                <span aria-hidden="true"></span>
+                <button type="button" aria-label="Next role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="trail-sheet">
+            <div class="trail-story" aria-live="polite" aria-atomic="true">
+              <div class="trail-copy">
+                <p class="trail-when"></p>
+                <h3></h3>
+                <p class="trail-role"></p>
+                <p class="trail-summary"></p>
+              </div>
+              <dl class="trail-results"></dl>
+            </div>
+            <div class="trail-actions">
+              <button type="button" aria-controls="trail-detail" aria-expanded="false">
+                Role details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" aria-haspopup="dialog" hidden>
+                <span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+              </button>
+            </div>
+            <div id="trail-detail" hidden></div>
+          </div>
         </div>
 
         <ol class="career-timeline" id="career-timeline" role="list">
-          <li class="career-entry career-entry--current reveal">
+          <li class="career-entry career-entry--current reveal" data-employer="lenovo">
             <details>
               <summary>
                 <span class="career-period"><time datetime="2025-05">May 2025</time> &ndash; <span>Present</span></span>
@@ -453,7 +527,7 @@
             </details>
           </li>
 
-          <li class="career-entry reveal">
+          <li class="career-entry reveal" data-employer="utp">
             <details>
               <summary>
                 <span class="career-period"><time datetime="2023-01">Jan 2023</time> &ndash; <time datetime="2025-04">Apr 2025</time></span>
@@ -476,7 +550,7 @@
             </details>
           </li>
 
-          <li class="career-entry reveal">
+          <li class="career-entry reveal" data-employer="beyond">
             <details>
               <summary>
                 <span class="career-period"><time datetime="2022-07">Jul 2022</time> &ndash; <time datetime="2024-12">Dec 2024</time></span>
@@ -494,7 +568,7 @@
             </details>
           </li>
 
-          <li class="career-entry reveal">
+          <li class="career-entry reveal" data-employer="dell">
             <details>
               <summary>
                 <span class="career-period"><time datetime="2023-05">May 2023</time> &ndash; <time datetime="2023-12">Dec 2023</time></span>
@@ -1292,6 +1366,7 @@
     </aside>
   </div>
   <script src="./portfolio.js?v=li1" defer></script>
+  <script src="./trail.js?v=1" defer></script>
   <script src="./wings.js?v=goat2" defer></script>
   <script type="module" src="./guide.js?v=p3"></script>
   <script type="module" src="./news.js?v=p3"></script>

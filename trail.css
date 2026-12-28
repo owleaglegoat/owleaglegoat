@@ -1,0 +1,260 @@
+/* Anchor the entrance to the jewel so it moves with the guardian's artwork. */
+.trail-door {
+  --join:clamp(18px,3.4vw,65px);
+  position:absolute;left:31.2%;top:45%;translate:-50% -50%;
+  width:clamp(44px,4.85%,110px);aspect-ratio:1;border-radius:50%;
+  pointer-events:auto;border:1px solid #ffecffaa;
+  box-shadow:0 0 14px #d595ff9c,inset 0 0 14px #bc88ff66;
+}
+.trail-door::before,.trail-door::after {content:'';position:absolute;pointer-events:none}
+.trail-door::before {
+  inset:-1px;border-radius:50%;border:1px solid #f7e5ff;opacity:0;
+  animation:trail-invite 3.6s ease-out infinite;
+}
+@keyframes trail-invite {0%,25% {opacity:0} 32% {opacity:.95} 80%,100% {opacity:0;transform:scale(1.56)}}
+.trail-door::after {
+  top:50%;left:100%;width:calc(var(--join) + 2px);height:1px;
+  background:#ffefff;box-shadow:0 0 4px #951aff;
+}
+.trail-door span {
+  display:flex;align-items:center;gap:.65rem;position:absolute;top:50%;left:calc(100% + var(--join));translate:0 -50%;
+  white-space:nowrap;border:1px solid #e8d8ff95;border-radius:30px;background:#171036db;
+  color:white;font-size:.9rem;font-weight:600;line-height:1.1;
+  padding:.73rem 1rem;box-shadow:0 4px 24px #14063566;transition:background .22s,box-shadow .22s;
+}
+.trail-door:is(:hover,:focus-visible) span {background:#4a297e;box-shadow:0 0 23px #cba5ff92}
+.guardian:has(.trail-door:hover) .pendant {opacity:.72}
+@media(max-width:1100px),(max-aspect-ratio:1/1){
+  .trail-door {--join:clamp(12px,3vw,30px)}
+  .trail-door span {font-size:.82rem;gap:.35rem;padding:.7rem .8rem}
+}
+@media(max-width:440px),(max-height:480px) and (orientation:landscape){
+  .trail-door {--join:12px}
+  .trail-door span {font-size:.75rem;padding:.6rem .7rem;gap:.3rem}
+  #guide .trail-door span svg {width:15px;height:15px}
+}
+
+/* The trail and list share the same role details. */
+#experience {
+  scroll-margin-top:calc(var(--header-height) - 96px);
+  padding-top:clamp(1.15rem,3.25svh,3rem);
+  background:linear-gradient(transparent,var(--bg) 48%,var(--bg) 89%,transparent);
+}
+#experience .career-heading {margin-bottom:clamp(1rem,1.45vw,1.7rem)}
+#experience .career-heading .section-title {font-size:clamp(2rem,3.7vw,4rem);letter-spacing:-.045em}
+.career-tools,.career-views:not([hidden]),.career-views button,.trail-actions,.trail-actions button:not([hidden]),
+.trail-hint,.trail-bar,.trail-arrows,.trail-arrows button {display:flex;align-items:center}
+.career-tools {gap:1.2rem;align-self:flex-end}
+.career-views {background:var(--bg-elevated);padding:4px;border:1px solid var(--border-strong);border-radius:30px;box-shadow:var(--rim-light)}
+.career-views button {border-radius:24px;min-height:36px;padding:0 1.05rem;gap:.45rem;color:var(--text-muted);font-size:.87rem;font-weight:650;transition:background .25s,color .25s}
+.career-tools svg,.trail-actions svg,.trail-bar svg {
+  width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+.career-views button:hover {color:var(--accent)}
+.career-views button[aria-pressed=true] {background:var(--accent);color:var(--btn-primary-text)}
+#career-trail {
+  --inset:clamp(1.3rem,3.25vw,3.75rem);
+  border-radius:clamp(1.2rem,2vw,2.2rem);
+  overflow:clip;background:var(--bg-solid);box-shadow:0 0 0 1px var(--border),var(--shadow-card);
+}
+.trail-scene {
+  --end:790px;
+  position:relative;isolation:isolate;overflow:hidden;
+  height:clamp(244px,min(26vw,36svh),490px);
+  background:linear-gradient(175deg,#090c32 0%,#393373 32%,#865fb0 52%,#ffc99a 82%);
+  color:#fff;
+}
+[data-theme=light] .trail-scene {
+  background:linear-gradient(173deg,#89bcf3,#c3dcff 27%,#ffe0bd 58%,#ffb78d 78%);
+}
+.trail-sky,.trail-ridge,.trail-stars,.trail-scene::after,.trail-route,.trail-stops {position:absolute;inset:0}
+.trail-sky {pointer-events:none}
+.trail-scene .luminary {left:21%;top:20%;width:clamp(44px,5.25vw,102px)}
+.trail-scene .cloud--high {top:19%;--span:26%}
+.trail-scene .cloud--far {top:41%;--span:42%;--phase:-.49}
+.trail-stars {
+  background-image:radial-gradient(circle at 18% 60%,#fff 1px,transparent 1.5px),
+    radial-gradient(circle at 30% 12%,#f3e5ff .65px,transparent 1.4px),
+    radial-gradient(circle at 80% 50%,#fff .75px,transparent 1.5px);
+  background-size:139px 117px,83px 71px,117px 93px;
+  animation:trail-stars 3s ease-in-out infinite alternate;
+}
+@keyframes trail-stars {from {opacity:.36} to {opacity:.95}}
+.trail-stars::after {
+  position:absolute;content:'';width:92px;height:2px;left:72%;top:-5px;
+  background:linear-gradient(90deg,white,transparent);transform-origin:left center;
+  filter:drop-shadow(0 0 3px #dfceff);animation:trail-meteor 9s 1s linear infinite both;
+}
+@keyframes trail-meteor {
+  0% {transform:rotate(-24deg) scaleX(.1);opacity:0}
+  3% {opacity:1}
+  10% {transform:translate(-270px,120px) rotate(-24deg) scaleX(1.5);opacity:0}
+  100% {opacity:0}
+}
+[data-theme=light] .trail-stars {display:none}
+.trail-ridge {background:url('./assets/ridgeline.webp') center bottom / 100% 100% no-repeat}
+[data-theme=dark] .trail-ridge {filter:brightness(.8) saturate(1.3)}
+.trail-scene::after {
+  content:'';pointer-events:none;
+  background:linear-gradient(180deg,transparent 30%,#0e10311a 42%,#0a0d2866 64%,#080b20e6 94%,#080b20);
+}
+.trail-flock {position:absolute;top:15%;width:82px;height:42px;animation:trail-soar 32s linear infinite;animation-delay:-15s}
+.trail-flock i {
+  position:absolute;width:24px;height:10px;top:15px;right:0;background:#292b48;
+  clip-path:polygon(0 0,22% 14%,45% 46%,50% 62%,62% 31%,80% 13%,100% 12%,81% 30%,62% 64%,51% 100%,34% 52%,18% 26%);
+  transform-origin:center bottom;animation:trail-wings 2.6s infinite ease-in-out;
+}
+.trail-flock i:nth-child(2) {right:35px;top:2px;scale:.72;animation-delay:-.4s}
+.trail-flock i:nth-child(3) {right:49px;top:24px;scale:.55;animation-delay:-.7s}
+[data-theme=dark] .trail-flock {display:none}
+@keyframes trail-wings {0%,20%,65%,100% {transform:scaleY(.95)} 11%,55% {transform:scaleY(-.48)}}
+@keyframes trail-soar {
+  0% {transform:translate(-90px,23px)}
+  42% {transform:translate(35vw,-18px)}
+  70% {transform:translate(64vw,12px)}
+  100% {transform:translate(100vw,-15px)}
+}
+.trail-route {width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;fill:none;stroke-linecap:round}
+#trail-line {vector-effect:non-scaling-stroke}
+.trail-route > path {stroke:#100e3861;stroke-width:4px}
+.trail-route use {stroke-width:2.2px;stroke:white}
+.trail-dashes {stroke-dasharray:3 7}
+.trail-lit,.trail-glint {clip-path:url(#trail-passed)}
+#trail-passed rect {width:var(--end);transition:width .85s cubic-bezier(.23,.7,.23,1)}
+.trail-route .trail-lit {stroke:url(#trail-light);filter:drop-shadow(0 0 4px #ffb454)}
+.trail-route .trail-glint {stroke-width:3;stroke-dasharray:22 540;animation:trail-signals 5s linear infinite;filter:drop-shadow(0 0 4px white)}
+@keyframes trail-signals {to {stroke-dashoffset:-562}}
+.trail-stops {z-index:2;pointer-events:none}
+.trail-stop {
+  --logo:clamp(95px,min(9.6vw,16.5svh),165px);--logo-height:calc(var(--logo)*.465);
+  --stem:clamp(15px,min(1.55vw,2.7svh),29px);
+  position:absolute;translate:-50% calc(-100% + 8px);
+  display:grid;justify-items:center;pointer-events:auto;isolation:isolate;
+  padding:0 4px calc(var(--stem) + 16px);border-radius:14px;
+}
+.trail-stop:focus-visible {outline:3px solid #ffd887;outline-offset:4px}
+.trail-stop::before,.trail-stop::after {position:absolute;content:'';bottom:0;left:50%;translate:-50% 0}
+.trail-stop::before {width:2px;height:calc(var(--stem) + 16px);background:#fff;z-index:-1;box-shadow:0 0 6px #150d65}
+.trail-stop::after {
+  width:16px;height:16px;border:3px solid #fff;border-radius:50%;background:#5b4295;
+  box-shadow:0 0 0 3px #18173a5c,0 2px 7px #10143280;
+}
+.trail-stop .career-brand {
+  border-radius:11px;box-shadow:0 3px 7px #10103228,0 9px 18px #16143546,0 0 0 1px #ffffffb8;
+  transition:transform .3s var(--ease-out),box-shadow .3s;
+}
+.trail-stop .career-brand--initials {font-size:calc(var(--logo)*.164)}
+.trail-stop:hover .career-brand,.trail-stop:focus-visible .career-brand {transform:translateY(-4px) scale(1.035)}
+.trail-stop[aria-pressed=true] {z-index:2}
+.trail-stop[aria-pressed=true] .career-brand {
+  transform:scale(1.1);box-shadow:0 0 0 3px #ffdf90,0 0 0 5px #ffebc03d,0 0 27px 6px #ffbc5494,0 8px 24px #28163670;
+}
+.trail-stop[aria-pressed=true]::before {background:#ffde83}
+.trail-stop[aria-pressed=true]::after {
+  background:#fff;border-color:#ffcf68;box-shadow:0 0 0 5px #ffe4a463,0 0 16px 4px #ffd26c;
+  animation:trail-beacon 1.8s infinite alternate ease-in-out;
+}
+@keyframes trail-beacon {to {box-shadow:0 0 0 9px #ffe4a42b,0 0 19px 5px #ffd26c}}
+.trail-year {
+  position:absolute;bottom:-1.7rem;white-space:nowrap;padding:.09em .45em;border-radius:.3em;
+  background:#090b2470;backdrop-filter:blur(5px);
+  font:600 clamp(.7rem,.95vw,.95rem)/1.4 var(--font-mono);
+  color:white;text-shadow:0 1px 3px #050923,0 0 8px #08081c,0 0 12px #03061d;
+}
+.trail-stop[aria-pressed=true] .trail-year {color:#ffe2a3}
+.trail-bar {position:absolute;z-index:3;inset:auto var(--inset) clamp(12px,1.18vw,24px);justify-content:space-between;pointer-events:none}
+.trail-hint {gap:.5rem;color:#e6e8fa;font-size:.83rem;font-weight:500}
+.trail-arrows {gap:1rem;font:500 .85rem/1 var(--font-mono);white-space:nowrap}
+.trail-arrows button {border:1px solid #ffffff62;background:#14162c9e;border-radius:50%;width:40px;height:40px;justify-content:center;pointer-events:auto}
+.trail-arrows button:hover {background:white;color:#0c1020}
+.trail-arrows button svg {width:21px;height:21px}
+.trail-sheet {padding:clamp(1.1rem,2.6svh,2.5rem) var(--inset);background:radial-gradient(ellipse at 100% 0%,var(--accent-soft),transparent 62%)}
+.trail-story {display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(1rem,3vw,4rem);scroll-margin-top:.75rem}
+.trail-when {display:flex;align-items:center;gap:.55rem;font:500 .78rem/1.4 var(--font-mono);color:var(--text-muted)}
+.trail-story.is-current .trail-when::before {
+  content:'';width:8px;height:8px;border-radius:100%;background:#28b783;box-shadow:0 0 0 4px #2db28924;
+}
+.trail-copy h3 {font-size:clamp(1.8rem,2.45vw,2.8rem);letter-spacing:-.045em;margin:.45rem 0 .25rem}
+.trail-role {font-size:clamp(.9rem,1.17vw,1.2rem);font-weight:650;line-height:1.45;color:var(--accent)}
+.trail-summary {max-width:68ch;margin-top:.55rem;font-size:clamp(.91rem,1.06vw,1.05rem);color:var(--text-muted);text-wrap:pretty}
+.trail-results {display:grid;grid-template-columns:1.28fr 1fr;margin:0}
+.trail-results div {display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-left:clamp(1.25rem,2.25vw,2.7rem);border-left:1px solid var(--border-strong)}
+.trail-results dd {margin:0;font:600 clamp(2rem,3.2vw,3.85rem)/1.12 var(--font-display);color:var(--text);letter-spacing:-.065em}
+.trail-results dt {font-size:clamp(.82rem,.97vw,1rem);color:var(--text-muted);margin-top:.38rem;line-height:1.4;text-wrap:balance}
+.trail-actions {gap:1.2rem;margin-top:.9rem}
+.trail-actions button {gap:.45rem;padding:0;min-height:42px;font-size:.88rem;font-weight:650;color:var(--accent)}
+.trail-actions button:first-child {background:var(--accent-soft);padding:0 1.15rem;border-radius:24px}
+.trail-actions button:first-child:hover {color:var(--btn-primary-text);background:var(--accent)}
+.trail-actions button[aria-expanded=true] svg {transform:rotate(180deg)}
+.trail-actions button:last-child:hover span {text-decoration:underline;text-underline-offset:.25em}
+#trail-detail .career-detail {margin:1.45rem 0 0;max-width:100ch;padding:1.2rem 0 0;border-top:1px solid var(--border)}
+.trail-scene.is-away *,.trail-scene.is-away *::before,.trail-scene.is-away *::after {animation-play-state:paused!important}
+@media(min-width:961px) and (max-height:800px){
+  #experience .career-heading .section-title {font-size:2.5rem}
+  #experience .career-heading {margin-bottom:1rem}
+  .trail-bar {bottom:10px}
+  .trail-copy h3 {margin-top:.3rem}
+  .trail-summary {margin-top:.4rem}
+  .trail-actions {margin-top:.72rem}
+}
+@media(max-width:960px){
+  .trail-story {grid-template-columns:1fr}
+  .trail-results {grid-template-columns:1fr 1fr;max-width:460px}
+  .trail-results div:first-child {padding-left:0;border:none}
+  .trail-sheet {padding-block:1.5rem}
+  .trail-scene {height:clamp(245px,34vw,315px)}
+}
+@media(max-width:680px){
+  #experience .career-heading {gap:.85rem;align-items:end;position:relative}
+  #experience .career-heading .section-title {font-size:clamp(1.42rem,6.8vw,2rem)}
+  #experience .section-eyebrow {font-size:.66rem}
+  .career-views button {font-size:.78rem;padding:0 .72rem;gap:.3rem;min-height:34px}
+  .career-views button svg {width:15px}
+  .career-tools {gap:0}
+  .career-tools .career-toggle:not([hidden]) {position:absolute;top:100%;right:0;min-height:42px}
+  #career-timeline:not([hidden]) {margin-top:3.1rem}
+  .trail-scene {height:252px}
+  .trail-scene .luminary {width:36px;left:14%;top:18%}
+  .trail-scene .cloud--high {--span:53%}
+  .trail-scene .cloud--far {--span:72%}
+  .trail-ridge {background-size:135% 90%;background-position:100% bottom}
+  .trail-stop {--logo:min(17vw,94px);--logo-height:calc(var(--logo)*.58);--stem:12px}
+  .trail-stop .career-brand {border-radius:7px}
+  .trail-stop .career-brand--initials {font-size:min(3vw,1rem)}
+  .trail-stop .career-brand img {width:89%}
+  .trail-year {font-size:clamp(.58rem,2.5vw,.7rem);bottom:-1.5rem}
+  .trail-hint {font-size:.73rem;gap:.3rem}
+  .trail-hint svg {width:15px}
+  .trail-arrows {gap:.65rem;font-size:.76rem}
+  .trail-bar {inset:auto .9rem .62rem}
+  .trail-actions {gap:.9rem;flex-wrap:wrap}
+  .trail-actions button {font-size:.8rem}
+  .trail-actions button:first-child {padding-inline:.85rem}
+  .trail-results dd {font-size:clamp(1.7rem,6.5vw,2rem)}
+  .trail-results dt {font-size:.76rem}
+  .trail-summary {font-size:.88rem}
+  .trail-copy h3 {font-size:1.55rem}
+  .trail-story {gap:1.2rem}
+  .trail-sheet {padding-block:1.15rem}
+}
+@media(max-width:395px){
+  #career-trail {--inset:1rem}
+  .career-views button {padding:0 .64rem}
+  .career-views button svg,.trail-hint svg {display:none}
+  .trail-actions {gap:.6rem}
+  .trail-actions button {font-size:.75rem;gap:.25rem}
+  .trail-arrows {gap:.4rem}
+}
+@media(max-width:355px){
+  .trail-arrows span {display:none}
+  .trail-bar {inset-inline:.65rem}
+  .trail-actions button:first-child {padding-inline:.7rem}
+  .trail-actions button:last-child svg {display:none}
+  .trail-actions {gap:.45rem}
+  .trail-stop {--logo:16vw}
+}
+@media print {
+  #career-trail,.career-tools {display:none}
+  #career-timeline[hidden] {display:block}
+  #career-timeline .reveal {opacity:1;transform:none}
+}
