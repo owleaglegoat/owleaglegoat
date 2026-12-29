@@ -151,6 +151,13 @@
     for(const view of views.children)view.setAttribute('aria-pressed', String(view.dataset.view === mode));
   }
   for(const view of views.children)view.onclick = () => setLayout(view.dataset.view);
+  section.addEventListener('show-career', event => {
+    const index = roles.findIndex(role => role.entry.dataset.employer === event.detail);
+    if(index < 0)return;
+    setLayout('trail');
+    select(index);
+    showDetails(false);
+  });
   document.querySelector('.trail-door').addEventListener('click', () => setLayout('trail'));
   select(selected);
   setLayout('trail');

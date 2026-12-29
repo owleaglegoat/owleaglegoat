@@ -76,15 +76,47 @@
     sky.fillRect(x - radius, y - radius, radius * 2, radius * 2);
   }
 
-  // Two moving curtains of light, with the original angular ridges behind them.
+  // Fold two curtains over the mountain tops. The gradients stay attached
+  // to each fold, so even a still frame keeps the fine vertical rays.
+  function northernLights(time) {
+    const base = height - Math.min(width * .12, height * .21);
+    const step = Math.max(2, Math.ceil(width / 560));
+    sky.save();
+    sky.globalCompositeOperation = 'screen';
+    for (let layer = 0; layer < 2; layer++) {
+      const h = height * (layer ? .51 : .68);
+      const light = sky.createLinearGradient(0, -h, 0, h * .08);
+      light.addColorStop(0, '#6438ff00');
+      light.addColorStop(.53, layer ? '#5854f142' : '#d042ff4a');
+      light.addColorStop(.83, layer ? '#26efe188' : '#7798ff8f');
+      light.addColorStop(.92, layer ? '#5ceadaae' : '#9278ffc2');
+      light.addColorStop(1, '#63e9ff00');
+      sky.fillStyle = light;
+      for (let x = 0; x < width; x += step) {
+        const u = x / width;
+        const wave = u * 6.6 - time * .26 + layer * 1.8;
+        const fold = Math.sin(wave + .65 * Math.cos(2.1 * wave + time * .19));
+        const ripple = Math.cos(u * 32 + time * .32 + layer);
+        const y = base - height * (.17 + .115 * fold + .026 * ripple + layer * .042);
+        sky.globalAlpha = (.43 + .12 * Math.sin(x * .057 + time) + .045 * Math.cos(x * 1.84)) *
+          ease((u-.05)*3) * (.67 + .33 * Math.sin(12*u-layer+time*.38));
+        sky.translate(x,y);
+        sky.fillRect(0,-h,step,1.08*h);
+        sky.translate(-x,-y);
+      }
+    }
+    sky.restore();
+  }
+
   function drawAurora(time) {
-    const colors = isDay() ? ['255,185,97', '245,203,113'] : ['174,107,255', '97,175,255'];
+    if (!isDay()) return northernLights(time);
+    const colors = ['255,185,97', '245,203,113'];
     const baseline = centerY + side * 0.21;
     for (let band = 0; band < 2; band++) {
       const y = baseline + band * 0.12 * side;
       const gradient = sky.createLinearGradient(0, y - side * 0.7, 0, y + side * 0.12);
       gradient.addColorStop(0, 'rgba(' + colors[band] + ',0)');
-      gradient.addColorStop(0.74, 'rgba(' + colors[band] + (isDay() ? ',0.06)' : ',0.18)'));
+      gradient.addColorStop(0.74, 'rgba(' + colors[band] + ',0.08)');
       gradient.addColorStop(1, 'rgba(' + colors[band] + ',0)');
       sky.fillStyle = gradient;
       sky.beginPath();
@@ -312,7 +344,7 @@
 
   function tick(now) {
     frame = 0;
-    if (paused || !visible || document.hidden) return;
+    if (paused || !visible || document.hidden || hero.classList.contains('flight-behind')) return;
     // Let the idle embers drift at a lower frame rate than the entrance.
     if (elapsed !== null || now - lastPaint > 40) {
       lastPaint = now;
@@ -333,6 +365,11 @@
   function wake() {
     if (!frame && visible && !paused && !document.hidden) frame = requestAnimationFrame(tick);
   }
+  document.addEventListener('career-flight', event => {
+    hero.classList.toggle('flight-behind', event.detail);
+    lastFrame = null;
+    if (!event.detail) wake();
+  });
 
   function start() {
     if (paused || !sky || !ctx) return;

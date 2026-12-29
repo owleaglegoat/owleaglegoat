@@ -1,0 +1,156 @@
+/* The launch control shares the existing mountain artwork and never covers a logo. */
+[data-theme=dark] #flight-sky {
+  mask-image:linear-gradient(90deg,#0004,#0005 32%,black 58%),linear-gradient(transparent 48%,black 88%);
+}
+.story-launch:not([hidden]) {
+  display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap;
+  font:600 .95rem/1.3 var(--font-display);letter-spacing:-.015em;
+  min-height:46px;padding:.4rem 1rem .4rem .48rem;
+  pointer-events:auto;color:#fff8f1;border:1px solid #ffe2aeaa;border-radius:36px;
+  background:linear-gradient(110deg,#241d38ed,#13102cde);
+  box-shadow:inset 0 1px #fff2,0 4px 18px #0708244d,0 0 20px #ffc56d3d;
+  transition:box-shadow .24s,transform .24s;
+}
+.story-launch::before {
+  content:'';display:block;width:30px;height:30px;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23201935' d='M6 3l11 7L6 17Z'/%3E%3C/svg%3E") center/15px 15px no-repeat,linear-gradient(140deg,#fffce7,#ffc17b);
+  box-shadow:0 0 12px #ffdb9166;
+}
+.story-launch small {font:500 .72rem/1.1 var(--font-mono);color:#ffe0ad;border-left:1px solid #ffffff50;padding-left:.68rem}
+.story-launch:is(:hover,:focus-visible) {box-shadow:0 0 25px #ffa74c77,inset 0 0 24px #ff9d5642;transform:translateY(-2px)}
+#guide .story-launch {position:absolute;z-index:1;left:4.8%;bottom:6vh}
+.mountain-scene .story-launch {position:absolute;left:55%;translate:-50% 0;bottom:calc(var(--foot-height) + 1.15rem)}
+.trail-bar .story-launch:not([hidden]) + .trail-hint {display:none}
+.trail-bar .story-launch:not([hidden]) {min-height:40px;font-size:.86rem;padding:.28rem .92rem .28rem .36rem}
+.trail-bar .story-launch::before {width:27px;height:27px}
+@media(max-width:940px),(max-aspect-ratio:1/1){
+  #guide .story-launch {left:5%;top:calc(var(--sky)*.88);bottom:auto;translate:0 -50%}
+}
+@media(max-width:800px) {
+  .mountain-scene .story-launch {left:54%;bottom:7%}
+  .story-launch:not([hidden]),.trail-bar .story-launch:not([hidden]) {
+    min-height:38px;font-size:.82rem;gap:.4rem;padding:.3rem .74rem .3rem .35rem;
+  }
+  .story-launch::before,.trail-bar .story-launch::before {height:25px;width:25px;background-size:12px,auto}
+}
+@media(max-width:540px){
+  .story-launch small {display:none}
+  #guide .story-launch {left:4%}
+  .story-launch:not([hidden]),.trail-bar .story-launch:not([hidden]) {font-size:.77rem}
+}
+@media(max-height:480px) and (orientation:landscape){
+  #guide .story-launch {top:auto;bottom:3%;translate:none}
+}
+html:has(#career-flight[open]) :is(.hero,.trail-scene,#guide,.ribbon-wrap) *,
+html:has(#career-flight[open]) :is(.hero,.trail-scene,#guide) *::after,
+html:has(#career-flight[open]) :is(.hero,.trail-scene,#guide) *::before {animation-play-state:paused!important}
+#career-flight {
+  --edge:clamp(24px,5.4vw,95px);--gold:#ffe5a6;
+  position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  padding:0;margin:0;border:0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(#16163e,#8b74c9 43%,#13254c 65%,#07091e);
+  color:#fffcfa;font-family:var(--font-sans);color-scheme:dark;
+}
+#career-flight::backdrop {background:#07091c}
+#career-flight.static-scene {
+  background:url('./assets/ridgeline.webp') center bottom / cover no-repeat,linear-gradient(#111638,#6f65a4 52%,#07091e);
+}
+#career-flight.static-scene canvas,.soar-controls button[hidden] {display:none}
+#career-flight.is-still canvas {cursor:default}
+#career-flight canvas,#career-flight::before {position:absolute;inset:0;width:100%;height:100%}
+#career-flight canvas {z-index:-2;touch-action:none;cursor:crosshair}
+#career-flight::before {
+  content:'';z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,#080c2c82,transparent 20%,transparent 60%,#070a20eb 100%),
+    linear-gradient(90deg,#070c26de,#11162d86 34%,transparent 61%);
+}
+#career-flight svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#career-flight button,#career-flight a {pointer-events:auto}
+#career-flight :focus-visible {outline:3px solid var(--gold);outline-offset:3px}
+.soar-top,.soar-bottom,.soar-caption {position:absolute;inset-inline:var(--edge);pointer-events:none}
+.soar-top,.soar-signature,.soar-controls,.soar-instructions,.soar-actions {display:flex;align-items:center}
+.soar-top,.soar-instructions {justify-content:space-between}
+.soar-top {top:max(4.6svh,env(safe-area-inset-top),16px)}
+.soar-signature {font:700 1.65rem/1 var(--font-display);letter-spacing:-.04em}
+.soar-signature span,.soar-date,.soar-instructions time {color:var(--gold)}
+.soar-signature small,.soar-date,.soar-instructions {font:500 .76rem/1.5 var(--font-mono);letter-spacing:.09em;text-transform:uppercase}
+.soar-signature small {margin-left:1rem;padding-left:1rem;border-left:1px solid #fff7}
+.soar-controls {gap:.55rem}
+.soar-controls button {
+  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff69;
+  background:#080c2e63;color:white;backdrop-filter:blur(12px);transition:background .22s;
+}
+.soar-controls #soar-close {margin-left:.7rem;background:#ffffff20}
+#career-flight.is-still #soar-play {background:var(--gold);color:#1c1428;border-color:var(--gold)}
+.soar-controls :is(button:hover,button[aria-pressed=true]),.soar-controls #soar-close:hover {background:#fff6df;color:#171124}
+.soar-caption {top:48%;translate:0 -50%;width:min(43%,720px);text-shadow:0 2px 18px #090a2552}
+.soar-date {display:flex;align-items:center;gap:.65rem;letter-spacing:.105em}
+.soar-date::before {content:'';height:1px;width:2.2rem;background:currentColor}
+.soar-copy h2 {font:600 clamp(3rem,5.6vw,7.4rem)/.99 var(--font-display);letter-spacing:-.055em;margin:1.1rem 0}
+.soar-copy em {display:block;font:italic 400 1.1em/1.06 var(--font-serif);letter-spacing:-.012em;color:var(--gold)}
+.soar-fact {font-size:clamp(.96rem,1.22vw,1.35rem);max-width:37ch;text-wrap:pretty;line-height:1.65}
+.soar-actions {gap:1rem;margin-top:1.6rem}
+.soar-actions :is(button,a):not([hidden]) {
+  display:inline-flex;align-items:center;gap:.65rem;font:600 .94rem/1.3 var(--font-display);
+  min-height:44px;padding:.65rem 1.15rem;color:#fff;border-radius:40px;border:1px solid #fffe;
+  background:#060a2238;
+}
+.soar-actions span {font-size:1.2em}
+.soar-actions a#soar-projects:not([hidden]),.soar-actions button:hover {color:#1c1428;background:var(--gold);border-color:var(--gold);text-shadow:none}
+.soar-bottom {bottom:max(4.8svh,env(safe-area-inset-bottom),18px)}
+.soar-instructions {margin-bottom:.72rem;color:#ebeaff;letter-spacing:.05em;font-size:.71rem}
+.soar-chapters {display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.5rem,1.2vw,1.55rem)}
+.soar-chapters button {
+  position:relative;text-align:left;min-height:44px;font:550 clamp(.85rem,1.2vw,1.2rem)/1.3 var(--font-display);
+  padding:.9rem 0 0;color:#dcdeef;letter-spacing:-.02em;
+}
+.soar-chapters button::before,.soar-chapters button::after {
+  content:'';position:absolute;inset:0 0 auto;height:3px;border-radius:2px;background:#ffffff4a;
+}
+.soar-chapters button::after {background:var(--gold);scale:var(--progress,0) 1;transform-origin:left;box-shadow:0 0 10px #ffc365aa}
+.soar-chapters button[aria-current=true],.soar-chapters button:hover {color:var(--gold)}
+@media(max-aspect-ratio:1/1),(max-width:740px) and (min-height:570px) {
+  #career-flight {--edge:clamp(20px,6vw,60px)}
+  #career-flight::before {background:linear-gradient(#04092888,transparent 18%,transparent 34%,#080d2dba 52%,#070a20fa 98%)}
+  .soar-caption {width:auto;top:auto;bottom:calc(16svh + 2rem);translate:none}
+  .soar-copy h2 {font-size:clamp(2.25rem,min(9.9vw,5.6svh),4rem);margin:.65rem 0}
+  .soar-copy h2 em {line-height:1}
+  .soar-fact {font-size:clamp(.85rem,1.85svh,1.13rem);line-height:1.55;max-width:47ch}
+  .soar-top {top:max(2.8svh,env(safe-area-inset-top),15px)}
+  .soar-actions {margin-top:1rem;gap:.65rem}
+  .soar-actions :is(button,a):not([hidden]) {font-size:.84rem;padding:.5rem .94rem}
+  .soar-bottom {bottom:max(3svh,env(safe-area-inset-bottom),12px)}
+}
+@media(max-width:650px),(max-height:535px){
+  .soar-signature {font-size:1.32rem}
+  .soar-signature small {display:none}
+  .soar-controls {gap:.36rem}
+  .soar-controls button {height:38px;width:38px;padding:0}
+  .soar-controls #soar-close {margin-left:0}
+  .soar-chapters button {font-size:clamp(.72rem,3.1vw,.88rem);padding-top:.45rem}
+  .soar-date,.soar-instructions {font-size:.62rem}
+  .soar-instructions {margin-bottom:.5rem}
+}
+@media(max-height:710px) and (max-aspect-ratio:1/1){
+  .soar-caption {bottom:105px}
+  .soar-fact {font-size:.81rem;line-height:1.4}
+  .soar-copy h2 {font-size:min(9vw,5svh);margin:.4rem 0}
+  .soar-actions {margin-top:.58rem}
+  .soar-actions :is(button,a):not([hidden]) {font-size:.76rem;padding:.32rem .66rem;min-height:36px}
+}
+@media(min-width:741px) and (max-height:670px) {
+  .soar-caption {top:46%}
+  .soar-copy h2 {font-size:min(5.5vw,8.8svh);margin:.65rem 0}
+  .soar-fact {font-size:clamp(.84rem,2.5svh,1rem);line-height:1.5}
+  .soar-actions {margin-top:.85rem}
+}
+@media(max-height:535px) and (min-aspect-ratio:1/1),(max-width:740px) and (max-height:569px) and (min-aspect-ratio:1/1){
+  .soar-top {top:9px}
+  .soar-bottom {bottom:5px}
+  .soar-caption {width:50%;top:49%}
+  .soar-copy h2 {margin:.44rem 0;font-size:min(4.8vw,8.9svh)}
+  .soar-fact {font-size:clamp(.7rem,2.7svh,.91rem);line-height:1.4;max-width:46ch}
+  .soar-actions {margin-top:.45rem}
+  .soar-actions :is(button,a):not([hidden]) {min-height:32px;font-size:.74rem;padding:.35rem .72rem}
+  .soar-instructions {display:none}
+}
